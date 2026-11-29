@@ -687,7 +687,7 @@
 
         .feature-row {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
             gap: 32px;
             align-items: center;
             margin: 44px 0;
@@ -1429,6 +1429,7 @@
         }
         .module-card {
             appearance: none;
+            color: var(--text-primary);
             min-height: 238px;
             display: flex;
             flex-direction: column;
@@ -1488,6 +1489,7 @@
             font-weight: 800;
         }
         .module-card:hover {
+            color: var(--text-primary);
             transform: translateY(-5px) scale(1.01);
             border-color: color-mix(in srgb, var(--accent) 42%, var(--border)) !important;
             box-shadow: 0 16px 34px rgba(0,0,0,0.34), 0 0 18px var(--accent-glow) !important;
@@ -1705,7 +1707,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 16px;
-            color: var(--text-muted);
+            color: var(--text-secondary);
             font-size: 0.82rem;
         }
         .page-footer a {
@@ -1755,6 +1757,9 @@
     max-width: 1180px !important;
     padding-top: 28px;
     padding-bottom: 48px;
+    /* Reveal states start off to the side. Clip that motion so a 320px
+       viewport does not gain a horizontal scrollbar before it plays. */
+    overflow-x: clip;
 }
 
 /* The landing hero, complete. Before this block the markup carried inline
@@ -1985,6 +1990,7 @@
         .trust-card ul { margin: 0; padding-left: 18px; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; }
         .trust-card li + li { margin-top: 6px; }
         .trust-card p { margin: 0; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; }
+        .trust-card p a { text-decoration: underline; text-underline-offset: 3px; }
         .trust-card code { font-family: var(--font-mono); font-size: 0.82rem; background: rgba(255,255,255,0.06); padding: 1px 5px; border-radius: 4px; }
 
         @media (max-width: 900px) {
@@ -2576,4 +2582,4 @@
 .privacy-copy { color: var(--text-secondary); line-height: 1.7; margin-bottom: 16px; }
 .privacy-close { color: var(--text-secondary); line-height: 1.7; }
 .privacy-list { color: var(--text-secondary); line-height: 1.7; margin-left: 20px; margin-bottom: 20px; }
-.privacy-link { color: var(--accent); }
+.privacy-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }

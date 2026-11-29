@@ -393,14 +393,11 @@
             switchTab('docs');
             if (docId) setTimeout(() => activateDoc(docId), 50);
         };
-        card.addEventListener('click', openDoc);
-        card.tabIndex = 0;
-        card.setAttribute('role', 'link');
-        card.addEventListener('keydown', event => {
-            if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                openDoc();
-            }
+        card.addEventListener('click', event => {
+            // A modified click is a request for the real guide URL in a new tab.
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            openDoc();
         });
     });
 

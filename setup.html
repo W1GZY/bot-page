@@ -13,17 +13,17 @@
     <meta property="og:title" content="SeanBot Setup - What Happens After You Invite It">
     <meta property="og:description" content="The DM it sends you, the features it suggests, the bot role, the dashboard, logging, and the access check, in six short steps.">
     <meta property="og:url" content="https://sean.bot.nu/setup.html">
-    <meta property="og:image" content="https://sean.bot.nu/assets/og-image.png?v=03d18b09">
+    <meta property="og:image" content="https://sean.bot.nu/assets/og-image.png?v=5e48fb45">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="SeanBot Setup - What Happens After You Invite It">
     <meta name="twitter:description" content="The DM it sends you, the features it suggests, the bot role, the dashboard, logging, and the access check, in six short steps.">
-    <meta name="twitter:image" content="https://sean.bot.nu/assets/og-image.png?v=03d18b09">
+    <meta name="twitter:image" content="https://sean.bot.nu/assets/og-image.png?v=5e48fb45">
 
-    <link rel="icon" href="/favicon.svg?v=706011f8" type="image/svg+xml">
-    <link rel="icon" href="/favicon.ico?v=0f68e761" sizes="32x32">
-    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=f5ab2dbb">
+    <link rel="icon" href="/favicon.svg?v=852f4d1d" type="image/svg+xml">
+    <link rel="icon" href="/favicon.ico?v=75682510" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=5a7207b6">
 
     <script src="theme-init.js?v=b1713db3"></script>
     <!-- Self-hosted Inter: no font CDN sees a visitor. Rules live in global.css. -->
@@ -35,9 +35,9 @@
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
-    <link rel="stylesheet" href="global.css?v=d6164ec0">
+    <link rel="stylesheet" href="global.css?v=26178796">
     <link rel="stylesheet" href="brand.css?v=d8de8e56">
-    <link rel="stylesheet" href="docs.css?v=6fe0177f">
+    <link rel="stylesheet" href="docs.css?v=7985cca9">
     <script src="layout.js?v=20df8546" defer></script>
 </head>
 <body data-nav="none" data-title="Setup">
@@ -57,7 +57,6 @@
         <a href="setup.html" class="nav-link active"><i class="ph ph-rocket-launch"></i><span>Setup</span></a>
         <a href="docs.html" class="nav-link"><i class="ph ph-book-open"></i><span>Documentation</span></a>
         <a href="commands.html" class="nav-link"><i class="ph ph-terminal-window"></i><span>Commands</span></a>
-        <a href="whats-new.html" class="nav-link"><i class="ph ph-sparkle"></i><span>What's New</span></a>
     </nav>
 
     <div class="content-wrapper">
@@ -109,7 +108,12 @@
             <p class="setup-lead">Not invited yet? <a href="invite.html">Add SeanBot to your server</a> first, then come back here.</p>
 
             <figure class="setup-shot">
-                <img src="assets/setup/01-invite-screen.png?v=bf9571fb" alt="Discord's authorize screen for adding SeanBot, with the permission list and the server picker" loading="lazy" decoding="async">
+                <picture>
+                    <source media="(max-width: 640px)"
+                            srcset="assets/setup/01-invite-screen-640.webp?v=b6515329 640w, assets/setup/01-invite-screen-960.webp?v=8e11b9c1 960w, assets/setup/01-invite-screen.webp?v=f2956896 1280w"
+                            sizes="calc(100vw - 32px)">
+                    <img src="assets/setup/01-invite-screen.webp?v=f2956896" alt="Discord's authorize screen for adding SeanBot, with the permission list and the server picker" loading="lazy" decoding="async" width="1280" height="720">
+                </picture>
             </figure>
 
             <ol class="setup-steps">
@@ -118,7 +122,12 @@
                         <h2 class="setup-step-title">Expect a DM from SeanBot</h2>
                         <p class="setup-step-text">SeanBot tries to DM the person who added it, or the server owner if it cannot identify them. The menu offers <strong>Set up SeanBot</strong> and <strong>Quick guide</strong>, plus <strong>Open dashboard</strong> if a login link was created. If the DM fails, SeanBot tries to post the menu in a writable channel. You can also run <code>/setup</code> in the server.</p>
                         <figure class="setup-shot">
-                            <img src="assets/setup/02-welcome-dm.png?v=2488686a" alt="The welcome DM from SeanBot with its three buttons, and the server-type dropdown with Everything (All Features) selected" loading="lazy" decoding="async">
+                            <picture>
+                                <source media="(max-width: 640px)"
+                                        srcset="assets/setup/02-welcome-dm-640.webp?v=3e438437 640w, assets/setup/02-welcome-dm-960.webp?v=ef3904b1 960w, assets/setup/02-welcome-dm.webp?v=f768e492 1280w"
+                                        sizes="calc(100vw - 72px)">
+                                <img src="assets/setup/02-welcome-dm.webp?v=f768e492" alt="The welcome DM from SeanBot with its three buttons, and the server-type dropdown with Everything (All Features) selected" loading="lazy" decoding="async" width="1280" height="720">
+                            </picture>
                         </figure>
                     </div>
                 </li>
@@ -127,7 +136,12 @@
                         <h2 class="setup-step-title">Check what it turns on</h2>
                         <p class="setup-step-text">Choose a server type to see suggested features, then select what you want to enable and press <strong>Turn on</strong>. The wizard does not turn existing features off; use Module Settings for that. You can also choose <strong>I'll customize later</strong>.</p>
                         <figure class="setup-shot">
-                            <img src="assets/setup/03-module-settings.png?v=ab84e26b" alt="Module Settings from the setup wizard, showing recommended features and the Turn on button" loading="lazy" decoding="async">
+                            <picture>
+                                <source media="(max-width: 640px)"
+                                        srcset="assets/setup/03-module-settings-640.webp?v=87923274 640w, assets/setup/03-module-settings-960.webp?v=3bc61b8c 960w, assets/setup/03-module-settings.webp?v=b071b072 1280w"
+                                        sizes="calc(100vw - 72px)">
+                                <img src="assets/setup/03-module-settings.webp?v=b071b072" alt="Module Settings from the setup wizard, showing recommended features and the Turn on button" loading="lazy" decoding="async" width="1280" height="720">
+                            </picture>
                         </figure>
                     </div>
                 </li>
@@ -136,7 +150,12 @@
                         <h2 class="setup-step-title">Now put the bot role on top</h2>
                         <p class="setup-step-text">Open <strong>Server Settings &gt; Roles</strong> and drag the SeanBot role above every role it has to assign, remove, quarantine, mute, or manage. Discord only lets a bot touch roles below its own, so while it sits underneath them those actions fail without an error.</p>
                         <figure class="setup-shot">
-                            <img src="assets/setup/04-bot-role.png?v=6b242f8c" alt="The role list in Server Settings, with the SeanBot role dragged above the roles it hands out" loading="lazy" decoding="async">
+                            <picture>
+                                <source media="(max-width: 640px)"
+                                        srcset="assets/setup/04-bot-role-640.webp?v=5c568fa6 640w, assets/setup/04-bot-role-960.webp?v=2b560474 960w, assets/setup/04-bot-role.webp?v=29c6f089 1280w"
+                                        sizes="calc(100vw - 72px)">
+                                <img src="assets/setup/04-bot-role.webp?v=29c6f089" alt="The role list in Server Settings, with the SeanBot role dragged above the roles it hands out" loading="lazy" decoding="async" width="1280" height="720">
+                            </picture>
                         </figure>
                     </div>
                 </li>
@@ -145,7 +164,12 @@
                         <h2 class="setup-step-title">Go to the dashboard</h2>
                         <p class="setup-step-text">Sign in with Discord, choose the server, and open <strong>Module Settings</strong>. That is the whole list of switches, and a server that has never saved a choice sees the getting-started card that says so. Type <code>/dashboard</code> in Discord to land in the same place.</p>
                         <figure class="setup-shot">
-                            <img src="assets/setup/05-dashboard-signin.png?v=6b85680c" alt="The dashboard after sign-in, with the bot's profile card and the module list beside it" loading="lazy" decoding="async">
+                            <picture>
+                                <source media="(max-width: 640px)"
+                                        srcset="assets/setup/05-dashboard-signin-640.webp?v=05df32f1 640w, assets/setup/05-dashboard-signin-960.webp?v=271cd4be 960w, assets/setup/05-dashboard-signin.webp?v=e67ef1b9 1280w"
+                                        sizes="calc(100vw - 72px)">
+                                <img src="assets/setup/05-dashboard-signin.webp?v=e67ef1b9" alt="The dashboard after sign-in, with the bot's profile card and the module list beside it" loading="lazy" decoding="async" width="1280" height="720">
+                            </picture>
                         </figure>
                     </div>
                 </li>
@@ -154,7 +178,12 @@
                         <h2 class="setup-step-title">Set logging up before anything else</h2>
                         <p class="setup-step-text">Logging is already on, so open <strong>Log Config</strong> and pick where it goes: start with <em>All logs in one channel</em>. That is how you watch what the bot is doing instead of guessing from the outside. Split into separate channels later, when moderation, security, member and voice logs need to be kept apart.</p>
                         <figure class="setup-shot">
-                            <img src="assets/setup/06-log-config.png?v=6c9ef5f3" alt="Log Config, with all logs pointed at one channel" loading="lazy" decoding="async">
+                            <picture>
+                                <source media="(max-width: 640px)"
+                                        srcset="assets/setup/06-log-config-640.webp?v=d009e318 640w, assets/setup/06-log-config-960.webp?v=27ceb9c3 960w, assets/setup/06-log-config.webp?v=c7405c81 1280w"
+                                        sizes="calc(100vw - 72px)">
+                                <img src="assets/setup/06-log-config.webp?v=c7405c81" alt="Log Config, with all logs pointed at one channel" loading="lazy" decoding="async" width="1280" height="720">
+                            </picture>
                         </figure>
                     </div>
                 </li>
@@ -163,7 +192,12 @@
                         <h2 class="setup-step-title">Finish with the check</h2>
                         <p class="setup-step-text">Setup ends with an access check that names anything genuinely wrong: a channel the bot cannot post in, a role sitting below the member roles. Run <code>/permissions</code> for the same audit whenever you like, and <code>/staff diagnose</code> to see what is set and what still needs you.</p>
                         <figure class="setup-shot">
-                            <img src="assets/setup/07-access-check.png?v=018defdd" alt="The access check that ends setup, listing the bot's role reach, moderation actions, and any blocked channels" loading="lazy" decoding="async">
+                            <picture>
+                                <source media="(max-width: 640px)"
+                                        srcset="assets/setup/07-access-check-640.webp?v=59f2ab8d 640w, assets/setup/07-access-check-960.webp?v=dd2b3531 960w, assets/setup/07-access-check.webp?v=4ef4d493 1280w"
+                                        sizes="calc(100vw - 72px)">
+                                <img src="assets/setup/07-access-check.webp?v=4ef4d493" alt="The access check that ends setup, listing the bot's role reach, moderation actions, and any blocked channels" loading="lazy" decoding="async" width="1280" height="720">
+                            </picture>
                         </figure>
                     </div>
                 </li>

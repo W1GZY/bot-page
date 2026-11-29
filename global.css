@@ -701,26 +701,26 @@ body::after {
 }
 .dropdown-toggle.open .dropdown-menu-content { display: block; }
 .color-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 8px; }
-.accent-dot { width: 18px; height: 18px; border-radius: 50%; cursor: pointer; transition: transform var(--transition-fast); }
+.accent-dot { width: 18px; height: 18px; border-radius: 50%; background: var(--dot-color); cursor: pointer; transition: transform var(--transition-fast); }
 .accent-dot:hover { transform: scale(1.25); }
 
 /* The picker's swatches and the two labels above them. Every page carries this
    menu, so the colours live here rather than in index.css: the landing page was
    only the first page to stop spelling them out on each dot. */
-.accent-dot--gold { background: #FFD700; }
-.accent-dot--amber { background: #F59E0B; }
-.accent-dot--orange { background: #F97316; }
-.accent-dot--rose { background: #E11D48; }
-.accent-dot--pink { background: #EC4899; }
-.accent-dot--purple { background: #9333EA; }
-.accent-dot--blurple { background: #5865F2; }
-.accent-dot--indigo { background: #6366F1; }
-.accent-dot--blue { background: #3B82F6; }
-.accent-dot--cyan { background: #06B6D4; }
-.accent-dot--teal { background: #0D9488; }
-.accent-dot--emerald { background: #10B981; }
-.accent-dot--green { background: #22C55E; }
-.accent-dot--lime { background: #84CC16; }
+.accent-dot--gold { --dot-color: #FFD700; }
+.accent-dot--amber { --dot-color: #F59E0B; }
+.accent-dot--orange { --dot-color: #F97316; }
+.accent-dot--rose { --dot-color: #E11D48; }
+.accent-dot--pink { --dot-color: #EC4899; }
+.accent-dot--purple { --dot-color: #9333EA; }
+.accent-dot--blurple { --dot-color: #5865F2; }
+.accent-dot--indigo { --dot-color: #6366F1; }
+.accent-dot--blue { --dot-color: #3B82F6; }
+.accent-dot--cyan { --dot-color: #06B6D4; }
+.accent-dot--teal { --dot-color: #0D9488; }
+.accent-dot--emerald { --dot-color: #10B981; }
+.accent-dot--green { --dot-color: #22C55E; }
+.accent-dot--lime { --dot-color: #84CC16; }
 
 /* The landing page heads its two picker sections in caps; the docs and legal
    pages keep the label as written, so they take the sentence-case class. */
@@ -1250,6 +1250,13 @@ a.btn-secondary:focus-visible {
   .page-footer { flex-direction: column; gap: 12px; text-align: center; }
   code { word-break: break-all; font-size: 0.8em; }
 }
+
+/* Below 360px the brand crumb and the page name cannot share the bar with
+   the accent picker. The sidebar still carries the brand. */
+@media (max-width: 359px) {
+  .breadcrumbs .breadcrumb-item:first-child,
+  .breadcrumbs .breadcrumb-separator { display: none; }
+}
 .hero-section {
   text-align: center;
   padding: clamp(32px, 5vw, 56px) 24px;
@@ -1361,4 +1368,91 @@ a.btn-secondary:focus-visible {
     backdrop-filter: blur(16px);
     border-bottom: 2px solid var(--border);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Touch targets. A thumb is not a cursor: on a narrow screen every control
+   that is not a link inside a sentence keeps a 44px side. Prose links are left
+   alone, because padding them would open up the paragraphs line by line. */
+@media (max-width: 1000px) {
+    button,
+    summary {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .nav-link,
+    .cat-link,
+    .site-nav-link,
+    .section-cta-btn,
+    .section-cta-link,
+    .page-footer-links a,
+    .footer-links a,
+    .docs-crumb-home,
+    .doc-crumbs a,
+    .breadcrumbs a,
+    .docs-nav-link,
+    .sidebar-toc-link,
+    .toc-link {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .page-footer-links a,
+    .footer-links a,
+    .docs-crumb-home,
+    .doc-crumbs a,
+    .breadcrumbs a {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .dropdown-toggle,
+    .search-container {
+        min-height: 44px;
+    }
+
+    .color-grid {
+        grid-template-columns: repeat(4, 44px);
+        gap: 2px;
+        justify-content: center;
+    }
+
+    .accent-dot {
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+    }
+
+    .accent-dot::after {
+        content: "";
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--dot-color);
+        transition: transform var(--transition-fast);
+    }
+
+    .accent-dot:hover {
+        transform: none;
+    }
+
+    .accent-dot:hover::after {
+        transform: scale(1.25);
+    }
+
+    .dropdown-menu-content {
+        width: 230px;
+        max-height: calc(100vh - 72px);
+        max-height: calc(100dvh - 72px);
+        overflow-y: auto;
+        scrollbar-gutter: stable;
+    }
+
+    .docs-mobile > div {
+        max-height: min(60vh, 520px);
+        overflow-y: auto;
+    }
 }
