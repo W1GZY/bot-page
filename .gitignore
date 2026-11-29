@@ -6,3 +6,6 @@ preview-server.tmp.mjs
 server-preview.log
 __pycache__/
 *.pyc
+
+# Local site tooling; the generated site files stay tracked.
+/scripts/
