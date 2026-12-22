@@ -179,6 +179,40 @@
 .gear-slot-label { flex: 0 0 auto; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); }
 .gear-pick-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; font-size: 0.84rem; color: var(--text-primary); }
 .gear-levels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.gear-plan-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.gear-plan-controls label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); }
+.gear-plan-controls select {
+  font: inherit;
+  color: var(--text-primary);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 7px 9px;
+  max-width: 100%;
+}
+.gear-plan-controls select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gear-plan-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px; }
+.gear-plan-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin: 0 0 12px; }
+.gear-plan-grid .gear-plan-card { margin: 0; }
+.gear-plan-card {
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin: 0 0 12px;
+}
+.gear-plan-card h3 { margin: 0 0 8px; font-size: 0.88rem; color: var(--accent); }
+.gear-plan-list { display: flex; flex-direction: column; gap: 6px; font-size: 0.8rem; color: var(--text-primary); }
+.gear-plan-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--border); padding: 0 0 6px; }
+.gear-plan-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.gear-plan-row > span:first-child { flex: 0 0 auto; color: var(--text-secondary); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.gear-plan-row > span:last-child { min-width: 0; text-align: right; }
+.gear-plan-value { color: var(--accent); font-weight: 700; }
+.gear-plan-sockets { color: var(--text-secondary); }
+.gear-plan-sub { margin: 0; font-size: 0.75rem; color: var(--text-secondary); }
+.gear-plan-note { margin: 8px 0 0; font-size: 0.76rem; color: var(--text-secondary); }
+.gear-data-table tbody tr.gear-bonus-start th,
+.gear-data-table tbody tr.gear-bonus-start td { border-top: 2px solid var(--border-highlight); }
 @media (max-width: 1000px) {
   .gear-builder-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -191,6 +225,8 @@
   .gear-card canvas { width: min(100%, 260px); }
   .gear-picker { grid-template-columns: 1fr; }
   .gear-builder-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gear-plan-grid { grid-template-columns: 1fr; }
+  .gear-plan-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 420px) {
   .gear-app { padding-left: 9px; padding-right: 9px; }
