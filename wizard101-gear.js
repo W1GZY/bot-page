@@ -110,9 +110,22 @@ const gear={
  ]
 };
 const sakuraGear=window.SAKURA_GEAR||{};
+const hanamiGear=window.HANAMI_GEAR||{};
+const sets190=[
+  {key:'sakura',label:'Sakura 190',short:'Sakura',gear:sakuraGear},
+  {key:'hanami',label:'Hanami 190',short:'Hanami',gear:hanamiGear}
+];
+const allSetLabels=['180','190','Sakura','Hanami'];
 const images=[new Image(),new Image()];images[0].src='assets/wizard101/gear-180.jpg?v=06fd0684';images[1].src='assets/wizard101/gear-190.jpg?v=ffb98019';
-let school=0,slot=0,view=0;
-function tabs(id,items,onClick,selected){document.getElementById(id).replaceChildren(...items.map((name,i)=>{const button=document.createElement('button');button.textContent=name;button.type='button';button.setAttribute('aria-pressed',String(i===selected));button.onclick=()=>onClick(i);return button}))}
+let school=0,slot=0,view=0,set190Index=0;
+
+function tabs(id,items,onClick,selected,ariaLabel){
+  const host=document.getElementById(id);
+  if(ariaLabel)host.setAttribute('aria-label',ariaLabel);
+  host.replaceChildren(...items.map((name,i)=>{
+    const button=document.createElement('button');button.textContent=name;button.type='button';button.setAttribute('aria-pressed',String(i===selected));button.onclick=()=>onClick(i);return button;
+  }));
+}
 function draw(canvas,img,s,level){
   const borders=cardCenters[level][s.name];
   const left=borders[slot], right=borders[slot+1];
@@ -125,33 +138,40 @@ function draw(canvas,img,s,level){
   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
   ctx.drawImage(img,left,top,width,height,0,0,canvas.width,canvas.height);
 }
+function fieldValue(source,field){
+  if(!source)return 0;
+  if(field==='pierce')return (source.pierce||0)+(source.pierceU||0);
+  return source[field]||0;
+}
 function rowsFor(s,piece){
   const slotIndex=slots.indexOf(piece);
   const [oldStats,newStats]=gear[s.name][slotIndex];
   const sk=(sakuraGear[s.name]||[])[slotIndex]||{};
-  const sv=field=>sk[field]||0;
-  const row=(label,a,b,c)=>[label,a,b,c];
-  const pair=(label,i,field)=>row(label,oldStats[i],newStats[i],sv(field));
+  const hm=(hanamiGear[s.name]||[])[slotIndex]||{};
+  const sv=field=>fieldValue(sk,field);
+  const hv=field=>fieldValue(hm,field);
+  const row=(label,a,b,c,d)=>[label,a,b,c,d];
+  const pair=(label,i,field)=>row(label,oldStats[i],newStats[i],sv(field),hv(field));
   if(piece==='Wand'){
     return [
       pair('Block rating',0,'block'),
-      row(`${s.name} critical rating (combined)`,oldStats[1]+oldStats[7],newStats[1]+newStats[7],sv('crit')+sv('critU')),
-      row(`${s.name} damage (combined)`,oldStats[2]+oldStats[4],newStats[2]+newStats[4],sv('damage')+sv('damageU')),
+      row(`${s.name} critical rating (combined)`,oldStats[1]+oldStats[7],newStats[1]+newStats[7],sv('crit')+sv('critU'),hv('crit')+hv('critU')),
+      row(`${s.name} damage (combined)`,oldStats[2]+oldStats[4],newStats[2]+newStats[4],sv('damage')+sv('damageU'),hv('damage')+hv('damageU')),
       pair('Starting power pips',3,'startingPower'),pair('Pierce',5,'pierce'),pair('Pip conversion rating',6,'schoolPip'),pair('Accuracy %',8,'accuracy'),
-      row('Universal pip conversion',0,0,sv('univPip')),
-      row('Shadow rating',0,0,sv('shadow'))
+      row('Universal pip conversion',0,0,sv('univPip'),hv('univPip')),
+      row('Shadow rating',0,0,sv('shadow'),hv('shadow'))
     ];
   }
   if(piece==='Athame'){
     return [pair('HP',0,'hp'),pair('Mana',1,'mana'),pair('Power pip chance %',2,'ppc'),pair('Block rating',3,'block'),
-      row('Damage (combined)',oldStats[4]+oldStats[5],newStats[4]+newStats[5],sv('damage')+sv('damageU')),
-      row('Outgoing healing %',0,0,sv('heal'))];
+      row('Damage (combined)',oldStats[4]+oldStats[5],newStats[4]+newStats[5],sv('damage')+sv('damageU'),hv('damage')+hv('damageU')),
+      row('Outgoing healing %',0,0,sv('heal'),hv('heal'))];
   }
   if(piece==='Ring'){
     return [pair('HP',0,'hp'),pair('Mana',1,'mana'),pair('Power pip chance %',2,'ppc'),
-      row('Damage (combined)',oldStats[3]+oldStats[5],newStats[3]+newStats[5],sv('damage')+sv('damageU')),
-      row(`${s.name} critical rating`,oldStats[4],newStats[4],sv('crit')+sv('critU')),
-      row('Outgoing healing %',0,0,sv('heal'))];
+      row('Damage (combined)',oldStats[3]+oldStats[5],newStats[3]+newStats[5],sv('damage')+sv('damageU'),hv('damage')+hv('damageU')),
+      row(`${s.name} critical rating`,oldStats[4],newStats[4],sv('crit')+sv('critU'),hv('crit')+hv('critU')),
+      row('Outgoing healing %',0,0,sv('heal'),hv('heal'))];
   }
   if(piece==='Amulet'){
     return [pair('Block rating',0,'block'),pair('Resist',1,'resist'),pair(`${s.name} pip conversion`,2,'schoolPip'),pair('HP',3,'hp'),pair('Universal pip conversion',4,'univPip')];
@@ -159,19 +179,19 @@ function rowsFor(s,piece){
   if(piece==='Deck'){
     return [pair('Max spells',0,'maxSpells'),pair('Max copies',1,'maxCopies'),pair('School copies',2,'schoolCopies'),pair('Sideboard',3,'sideboard'),pair('HP',4,'hp'),
       pair('Block rating',5,'block'),pair(`${s.name} critical rating`,6,'crit'),pair('Starting pips',7,'startingPip'),pair('Archmastery rating',8,'arch'),
-      row(`${s.name} pip conversion`,0,0,sv('schoolPip'))];
+      row(`${s.name} pip conversion`,0,0,sv('schoolPip'),hv('schoolPip'))];
   }
   const fields={HP:'hp','Power pip chance %':'ppc','Block rating':'block',Resist:'resist','Accuracy %':'accuracy',Pierce:'pierce','Critical rating':'crit',Damage:'damage'};
   const friendly={Damage:`${s.name} damage`,Pierce:`${s.name} pierce`,'Critical rating':`${s.name} critical rating`,'Accuracy %':`${s.name} accuracy %`};
-  const rows=statKeys[piece].map((label,i)=>row(friendly[label]||label,oldStats[i],newStats[i],sv(fields[label])));
-  rows.push(row('Shadow rating',0,0,sv('shadow')));
+  const rows=statKeys[piece].map((label,i)=>row(friendly[label]||label,oldStats[i],newStats[i],sv(fields[label]),hv(fields[label])));
+  rows.push(row('Shadow rating',0,0,sv('shadow'),hv('shadow')));
   return rows;
 }
 const overviewStats=[
   ['HP',''],['Mana',''],
   ['Archmastery rating',''],['Shadow rating',''],['Block rating',''],['Resist','%'],
   ['Damage (school + universal)','%'],['Critical rating (school + universal)',''],
-  ['School accuracy','%'],['School pierce','%'],
+  ['Accuracy','%'],['Pierce','%'],
   ['School pip conversion',''],['Universal pip conversion',''],
   ['Power pip chance','%'],['Starting power pips',''],['Outgoing Heal','%'],
   ['Max spells',''],['Max copies',''],['School copies',''],['Sideboard','']
@@ -180,8 +200,8 @@ function canonicalStat(s,label){
   const name=s.name;
   if(label===`${name} damage (combined)`||label===`${name} damage`||label==='Damage (combined)')return 'Damage (school + universal)';
   if(label===`${name} critical rating (combined)`||label===`${name} critical rating`)return 'Critical rating (school + universal)';
-  if(label===`${name} accuracy %`||label==='Accuracy %')return 'School accuracy';
-  if(label===`${name} pierce`||label==='Pierce')return 'School pierce';
+  if(label===`${name} accuracy %`||label==='Accuracy %')return 'Accuracy';
+  if(label===`${name} pierce`||label==='Pierce')return 'Pierce';
   if(label===`${name} pip conversion`||label==='Pip conversion rating')return 'School pip conversion';
   if(label==='Power pip chance %')return 'Power pip chance';
   if(label==='Starting pips')return 'Starting power pips';
@@ -227,19 +247,50 @@ const capDefs=[
   ['Shadow',''],['Outgoing Heal','%'],['Archmastery',''],['Pips / Power','']
 ].map(([label,unit])=>({label,unit,special:label==='Pips / Power'?'pips':''}));
 const gearCapKey={
-  'HP':'Health','Mana':'Mana','Damage (school + universal)':'Damage','School pierce':'Pierce',
-  'Resist':'Resist','School accuracy':'Accuracy','Critical rating (school + universal)':'Critical',
+  'HP':'Health','Mana':'Mana','Damage (school + universal)':'Damage','Pierce':'Pierce',
+  'Resist':'Resist','Accuracy':'Accuracy','Critical rating (school + universal)':'Critical',
   'Block rating':'Block','School pip conversion':'Pip Conserve','Universal pip conversion':'Pip Conserve',
   'Power pip chance':'Power Pip %','Archmastery rating':'Archmastery','Shadow rating':'Shadow','Outgoing Heal':'Outgoing Heal'
 };
+const fmtNum=v=>v.toLocaleString('en-US');
+const signed=v=>`${v>0?'+':''}${fmtNum(v)}`;
+function unitFor(label){
+  return label.endsWith(' %')||label.startsWith('Damage')||/damage/.test(label)||label.endsWith('pierce')||label==='Pierce'||label==='Resist'?'%':'';
+}
+function cellNeedOnly(td,need,unit){
+  const span=document.createElement('span');
+  if(need>0){span.className='diff need';span.textContent=`Need +${fmtNum(need)}${unit}`;}
+  else if(need<0){span.className='diff surplus';span.textContent=`Surplus ${fmtNum(-need)}${unit}`;}
+  else {span.className='diff zero';span.textContent='0 needed';}
+  td.append(span);
+}
+function deltaSpan(value,unit,reference){
+  const span=document.createElement('span');
+  span.className='range diff '+(value>0?'pos':value<0?'neg':'zero');
+  span.textContent=`${value>0?'+':''}${fmtNum(value)}${unit} vs ${reference}`;
+  return span;
+}
+function valueCell(tr,value,unit,delta,reference){
+  const td=tr.insertCell();
+  if(value===null||value===undefined){td.textContent='-';return td;}
+  const main=document.createElement('span');main.className='value-main';main.textContent=`${fmtNum(value)}${unit}`;td.append(main);
+  if(delta!==null&&delta!==undefined)td.append(deltaSpan(delta,unit,reference));
+  return td;
+}
+function gapCell(tr,value,cap,unit){
+  const td=tr.insertCell();
+  const main=document.createElement('span');main.className='value-main';main.textContent=`${fmtNum(value)}${unit}`;td.append(main);
+  cellNeedOnly(td,cap-value,unit);
+  return td;
+}
 function capGearTotals(s,picks){
   const out=Object.fromEntries(capDefs.filter(d=>!d.special).map(d=>[d.label,0]));
   out.Pips=0;out.Power=0;
   for(let pi=0;pi<slots.length;pi++){
     const pick=picks[pi]||0;
-    for(const [label,a,b,c] of rowsFor(s,slots[pi])){
+    for(const [label,a,b,c,d] of rowsFor(s,slots[pi])){
       if(a===null||b===null)continue;
-      const v=pick===2?c:pick===1?b:a;
+      const v=pick===3?d:pick===2?c:pick===1?b:a;
       if(label==='Starting pips'){out.Pips+=v;continue;}
       if(label==='Starting power pips'){out.Power+=v;continue;}
       const capKey=gearCapKey[canonicalStat(s,label)];
@@ -248,30 +299,14 @@ function capGearTotals(s,picks){
   }
   return out;
 }
-const fmtNum=v=>v.toLocaleString('en-US');
-const signed=v=>`${v>0?'+':''}${fmtNum(v)}`;
-function cellNeedOnly(td,need,unit){
-  const span=document.createElement('span');
-  if(need>0){span.className='diff need';span.textContent=`Need +${fmtNum(need)}${unit}`;}
-  else if(need<0){span.className='diff surplus';span.textContent=`Surplus ${fmtNum(-need)}${unit}`;}
-  else {span.className='diff zero';span.textContent='0 needed';}
-  td.append(span);
-}
-function cellGap(td,gap,unit){
-  const span=document.createElement('span');
-  if(gap>0){span.className='diff need';span.textContent=`${fmtNum(gap)}${unit}`;}
-  else if(gap<0){span.className='diff surplus';span.textContent=`Surplus ${fmtNum(-gap)}${unit}`;}
-  else {span.className='diff zero';span.textContent='0';}
-  td.append(span);
-}
 function fullSetTotals(s){
   const totals=new Map();
   for(const piece of slots){
-    for(const [label,a,b,c] of rowsFor(s,piece)){
+    for(const [label,a,b,c,d] of rowsFor(s,piece)){
       if(a===null||b===null)continue;
       const key=canonicalStat(s,label);
-      const cur=totals.get(key)||[0,0,0];
-      cur[0]+=a;cur[1]+=b;cur[2]+=c;
+      const cur=totals.get(key)||[0,0,0,0];
+      cur[0]+=a;cur[1]+=b;cur[2]+=c;cur[3]+=d;
       totals.set(key,cur);
     }
   }
@@ -282,229 +317,31 @@ function builderTotals(s){
   const old=new Map(),cur=new Map();
   slots.forEach((piece,pi)=>{
     const pick=mix[s.name][pi]||0;
-    for(const [label,a,b,c] of rowsFor(s,piece)){
+    for(const [label,a,b,c,d] of rowsFor(s,piece)){
       if(a===null||b===null)continue;
       const key=canonicalStat(s,label);
       const add=(map,v)=>map.set(key,(map.get(key)||0)+v);
-      add(old,a);add(cur,pick===2?c:pick===1?b:a);
+      add(old,a);add(cur,pick===3?d:pick===2?c:pick===1?b:a);
     }
   });
   return {old,cur};
 }
-function renderBuilderCaps(s){
-  const table=document.getElementById('builderCapTable');table.replaceChildren();
-  const i=schools.indexOf(s);
-  const g180=capGearTotals(s,Array(slots.length).fill(0));
-  const gMix=capGearTotals(s,mix[s.name]);
-  const hr=table.createTHead().insertRow();
-  for(const label of ['Stat','Full 180','180 cap','Lacking','Your mix','190 cap','Lacking','Extra needed*']){
-    const th=document.createElement('th');th.scope='col';th.textContent=label;hr.append(th);
-  }
-  const tbody=table.createTBody();
-  for(const def of capDefs){
-    const tr=tbody.insertRow();
-    const th=document.createElement('th');th.scope='row';th.textContent=def.label;tr.append(th);
-    if(def.special==='pips'){
-      tr.insertCell().textContent=`${g180.Pips} / ${g180.Power}`;
-      tr.insertCell().textContent='+1 / +1';
-      cellGap(tr.insertCell(),0,'');
-      tr.insertCell().textContent=`${gMix.Pips} / ${gMix.Power}`;
-      tr.insertCell().textContent='+1 / +1';
-      cellGap(tr.insertCell(),0,'');
-      cellNeedOnly(tr.insertCell(),0,'');
-      continue;
-    }
-    const c0=capData[180][def.label][i],c1=capData[190][def.label][i];
-    const a=g180[def.label],b=gMix[def.label];
-    tr.insertCell().textContent=`${fmtNum(a)}${def.unit}`;
-    tr.insertCell().textContent=`${fmtNum(c0)}${def.unit}`;
-    cellGap(tr.insertCell(),Math.max(0,c0-a),def.unit);
-    tr.insertCell().textContent=`${fmtNum(b)}${def.unit}`;
-    tr.insertCell().textContent=`${fmtNum(c1)}${def.unit}`;
-    cellGap(tr.insertCell(),Math.max(0,c1-b),def.unit);
-    const td=tr.insertCell();
-    cellNeedOnly(td,(c1-c0)-(b-a),def.unit);
-    td.title=`cap ${fmtNum(c0)}${def.unit} to ${fmtNum(c1)}${def.unit}; gear ${fmtNum(a)}${def.unit} to ${fmtNum(b)}${def.unit}`;
-  }
-}
-function renderFullCaps(){
-  const s=schools[school];
-  document.getElementById('capsTitle').textContent=`${s.name} - stat caps`;
-  const table=document.getElementById('fullCapTable');table.replaceChildren();
-  const hr=table.createTHead().insertRow();
-  ['Stat','180 gear','180 cap','180 lacking','190 gear','190 cap','190 lacking','Sakura gear','Sakura lacking','Extra needed*','Sakura extra*'].forEach((label,i)=>{
-    const th=document.createElement('th');th.scope='col';th.textContent=label;if([4,7,9,10].includes(i))th.className='group-start';hr.append(th);
-  });
-  const tbody=table.createTBody();
-  const i=school;
-  const g0=capGearTotals(s,Array(slots.length).fill(0));
-  const g1=capGearTotals(s,Array(slots.length).fill(1));
-  const gs=capGearTotals(s,Array(slots.length).fill(2));
-  const addTd=(tr,text,cls)=>{const td=tr.insertCell();if(cls)td.className=cls;td.textContent=text;return td;};
-  for(const def of capDefs){
-    const tr=tbody.insertRow();
-    const th=document.createElement('th');th.scope='row';th.textContent=def.label;tr.append(th);
-    if(def.special==='pips'){
-      addTd(tr,`${g0.Pips} / ${g0.Power}`);
-      addTd(tr,'+1 / +1');
-      addTd(tr,`${Math.max(0,1-g0.Pips)} / ${Math.max(0,1-g0.Power)}`);
-      addTd(tr,`${g1.Pips} / ${g1.Power}`,'group-start');
-      addTd(tr,'+1 / +1');
-      addTd(tr,`${Math.max(0,1-g1.Pips)} / ${Math.max(0,1-g1.Power)}`);
-      addTd(tr,`${gs.Pips} / ${gs.Power}`,'group-start');
-      addTd(tr,`${Math.max(0,1-gs.Pips)} / ${Math.max(0,1-gs.Power)}`);
-      cellNeedOnly(addTd(tr,'','group-start'),0,'');
-      cellNeedOnly(addTd(tr,'','group-start'),0,'');
-      continue;
-    }
-    const c0=capData[180][def.label][i],c1=capData[190][def.label][i];
-    const a=g0[def.label],b=g1[def.label],sk=gs[def.label];
-    addTd(tr,`${fmtNum(a)}${def.unit}`);
-    addTd(tr,`${fmtNum(c0)}${def.unit}`);
-    cellGap(addTd(tr,''),c0-a,def.unit);
-    addTd(tr,`${fmtNum(b)}${def.unit}`,'group-start');
-    addTd(tr,`${fmtNum(c1)}${def.unit}`);
-    cellGap(addTd(tr,''),c1-b,def.unit);
-    addTd(tr,`${fmtNum(sk)}${def.unit}`,'group-start');
-    cellGap(addTd(tr,''),c1-sk,def.unit);
-    const td=addTd(tr,'','group-start');
-    cellNeedOnly(td,(c1-c0)-(b-a),def.unit);
-    td.title=`cap ${fmtNum(c0)}${def.unit} to ${fmtNum(c1)}${def.unit}; gear ${fmtNum(a)}${def.unit} to ${fmtNum(b)}${def.unit}`;
-    const tdSak=addTd(tr,'','group-start');
-    cellNeedOnly(tdSak,(c1-c0)-(sk-a),def.unit);
-    tdSak.title=`cap ${fmtNum(c0)}${def.unit} to ${fmtNum(c1)}${def.unit}; gear ${fmtNum(a)}${def.unit} to ${fmtNum(sk)}${def.unit}`;
-  }
-}
-function renderBuilder(){
-  const s=schools[school];
-  document.getElementById('builderTitle').textContent=`${s.name} - build a set`;
-  const picker=document.getElementById('piecePicker');
-  picker.replaceChildren();
-  slots.forEach((piece,pi)=>{
-    const row=document.createElement('div');row.className='gear-pick';
-    const label=document.createElement('span');label.textContent=piece;row.append(label);
-    const levels=document.createElement('div');levels.className='gear-levels';
-    [180,190,'Sakura'].forEach((level,li)=>{
-      const button=document.createElement('button');button.type='button';button.textContent=level;
-      button.setAttribute('aria-pressed',String(mix[s.name][pi]===li));
-      button.setAttribute('aria-label',`${s.name} ${piece} ${level}`);
-      button.onclick=()=>{mix[s.name][pi]=li;renderBuilder();};
-      levels.append(button);
-    });
-    row.append(levels);picker.append(row);
-  });
-  const table=document.getElementById('builderTable');table.replaceChildren();
-  const totals=builderTotals(s);
-  const hr=table.createTHead().insertRow();
-  for(const label of ['Stat','Full 180','Your mix','Diff']){const th=document.createElement('th');th.scope='col';th.textContent=label;hr.append(th);}
-  const tbody=table.createTBody();
-  for(const [key,unit] of overviewStats){
-    const a=totals.old.get(key),b=totals.cur.get(key);
-    const tr=tbody.insertRow();
-    const th=document.createElement('th');th.scope='row';th.textContent=key;tr.append(th);
-    if(a===undefined||b===undefined){for(let i=0;i<3;i++)tr.insertCell().textContent='-';continue;}
-    const fmt=v=>`${v.toLocaleString('en-US')}${unit}`;
-    tr.insertCell().textContent=fmt(a);
-    tr.insertCell().textContent=fmt(b);
-    const td=tr.insertCell();
-    const d=b-a;
-    const span=document.createElement('span');
-    span.className='diff '+(d>0?'pos':d<0?'neg':'zero');
-    span.textContent=`${d>0?'+':''}${d.toLocaleString('en-US')}${unit}`;
-    td.append(span);
-  }
-  renderBuilderCaps(s);
-}
-function renderOverview(){
-  const table=document.getElementById('overviewTable');
-  table.replaceChildren();
-  const hr=table.createTHead().insertRow();
-  const corner=document.createElement('th');corner.scope='col';corner.textContent='Stat';hr.append(corner);
-  for(const s of schools){const th=document.createElement('th');th.scope='col';th.textContent=s.name;hr.append(th);}
-  const tbody=table.createTBody();
-  const totals=schools.map(s=>fullSetTotals(s));
-  for(const [key,unit] of overviewStats){
-    const tr=tbody.insertRow();
-    const th=document.createElement('th');th.scope='row';th.textContent=key;tr.append(th);
-    schools.forEach((s,i)=>{
-      const [a,b,c]=totals[i].get(key)||[null,null,null];
-      const td=tr.insertCell();
-      if(a===null||b===null){td.textContent='-';return;}
-      const d=b-a;
-      const diff=document.createElement('span');
-      diff.className='diff '+(d>0?'pos':d<0?'neg':'zero');
-      diff.textContent=`${d>0?'+':''}${d.toLocaleString('en-US')}${unit}`;
-      const range=document.createElement('span');range.className='range';
-      range.textContent=`${a.toLocaleString('en-US')}${unit} to ${b.toLocaleString('en-US')}${unit}`;
-      td.append(diff,range);
-      if(c!==null&&c!==undefined){
-        const sd=c-b;
-        const sak=document.createElement('span');
-        sak.className='range gear-sakura-diff '+(sd>0?'pos':sd<0?'neg':'zero');
-        sak.textContent=`Sakura ${c.toLocaleString('en-US')}${unit} (${sd>0?'+':''}${sd.toLocaleString('en-US')}${unit} vs 190)`;
-        td.append(sak);
-      }
-    });
-  }
-  renderCapOverview();
-}
-function renderCapOverview(){
-  const table=document.getElementById('capTable');table.replaceChildren();
-  const hr=table.createTHead().insertRow();
-  const corner=document.createElement('th');corner.scope='col';corner.textContent='Stat';hr.append(corner);
-  for(const s of schools){const th=document.createElement('th');th.scope='col';th.textContent=s.name;hr.append(th);}
-  const tbody=table.createTBody();
-  const zeroPicks=Array(slots.length).fill(0),onePicks=Array(slots.length).fill(1),twoPicks=Array(slots.length).fill(2);
-  const gear=schools.map(s=>({g180:capGearTotals(s,zeroPicks),g190:capGearTotals(s,onePicks),gSak:capGearTotals(s,twoPicks)}));
-  for(const def of capDefs){
-    const tr=tbody.insertRow();
-    const th=document.createElement('th');th.scope='row';th.textContent=def.label;tr.append(th);
-    schools.forEach((s,i)=>{
-      const td=tr.insertCell();
-      if(def.special==='pips'){
-        const g0=gear[i].g180,g1=gear[i].g190,g2=gear[i].gSak;
-        cellNeedOnly(td,0,'');
-        const sub=document.createElement('span');sub.className='range';
-        sub.textContent=`cap +1 / +1; gear ${g0.Pips} / ${g0.Power}`;
-        const sak=document.createElement('span');sak.className='range';
-        sak.textContent=`Sakura ${g2.Pips} / ${g2.Power}`;
-        td.append(sub,sak);
-        return;
-      }
-      const c0=capData[180][def.label][i],c1=capData[190][def.label][i];
-      const g0=gear[i].g180[def.label],g1=gear[i].g190[def.label],g2=gear[i].gSak[def.label];
-      const capRise=c1-c0,gearGain=g1-g0,need=capRise-gearGain;
-      cellNeedOnly(td,need,def.unit);
-      const sub=document.createElement('span');sub.className='range';
-      sub.textContent=`cap ${signed(capRise)}${def.unit}; gear ${signed(gearGain)}${def.unit}`;
-      const needSak=capRise-(g2-g0);
-      const sak=document.createElement('span');
-      sak.className='range gear-sakura-diff '+(needSak>0?'neg':needSak<0?'pos':'zero');
-      sak.textContent=`Sakura: ${needSak>0?`Need +${fmtNum(needSak)}${def.unit}`:needSak<0?`Surplus ${fmtNum(-needSak)}${def.unit}`:'0 needed'}`;
-      td.append(sub,sak);
-      td.title=`${s.name} ${def.label}: ${fmtNum(c0)}${def.unit} to ${fmtNum(c1)}${def.unit} cap; full gear ${fmtNum(g0)}${def.unit} to ${fmtNum(g1)}${def.unit}; Sakura gear ${fmtNum(g2)}${def.unit}`;
-    });
-  }
-}
-function unitFor(label){
-  return label.endsWith(' %')||label.startsWith('Damage')||/damage/.test(label)||label.endsWith('pierce')||label==='Pierce'||label==='Resist'?'%':'';
-}
-function renderSakura(){
+function renderSets190(){
   const s=schools[school],piece=slots[slot];
-  const item=(sakuraGear[s.name]||[])[slots.indexOf(piece)];
-  document.getElementById('sakuraTitle').textContent=`${s.name} - Sakura 190`;
-  document.getElementById('name').textContent=item?`${item.name}  (${s.name} ${piece})`:`Sakura ${piece}`;
-  const card=document.getElementById('sakuraCard');card.replaceChildren();
+  const selected=sets190[set190Index];
+  const item=(selected.gear[s.name]||[])[slots.indexOf(piece)];
+  tabs('setPicker',sets190.map(x=>x.label),i=>{set190Index=i;render();},set190Index,'190 set');
+  document.getElementById('setsTitle').textContent=`${s.name} - ${selected.label}`;
+  document.getElementById('name').textContent=item?`${item.name} (${s.name} ${piece})`:`${selected.label} ${piece}`;
+  const card=document.getElementById('setCard');card.replaceChildren();
   if(item){
     const title=document.createElement('h3');title.textContent=item.name;card.append(title);
-    const meta=document.createElement('p');meta.textContent=`${s.name} ${piece} - Level 190 Sakura gear`;card.append(meta);
+    const meta=document.createElement('p');meta.textContent=`${s.name} ${piece} - Level 190 ${selected.short} gear`;card.append(meta);
     if(item.cards.length){
       const heading=document.createElement('h4');heading.textContent='Item Cards';
       const list=document.createElement('ul');
       item.cards.forEach(cardItem=>{
-        const li=document.createElement('li');
-        li.textContent=cardItem[1]?`${cardItem[0]} x${cardItem[1]}`:cardItem[0];
-        list.append(li);
+        const li=document.createElement('li');li.textContent=cardItem[1]?`${cardItem[0]} x${cardItem[1]}`:cardItem[0];list.append(li);
       });
       card.append(heading,list);
     }
@@ -517,44 +354,153 @@ function renderSakura(){
       card.append(heading,list);
     }
   }
-  const table=document.getElementById('sakuraTable');table.replaceChildren();
+  const table=document.getElementById('setTable');table.replaceChildren();
   const hr=table.createTHead().insertRow();
-  ['Stat','180 Darkmoor','190 Ahamarra','Sakura 190','Sakura vs 190'].forEach((label,i)=>{
-    const th=document.createElement('th');th.scope='col';th.textContent=label;if(i===3||i===4)th.className='group-start';hr.append(th);
+  ['Stat','180','190','Sakura 190','Hanami 190'].forEach((label,i)=>{
+    const th=document.createElement('th');th.scope='col';th.textContent=label;if(i>=3)th.className='group-start';hr.append(th);
   });
   const tbody=table.createTBody();
-  for(const [label,a,b,c] of rowsFor(s,piece)){
-    if((a||0)===0&&(b||0)===0&&(c||0)===0)continue;
+  for(const [label,a,b,c,d] of rowsFor(s,piece)){
+    if([a,b,c,d].every(v=>!v))continue;
     const tr=tbody.insertRow();
     const th=document.createElement('th');th.scope='row';th.textContent=label.replace(/ %$/,'');tr.append(th);
     const unit=unitFor(label);
-    const fmt=v=>v===null||v===undefined?'-':`${v.toLocaleString('en-US')}${unit}`;
-    [a,b,c].forEach(v=>tr.insertCell().textContent=fmt(v));
-    const td=tr.insertCell();
-    if(a===null||b===null||c===null||a===undefined||b===undefined||c===undefined){td.textContent='-';continue;}
-    const d=c-b;
-    const span=document.createElement('span');
-    span.className='diff '+(d>0?'pos':d<0?'neg':'zero');
-    span.textContent=`${d>0?'+':''}${d.toLocaleString('en-US')}${unit}`;
-    td.append(span);
+    valueCell(tr,a,unit);
+    valueCell(tr,b,unit);
+    valueCell(tr,c,unit,c===null||c===undefined||b===null||b===undefined?null:c-b,'190');
+    valueCell(tr,d,unit,d===null||d===undefined||b===null||b===undefined?null:d-b,'190');
   }
 }
-function render(){
-  tabs('views',['Piece comparison','Sakura 190','Full set overview','Build a set','Stat caps'],i=>{view=i;render()},view);
-  const pieceView=view===0,sakuraView=view===1,overview=view===2,builder=view===3,caps=view===4;
-  document.getElementById('schools').hidden=overview;
-  for(const id of ['slots','name'])document.getElementById(id).hidden=overview||builder||caps;
-  document.querySelector('.gear-workspace').hidden=overview||builder||caps||sakuraView;
-  document.getElementById('sakura').hidden=!sakuraView;
-  document.getElementById('overview').hidden=!overview;
-  document.getElementById('builder').hidden=!builder;
-  document.getElementById('caps').hidden=!caps;
-  if(!overview)tabs('schools',schools.map(x=>x.name),i=>{school=i;render()},school);
-  if(pieceView||sakuraView)tabs('slots',slots,i=>{slot=i;render()},slot);
-  if(overview){renderOverview();return;}
-  if(sakuraView){renderSakura();return;}
-  if(builder){renderBuilder();return;}
-  if(caps){renderFullCaps();return;}
+function renderOverview(){
+  const s=schools[school];
+  document.getElementById('overviewTitle').textContent=`${s.name} - full set overview`;
+  const table=document.getElementById('overviewTable');table.replaceChildren();
+  const hr=table.createTHead().insertRow();
+  ['Stat','180 Darkmoor','190 Ahamarra','Sakura 190','Hanami 190'].forEach((label,i)=>{
+    const th=document.createElement('th');th.scope='col';th.textContent=label;if(i>=3)th.className='group-start';hr.append(th);
+  });
+  const totals=fullSetTotals(s);
+  const tbody=table.createTBody();
+  for(const [key,unit] of overviewStats){
+    const tr=tbody.insertRow();
+    const th=document.createElement('th');th.scope='row';th.textContent=key;tr.append(th);
+    const [a,b,c,d]=totals.get(key)||[null,null,null,null];
+    if(a===null||a===undefined||b===null||b===undefined){
+      for(let i=0;i<4;i++)tr.insertCell().textContent='-';
+      continue;
+    }
+    valueCell(tr,a,unit);
+    valueCell(tr,b,unit,b-a,'180');
+    valueCell(tr,c,unit,c-b,'190');
+    valueCell(tr,d,unit,d-b,'190');
+  }
+}
+function renderBuilder(){
+  const s=schools[school];
+  document.getElementById('builderTitle').textContent=`${s.name} - build a set`;
+  const current=mix[s.name];
+  const uniform=current.every(v=>v===current[0])?current[0]:-1;
+  const presets=[['all180',0],['all190',1],['allSakura',2],['allHanami',3]];
+  presets.forEach(([id,pick])=>{
+    const button=document.getElementById(id);if(button)button.setAttribute('aria-pressed',String(uniform===pick));
+  });
+  const picker=document.getElementById('piecePicker');picker.replaceChildren();
+  slots.forEach((piece,pi)=>{
+    const pick=current[pi]||0;
+    const chosenName=pick===0?`${s.old} ${piece}`:pick===1?`${s.new} ${piece}`:((sets190[pick-2]?.gear[s.name]||[])[pi]?.name||`${sets190[pick-2]?.short||''} ${piece}`);
+    const row=document.createElement('div');row.className='gear-pick';
+    const head=document.createElement('div');head.className='gear-pick-head';
+    const slotLabel=document.createElement('span');slotLabel.className='gear-slot-label';slotLabel.textContent=piece;
+    const name=document.createElement('span');name.className='gear-pick-name';name.textContent=chosenName;name.title=chosenName;
+    head.append(slotLabel,name);
+    const levels=document.createElement('div');levels.className='gear-levels';
+    allSetLabels.forEach((label,li)=>{
+      const button=document.createElement('button');button.type='button';button.textContent=label;
+      button.setAttribute('aria-pressed',String(pick===li));
+      button.setAttribute('aria-label',`${s.name} ${piece} ${li===0?'180 Darkmoor':li===1?'190 Ahamarra':sets190[li-2].label}`);
+      button.onclick=()=>{mix[s.name][pi]=li;renderBuilder();};
+      levels.append(button);
+    });
+    row.append(head,levels);picker.append(row);
+  });
+  const g180=capGearTotals(s,Array(slots.length).fill(0));
+  const gMix=capGearTotals(s,current);
+  const summary=document.getElementById('builderSummary');summary.replaceChildren();
+  [['Health','Health',''],['Damage','Damage','%'],['Critical','Critical',''],['Block','Block',''],['Resist','Resist','%']].forEach(([label,key,unit])=>{
+    const card=document.createElement('div');card.className='gear-kpi';
+    const caption=document.createElement('span');caption.className='gear-kpi-label';caption.textContent=label;
+    const value=document.createElement('strong');value.className='gear-kpi-value';value.textContent=`${fmtNum(gMix[key])}${unit}`;
+    const delta=gMix[key]-g180[key];
+    const change=document.createElement('span');change.className='gear-kpi-delta diff '+(delta>0?'pos':delta<0?'neg':'zero');
+    change.textContent=`${delta>0?'+':''}${fmtNum(delta)}${unit} vs 180`;
+    card.append(caption,value,change);summary.append(card);
+  });
+  const table=document.getElementById('builderTable');table.replaceChildren();
+  const hr=table.createTHead().insertRow();
+  ['Stat','180','Your mix','Change','190 cap','Gap'].forEach((label,i)=>{
+    const th=document.createElement('th');th.scope='col';th.textContent=label;if(i===2||i===4)th.className='group-start';hr.append(th);
+  });
+  const tbody=table.createTBody();
+  const i=schools.indexOf(s);
+  for(const def of capDefs){
+    const tr=tbody.insertRow();
+    const th=document.createElement('th');th.scope='row';th.textContent=def.label;tr.append(th);
+    if(def.special==='pips'){
+      tr.insertCell().textContent=`${g180.Pips} / ${g180.Power}`;
+      tr.insertCell().textContent=`${gMix.Pips} / ${gMix.Power}`;
+      tr.insertCell().textContent=`${signed(gMix.Pips-g180.Pips)} / ${signed(gMix.Power-g180.Power)}`;
+      tr.insertCell().textContent='+1 / +1';
+      const td=tr.insertCell();
+      const needP=Math.max(0,1-gMix.Pips),needW=Math.max(0,1-gMix.Power);
+      const gap=document.createElement('span');gap.className='diff '+(needP>0||needW>0?'need':'zero');gap.textContent=`Need ${needP} / ${needW}`;td.append(gap);
+      continue;
+    }
+    const cap=capData[190][def.label][i];
+    const a=g180[def.label],b=gMix[def.label];
+    tr.insertCell().textContent=`${fmtNum(a)}${def.unit}`;
+    tr.insertCell().textContent=`${fmtNum(b)}${def.unit}`;
+    const changeCell=tr.insertCell();
+    const change=document.createElement('span');const delta=b-a;
+    change.className='diff '+(delta>0?'pos':delta<0?'neg':'zero');change.textContent=`${delta>0?'+':''}${fmtNum(delta)}${def.unit}`;changeCell.append(change);
+    tr.insertCell().textContent=`${fmtNum(cap)}${def.unit}`;
+    const gap=tr.insertCell();cellNeedOnly(gap,cap-b,def.unit);
+  }
+}
+function renderFullCaps(){
+  const s=schools[school];
+  document.getElementById('capsTitle').textContent=`${s.name} - stat caps`;
+  const table=document.getElementById('fullCapTable');table.replaceChildren();
+  const hr=table.createTHead().insertRow();
+  ['Stat','Cap 180 → 190','180','190','Sakura 190','Hanami 190'].forEach((label,i)=>{
+    const th=document.createElement('th');th.scope='col';th.textContent=label;if(i>=4)th.className='group-start';hr.append(th);
+  });
+  const tbody=table.createTBody();
+  const i=schools.indexOf(s);
+  const picks0=Array(slots.length).fill(0),picks1=Array(slots.length).fill(1),picks2=Array(slots.length).fill(2),picks3=Array(slots.length).fill(3);
+  const g0=capGearTotals(s,picks0),g1=capGearTotals(s,picks1),gs=capGearTotals(s,picks2),gh=capGearTotals(s,picks3);
+  const addPipsCell=(tr,g)=>{
+    const td=tr.insertCell();
+    const main=document.createElement('span');main.className='value-main';main.textContent=`${g.Pips} / ${g.Power}`;td.append(main);
+    const status=document.createElement('span');const needP=Math.max(0,1-g.Pips),needW=Math.max(0,1-g.Power);
+    status.className='diff '+(needP>0||needW>0?'need':'zero');status.textContent=`Need ${needP} / ${needW}`;td.append(status);
+  };
+  for(const def of capDefs){
+    const tr=tbody.insertRow();
+    const th=document.createElement('th');th.scope='row';th.textContent=def.label;tr.append(th);
+    if(def.special==='pips'){
+      tr.insertCell().textContent='+1 / +1';
+      [g0,g1,gs,gh].forEach(g=>addPipsCell(tr,g));
+      continue;
+    }
+    const c0=capData[180][def.label][i],c1=capData[190][def.label][i];
+    tr.insertCell().textContent=`${fmtNum(c0)}${def.unit} → ${fmtNum(c1)}${def.unit}`;
+    [g0,g1,gs,gh].forEach((g,gi)=>{
+      const td=gapCell(tr,g[def.label],c1,def.unit);
+      if(gi===2||gi===3)td.className='group-start';
+    });
+  }
+}
+function renderPiece(){
   const s=schools[school],piece=slots[slot];
   document.getElementById('name').textContent=`${s.old} ${piece}  ->  ${s.new} ${piece}`;
   draw(document.getElementById('old'),images[0],s,180);
@@ -575,7 +521,29 @@ function render(){
     const note=document.createElement('p');note.textContent='School and universal damage/critical are combined.';box.append(note);
   }
 }
-document.getElementById('all180').onclick=()=>{mix[schools[school].name].fill(0);renderBuilder();};
-document.getElementById('all190').onclick=()=>{mix[schools[school].name].fill(1);renderBuilder();};
-document.getElementById('allSakura').onclick=()=>{mix[schools[school].name].fill(2);renderBuilder();};
-images.forEach(img=>{img.onload=render;img.onerror=()=>{document.getElementById('stats').textContent='A source chart could not load.'}});render();
+function render(){
+  tabs('views',['Piece comparison','190 Sets','Full set overview','Build a set','Stat caps'],i=>{view=i;render();},view);
+  const pieceView=view===0,setsView=view===1,overview=view===2,builder=view===3,caps=view===4;
+  document.getElementById('slots').hidden=!(pieceView||setsView);
+  document.getElementById('name').hidden=overview||builder||caps;
+  document.getElementById('pieceDesc').hidden=!pieceView;
+  document.querySelector('.gear-workspace').hidden=!pieceView;
+  document.getElementById('sets190').hidden=!setsView;
+  document.getElementById('overview').hidden=!overview;
+  document.getElementById('builder').hidden=!builder;
+  document.getElementById('caps').hidden=!caps;
+  tabs('schools',schools.map(x=>x.name),i=>{school=i;render();},school);
+  if(pieceView||setsView)tabs('slots',slots,i=>{slot=i;render();},slot);
+  if(setsView){renderSets190();return;}
+  if(overview){renderOverview();return;}
+  if(builder){renderBuilder();return;}
+  if(caps){renderFullCaps();return;}
+  renderPiece();
+}
+function setAll(pick){mix[schools[school].name].fill(pick);renderBuilder();}
+document.getElementById('all180').onclick=()=>setAll(0);
+document.getElementById('all190').onclick=()=>setAll(1);
+document.getElementById('allSakura').onclick=()=>setAll(2);
+document.getElementById('allHanami').onclick=()=>setAll(3);
+images.forEach(img=>{img.onload=render;img.onerror=()=>{document.getElementById('stats').textContent='A source chart could not load.'};});
+render();

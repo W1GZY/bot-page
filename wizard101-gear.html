@@ -20,10 +20,11 @@
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
     <link rel="stylesheet" href="global.css?v=26178796">
     <link rel="stylesheet" href="brand.css?v=d8de8e56">
-    <link rel="stylesheet" href="wizard101-gear.css?v=be8ae351">
+    <link rel="stylesheet" href="wizard101-gear.css?v=465ce528">
     <script src="layout.js?v=20df8546" defer></script>
-    <script src="wizard101-sakura-data.js?v=b9c8a206"></script>
-    <script src="wizard101-gear.js?v=f1023d96" defer></script>
+    <script src="wizard101-sakura-data.js?v=486bc38f"></script>
+    <script src="wizard101-hanami-data.js?v=8c13e418"></script>
+    <script src="wizard101-gear.js?v=065a1dad" defer></script>
 </head>
 <body data-nav="none" data-title="Wizard101 gear">
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
@@ -85,12 +86,13 @@
         <main class="content gear-app">
             <div class="gear-hero">
                 <h1>Wizard101 gear comparison</h1>
-                <p>180 Darkmoor, 190 Ahamarra, and 190 Sakura: item cards, full-set totals, custom mixes, and stat caps.</p>
+                <p>Compare 180 Darkmoor, 190 Ahamarra, 190 Sakura, and 190 Hanami gear.</p>
             </div>
             <nav id="views" class="gear-tabs" aria-label="View"></nav>
             <nav id="schools" class="gear-tabs" aria-label="School"></nav>
             <nav id="slots" class="gear-tabs gear-tabs--slots" aria-label="Equipment"></nav>
             <p id="name" class="gear-name"></p>
+            <p id="pieceDesc" class="gear-view-desc">180 vs 190 piece by piece.</p>
 
             <div class="gear-workspace">
                 <div class="gear-cards">
@@ -100,37 +102,43 @@
                 <div class="gear-stats" id="stats" aria-live="polite"></div>
             </div>
 
-            <section id="sakura" hidden aria-labelledby="sakuraTitle">
-                <h2 id="sakuraTitle">Sakura 190</h2>
-                <p>Level 190 Sakura gear extracted from alert/items.db, compared with Darkmoor 180 and Ahamarra 190.</p>
-                <div class="gear-sakura-grid">
-                    <div class="gear-sakura-card" id="sakuraCard"></div>
-                    <div class="gear-overview-wrap"><table id="sakuraTable" class="gear-data-table gear-sakura-table"></table></div>
+            <section id="sets190" hidden aria-labelledby="setsTitle">
+                <div class="gear-section-head">
+                    <div>
+                        <h2 id="setsTitle">190 Sets</h2>
+                        <p>Sakura 190 and Hanami 190 compared with 180 and 190.</p>
+                    </div>
+                    <nav id="setPicker" class="gear-tabs gear-tabs--compact" aria-label="190 set"></nav>
+                </div>
+                <div class="gear-set-grid">
+                    <div class="gear-set-card" id="setCard"></div>
+                    <div class="gear-overview-wrap"><table id="setTable" class="gear-data-table gear-set-table"></table></div>
                 </div>
             </section>
 
             <section id="overview" hidden aria-labelledby="overviewTitle">
                 <h2 id="overviewTitle">Full set overview</h2>
-                <p>Total change if you equip all eight pieces (180 to 190), plus the full Sakura 190 set compared with Ahamarra 190.</p>
+                <p>Compare every full set for the selected school.</p>
                 <div class="gear-overview-wrap"><table id="overviewTable" class="gear-data-table"></table></div>
-                <h2 id="capTitle" class="gear-cap-title">Stat caps</h2>
-                <p>If capped at 180 with the full 180 set, Need + is what is still required for the 190 caps after the full 190 set. Sakura compares the full Sakura 190 set from the same 180 baseline.</p>
-                <div class="gear-overview-wrap"><table id="capTable" class="gear-data-table"></table></div>
             </section>
 
             <section id="builder" hidden aria-labelledby="builderTitle">
                 <h2 id="builderTitle">Build a set</h2>
+                <p>Mix pieces from 180, 190, Sakura 190, and Hanami 190.</p>
+                <div class="gear-builder-actions">
+                    <button type="button" id="all180">All 180</button>
+                    <button type="button" id="all190">All 190</button>
+                    <button type="button" id="allSakura">All Sakura</button>
+                    <button type="button" id="allHanami">All Hanami</button>
+                </div>
+                <div id="builderSummary" class="gear-builder-summary" aria-live="polite"></div>
                 <div id="piecePicker" class="gear-picker"></div>
-                <div class="gear-builder-actions"><button type="button" id="all180">All 180</button><button type="button" id="all190">All 190</button><button type="button" id="allSakura">All Sakura</button></div>
                 <div class="gear-overview-wrap"><table id="builderTable" class="gear-data-table"></table></div>
-                <h2 id="builderCapTitle" class="gear-cap-title">Stat caps</h2>
-                <p>Your mix vs the 190 caps. Need + assumes the full 180 set was at the 180 caps.</p>
-                <div class="gear-overview-wrap"><table id="builderCapTable" class="gear-data-table"></table></div>
             </section>
 
             <section id="caps" hidden aria-labelledby="capsTitle">
                 <h2 id="capsTitle">Fire - stat caps</h2>
-                <p>Lacking = cap minus gear. Extra needed* assumes the full 180 set was at the 180 caps; Sakura extra* runs the same check for the full Sakura 190 set.</p>
+                <p>Every full set compared with the 190 caps.</p>
                 <div class="gear-overview-wrap"><table id="fullCapTable" class="gear-data-table"></table></div>
             </section>
         </main>
