@@ -24,7 +24,7 @@
     <script src="layout.js?v=20df8546" defer></script>
     <script src="wizard101-sakura-data.js?v=486bc38f"></script>
     <script src="wizard101-hanami-data.js?v=8c13e418"></script>
-    <script src="wizard101-gear.js?v=ebf02263" defer></script>
+    <script src="wizard101-gear.js?v=2171dd7a" defer></script>
 </head>
 <body data-nav="none" data-title="Wizard101 gear">
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
@@ -126,8 +126,9 @@
 
             <section id="builder" hidden aria-labelledby="builderTitle">
                 <h2 id="builderTitle">Build a set</h2>
-                <p>Build a mix and see the extra stats needed on top of gear for the 190 caps from a 180-cap baseline.</p>
+                <p>Auto-pick favors Damage/Pierce, then Resist, then Health, with extra needed measured from the 180 caps.</p>
                 <div class="gear-builder-actions">
+                    <button type="button" id="autoBest" title="Prioritize Damage and Pierce, then Resist, then Health">Auto-pick best</button>
                     <button type="button" id="all180">All 180</button>
                     <button type="button" id="all190">All 190</button>
                     <button type="button" id="allSakura">All Sakura</button>

@@ -323,6 +323,8 @@ function fullSetTotals(s){
   return totals;
 }
 const mix=Object.fromEntries(schools.map(s=>[s.name,Array(slots.length).fill(0)]));
+const autoPicked={};
+const bestCache={};
 function builderTotals(s){
   const old=new Map(),cur=new Map();
   slots.forEach((piece,pi)=>{
@@ -466,15 +468,85 @@ function renderBuilderBrief(s,g180,gMix){
     const note=document.createElement('p');note.className='gear-brief-surplus';note.textContent=`Surplus: ${surplus.join(', ')}`;host.append(note);
   }
 }
+function bestAutoPicks(s){
+  if(bestCache[s.name])return bestCache[s.name];
+  const defs=capDefs.filter(d=>!d.special);
+  const keys=defs.map(d=>d.label);
+  const count=keys.length;
+  const i=schools.indexOf(s);
+  const capRise=keys.map(k=>capData[190][k][i]-capData[180][k][i]);
+  const baseTotals=capGearTotals(s,Array(slots.length).fill(0));
+  const base=keys.map(k=>baseTotals[k]);
+  const keyIndex=Object.fromEntries(keys.map((k,idx)=>[k,idx]));
+  const contributions=slots.map(piece=>{
+    const rows=rowsFor(s,piece);
+    return [0,1,2,3].map(pick=>{
+      const values=new Array(count).fill(0);
+      for(const [label,a,b,c,d] of rows){
+        if(a===null||b===null)continue;
+        const idx=keyIndex[gearCapKey[canonicalStat(s,label)]];
+        if(idx!==undefined)values[idx]+=pick===3?d:pick===2?c:pick===1?b:a;
+      }
+      return values;
+    });
+  });
+  const sums=new Array(count).fill(0);
+  const currentPicks=new Array(slots.length).fill(0);
+  let bestScore=null,bestPicks=null;
+  const visit=pi=>{
+    if(pi===slots.length){
+      let dp=0,maxdp=0,resist=0,health=0,all=0;
+      for(let j=0;j<count;j++){
+        const extra=capRise[j]-(sums[j]-base[j]);
+        const missing=extra>0?extra:0;
+        const key=keys[j];
+        if(key==='Damage'||key==='Pierce'){
+          dp+=missing;
+          if(missing>maxdp)maxdp=missing;
+        }else if(key==='Resist')resist=missing;
+        else if(key==='Health')health=missing;
+        all+=missing;
+      }
+      let better=!bestScore;
+      if(bestScore){
+        if(dp!==bestScore[0])better=dp<bestScore[0];
+        else if(maxdp!==bestScore[1])better=maxdp<bestScore[1];
+        else if(resist!==bestScore[2])better=resist<bestScore[2];
+        else if(health!==bestScore[3])better=health<bestScore[3];
+        else if(all!==bestScore[4])better=all<bestScore[4];
+      }
+      if(better){bestScore=[dp,maxdp,resist,health,all];bestPicks=currentPicks.slice();}
+      return;
+    }
+    for(let pick=0;pick<4;pick++){
+      currentPicks[pi]=pick;
+      const add=contributions[pi][pick];
+      for(let j=0;j<count;j++)sums[j]+=add[j];
+      visit(pi+1);
+      for(let j=0;j<count;j++)sums[j]-=add[j];
+    }
+  };
+  visit(0);
+  const result={picks:bestPicks,score:bestScore};
+  bestCache[s.name]=result;
+  return result;
+}
 function renderBuilder(){
   const s=schools[school];
   document.getElementById('builderTitle').textContent=`${s.name} - build a set`;
+  const best=bestAutoPicks(s);
+  if(!autoPicked[s.name]){
+    mix[s.name]=best.picks.slice();
+    autoPicked[s.name]=true;
+  }
   const current=mix[s.name];
   const uniform=current.every(v=>v===current[0])?current[0]:-1;
   const presets=[['all180',0],['all190',1],['allSakura',2],['allHanami',3]];
   presets.forEach(([id,pick])=>{
     const button=document.getElementById(id);if(button)button.setAttribute('aria-pressed',String(uniform===pick));
   });
+  const autoButton=document.getElementById('autoBest');
+  if(autoButton)autoButton.setAttribute('aria-pressed',String(current.every((v,pi)=>v===best.picks[pi])));
   const picker=document.getElementById('piecePicker');picker.replaceChildren();
   slots.forEach((piece,pi)=>{
     const pick=current[pi]||0;
@@ -614,7 +686,8 @@ function render(){
   if(caps){renderFullCaps();return;}
   renderPiece();
 }
-function setAll(pick){mix[schools[school].name].fill(pick);renderBuilder();}
+function setAll(pick){const name=schools[school].name;mix[name].fill(pick);autoPicked[name]=true;renderBuilder();}
+document.getElementById('autoBest').onclick=()=>{const name=schools[school].name;mix[name]=bestAutoPicks(schools[school]).picks.slice();autoPicked[name]=true;renderBuilder();};
 document.getElementById('all180').onclick=()=>setAll(0);
 document.getElementById('all190').onclick=()=>setAll(1);
 document.getElementById('allSakura').onclick=()=>setAll(2);
