@@ -252,6 +252,11 @@ const gearCapKey={
   'Block rating':'Block','School pip conversion':'Pip Conserve','Universal pip conversion':'Pip Conserve',
   'Power pip chance':'Power Pip %','Archmastery rating':'Archmastery','Shadow rating':'Shadow','Outgoing Heal':'Outgoing Heal'
 };
+const briefLabels={
+  Health:'HP',Mana:'Mana',Damage:'DMG',Pierce:'Pierce',Resist:'Resist',Accuracy:'Acc',
+  Critical:'Crit',Block:'Block','Pip Conserve':'Pip Conv','Power Pip %':'Power Pip',
+  Shadow:'Shadow','Outgoing Heal':'Out Heal',Archmastery:'Arch'
+};
 const fmtNum=v=>v.toLocaleString('en-US');
 const signed=v=>`${v>0?'+':''}${fmtNum(v)}`;
 function unitFor(label){
@@ -277,10 +282,15 @@ function valueCell(tr,value,unit,delta,reference){
   if(delta!==null&&delta!==undefined)td.append(deltaSpan(delta,unit,reference));
   return td;
 }
-function gapCell(tr,value,cap,unit){
+function extraNeeded(def,index,base,current){
+  const c0=capData[180][def.label][index],c1=capData[190][def.label][index];
+  return (c1-c0)-(current[def.label]-base[def.label]);
+}
+function setNeedCell(tr,value,need,unit,title){
   const td=tr.insertCell();
   const main=document.createElement('span');main.className='value-main';main.textContent=`${fmtNum(value)}${unit}`;td.append(main);
-  cellNeedOnly(td,cap-value,unit);
+  cellNeedOnly(td,need,unit);
+  if(title)td.title=title;
   return td;
 }
 function capGearTotals(s,picks){
@@ -394,6 +404,67 @@ function renderOverview(){
     valueCell(tr,c,unit,c-b,'190');
     valueCell(tr,d,unit,d-b,'190');
   }
+  renderOverviewExtra(s);
+}
+function renderOverviewExtra(s){
+  const table=document.getElementById('overviewExtraTable');table.replaceChildren();
+  const hr=table.createTHead().insertRow();
+  ['Stat','Cap rise','190 Ahamarra','Sakura 190','Hanami 190'].forEach((label,i)=>{
+    const th=document.createElement('th');th.scope='col';th.textContent=label;if(i>=3)th.className='group-start';hr.append(th);
+  });
+  const tbody=table.createTBody();
+  const i=schools.indexOf(s);
+  const base=capGearTotals(s,Array(slots.length).fill(0));
+  const sets=[
+    capGearTotals(s,Array(slots.length).fill(1)),
+    capGearTotals(s,Array(slots.length).fill(2)),
+    capGearTotals(s,Array(slots.length).fill(3))
+  ];
+  for(const def of capDefs){
+    const tr=tbody.insertRow();
+    const th=document.createElement('th');th.scope='row';th.textContent=def.label;tr.append(th);
+    if(def.special==='pips'){
+      tr.insertCell().textContent='0 / 0';
+      for(let si=0;si<3;si++)tr.insertCell().textContent='0 / 0';
+      continue;
+    }
+    const c0=capData[180][def.label][i],c1=capData[190][def.label][i];
+    const capRise=c1-c0;
+    const rise=document.createElement('span');rise.className='value-main';rise.textContent=`${capRise>0?'+':''}${fmtNum(capRise)}${def.unit}`;tr.insertCell().append(rise);
+    sets.forEach((g,si)=>{
+      const extra=capRise-(g[def.label]-base[def.label]);
+      const td=tr.insertCell();cellNeedOnly(td,extra,def.unit);
+      td.title=`190 cap ${fmtNum(c1)}${def.unit} vs 180 cap ${fmtNum(c0)}${def.unit}; full-set gear ${fmtNum(g[def.label])}${def.unit} vs 180 gear ${fmtNum(base[def.label])}${def.unit}`;
+      if(si>=1)td.className='group-start';
+    });
+  }
+}
+function renderBuilderBrief(s,g180,gMix){
+  const host=document.getElementById('builderBrief');host.replaceChildren();
+  const i=schools.indexOf(s);
+  const title=document.createElement('strong');title.textContent='Still needed for 190 caps';
+  const chips=document.createElement('div');chips.className='gear-brief-chips';
+  const surplus=[];
+  let needed=0;
+  for(const def of capDefs){
+    if(def.special==='pips')continue;
+    const extra=extraNeeded(def,i,g180,gMix);
+    if(extra>0){
+      needed++;
+      const chip=document.createElement('span');chip.className='gear-brief-chip';
+      chip.textContent=`+${fmtNum(extra)}${def.unit} ${briefLabels[def.label]||def.label}`;
+      chips.append(chip);
+    }else if(extra<0){
+      surplus.push(`${fmtNum(-extra)}${def.unit} ${briefLabels[def.label]||def.label}`);
+    }
+  }
+  if(!needed){
+    const chip=document.createElement('span');chip.className='gear-brief-chip zero';chip.textContent='All 190 cap increases covered';chips.append(chip);
+  }
+  host.append(title,chips);
+  if(surplus.length){
+    const note=document.createElement('p');note.className='gear-brief-surplus';note.textContent=`Surplus: ${surplus.join(', ')}`;host.append(note);
+  }
 }
 function renderBuilder(){
   const s=schools[school];
@@ -435,9 +506,10 @@ function renderBuilder(){
     change.textContent=`${delta>0?'+':''}${fmtNum(delta)}${unit} vs 180`;
     card.append(caption,value,change);summary.append(card);
   });
+  renderBuilderBrief(s,g180,gMix);
   const table=document.getElementById('builderTable');table.replaceChildren();
   const hr=table.createTHead().insertRow();
-  ['Stat','180','Your mix','Change','190 cap','Gap'].forEach((label,i)=>{
+  ['Stat','180','Your mix','Change','190 cap','Extra needed*'].forEach((label,i)=>{
     const th=document.createElement('th');th.scope='col';th.textContent=label;if(i===2||i===4)th.className='group-start';hr.append(th);
   });
   const tbody=table.createTBody();
@@ -450,20 +522,22 @@ function renderBuilder(){
       tr.insertCell().textContent=`${gMix.Pips} / ${gMix.Power}`;
       tr.insertCell().textContent=`${signed(gMix.Pips-g180.Pips)} / ${signed(gMix.Power-g180.Power)}`;
       tr.insertCell().textContent='+1 / +1';
-      const td=tr.insertCell();
-      const needP=Math.max(0,1-gMix.Pips),needW=Math.max(0,1-gMix.Power);
-      const gap=document.createElement('span');gap.className='diff '+(needP>0||needW>0?'need':'zero');gap.textContent=`Need ${needP} / ${needW}`;td.append(gap);
+      const td=tr.insertCell();cellNeedOnly(td,0,'');
       continue;
     }
-    const cap=capData[190][def.label][i];
+    const c0=capData[180][def.label][i],cap=capData[190][def.label][i];
     const a=g180[def.label],b=gMix[def.label];
     tr.insertCell().textContent=`${fmtNum(a)}${def.unit}`;
     tr.insertCell().textContent=`${fmtNum(b)}${def.unit}`;
     const changeCell=tr.insertCell();
     const change=document.createElement('span');const delta=b-a;
     change.className='diff '+(delta>0?'pos':delta<0?'neg':'zero');change.textContent=`${delta>0?'+':''}${fmtNum(delta)}${def.unit}`;changeCell.append(change);
-    tr.insertCell().textContent=`${fmtNum(cap)}${def.unit}`;
-    const gap=tr.insertCell();cellNeedOnly(gap,cap-b,def.unit);
+    const capCell=tr.insertCell();
+    const capMain=document.createElement('span');capMain.className='value-main';capMain.textContent=`${fmtNum(cap)}${def.unit}`;capCell.append(capMain);
+    const capSub=document.createElement('span');capSub.className='range';capSub.textContent=`180 cap ${fmtNum(c0)}${def.unit}`;capCell.append(capSub);
+    const extra=extraNeeded(def,i,g180,gMix);
+    const need=tr.insertCell();cellNeedOnly(need,extra,def.unit);
+    need.title=`190 cap ${fmtNum(cap)}${def.unit} vs 180 cap ${fmtNum(c0)}${def.unit}; gear ${fmtNum(b)}${def.unit} vs ${fmtNum(a)}${def.unit}`;
   }
 }
 function renderFullCaps(){
@@ -481,8 +555,7 @@ function renderFullCaps(){
   const addPipsCell=(tr,g)=>{
     const td=tr.insertCell();
     const main=document.createElement('span');main.className='value-main';main.textContent=`${g.Pips} / ${g.Power}`;td.append(main);
-    const status=document.createElement('span');const needP=Math.max(0,1-g.Pips),needW=Math.max(0,1-g.Power);
-    status.className='diff '+(needP>0||needW>0?'need':'zero');status.textContent=`Need ${needP} / ${needW}`;td.append(status);
+    const status=document.createElement('span');status.className='diff zero';status.textContent='0 / 0';td.append(status);
   };
   for(const def of capDefs){
     const tr=tbody.insertRow();
@@ -495,7 +568,8 @@ function renderFullCaps(){
     const c0=capData[180][def.label][i],c1=capData[190][def.label][i];
     tr.insertCell().textContent=`${fmtNum(c0)}${def.unit} → ${fmtNum(c1)}${def.unit}`;
     [g0,g1,gs,gh].forEach((g,gi)=>{
-      const td=gapCell(tr,g[def.label],c1,def.unit);
+      const extra=extraNeeded(def,i,g0,g);
+      const td=setNeedCell(tr,g[def.label],extra,def.unit,`190 cap ${fmtNum(c1)}${def.unit} vs 180 cap ${fmtNum(c0)}${def.unit}; gear ${fmtNum(g[def.label])}${def.unit} vs 180 gear ${fmtNum(g0[def.label])}${def.unit}`);
       if(gi===2||gi===3)td.className='group-start';
     });
   }

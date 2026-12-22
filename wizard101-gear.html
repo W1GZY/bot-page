@@ -20,11 +20,11 @@
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
     <link rel="stylesheet" href="global.css?v=26178796">
     <link rel="stylesheet" href="brand.css?v=d8de8e56">
-    <link rel="stylesheet" href="wizard101-gear.css?v=465ce528">
+    <link rel="stylesheet" href="wizard101-gear.css?v=e062ba0e">
     <script src="layout.js?v=20df8546" defer></script>
     <script src="wizard101-sakura-data.js?v=486bc38f"></script>
     <script src="wizard101-hanami-data.js?v=8c13e418"></script>
-    <script src="wizard101-gear.js?v=065a1dad" defer></script>
+    <script src="wizard101-gear.js?v=ebf02263" defer></script>
 </head>
 <body data-nav="none" data-title="Wizard101 gear">
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
@@ -118,27 +118,30 @@
 
             <section id="overview" hidden aria-labelledby="overviewTitle">
                 <h2 id="overviewTitle">Full set overview</h2>
-                <p>Compare every full set for the selected school.</p>
+                <p>Full-set totals and extra stats needed on top of gear for the 190 caps from a 180-cap baseline.</p>
                 <div class="gear-overview-wrap"><table id="overviewTable" class="gear-data-table"></table></div>
+                <h2 id="overviewExtraTitle" class="gear-cap-title">Extra needed for 190 caps</h2>
+                <div class="gear-overview-wrap"><table id="overviewExtraTable" class="gear-data-table"></table></div>
             </section>
 
             <section id="builder" hidden aria-labelledby="builderTitle">
                 <h2 id="builderTitle">Build a set</h2>
-                <p>Mix pieces from 180, 190, Sakura 190, and Hanami 190.</p>
+                <p>Build a mix and see the extra stats needed on top of gear for the 190 caps from a 180-cap baseline.</p>
                 <div class="gear-builder-actions">
                     <button type="button" id="all180">All 180</button>
                     <button type="button" id="all190">All 190</button>
                     <button type="button" id="allSakura">All Sakura</button>
                     <button type="button" id="allHanami">All Hanami</button>
                 </div>
-                <div id="builderSummary" class="gear-builder-summary" aria-live="polite"></div>
                 <div id="piecePicker" class="gear-picker"></div>
+                <div id="builderSummary" class="gear-builder-summary" aria-live="polite"></div>
+                <div id="builderBrief" class="gear-brief" aria-live="polite"></div>
                 <div class="gear-overview-wrap"><table id="builderTable" class="gear-data-table"></table></div>
             </section>
 
             <section id="caps" hidden aria-labelledby="capsTitle">
                 <h2 id="capsTitle">Fire - stat caps</h2>
-                <p>Every full set compared with the 190 caps.</p>
+                <p>Full-set gear and extra stats needed for the 190 caps from the 180-cap baseline.</p>
                 <div class="gear-overview-wrap"><table id="fullCapTable" class="gear-data-table"></table></div>
             </section>
         </main>
