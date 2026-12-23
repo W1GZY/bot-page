@@ -468,6 +468,12 @@ const capData={
     Archmastery:[381,381,381,381,381,381,381]
   }
 };
+function baseStatDefault(key,level){
+  if(key==='Power Pip %'||key==='Power pip chance'||key==='Power pip chance %')return 40;
+  if(key==='Shadow'||key==='Shadow rating')return level===180?90:95;
+  if(key==='Archmastery'||key==='Archmastery rating')return level===180?144:151;
+  return 0;
+}
 const capDefs=[
   ['Health',''],['Mana',''],['Damage','%'],['Pierce','%'],['Resist','%'],['Accuracy','%'],
   ['Critical',''],['Block',''],['Pip Conserve',''],['Power Pip %','%'],
@@ -511,7 +517,8 @@ function valueCell(tr,value,unit,delta,reference){
 }
 function extraNeeded(def,index,base,current){
   const c0=capData[180][def.label][index],c1=capData[190][def.label][index];
-  return (c1-c0)-(current[def.label]-base[def.label]);
+  const rise=(c1-baseStatDefault(def.label,190))-(c0-baseStatDefault(def.label,180));
+  return rise-(current[def.label]-base[def.label]);
 }
 function setNeedCell(tr,value,need,unit,title){
   const td=tr.insertCell();
@@ -630,10 +637,11 @@ function renderOverview(){
       for(let i=0;i<4;i++)tr.insertCell().textContent='-';
       continue;
     }
-    valueCell(tr,a,unit);
-    valueCell(tr,b,unit,b-a,'180');
-    valueCell(tr,c,unit,c-b,'190');
-    valueCell(tr,d,unit,d-b,'190');
+    const a180=a+baseStatDefault(key,180),b190=b+baseStatDefault(key,190),c190=c+baseStatDefault(key,190),d190=d+baseStatDefault(key,190);
+    valueCell(tr,a180,unit);
+    valueCell(tr,b190,unit,b190-a180,'180');
+    valueCell(tr,c190,unit,c190-b190,'190');
+    valueCell(tr,d190,unit,d190-b190,'190');
   }
   renderOverviewExtra(s);
 }
@@ -663,9 +671,10 @@ function renderOverviewExtra(s){
     const capRise=c1-c0;
     const rise=document.createElement('span');rise.className='value-main';rise.textContent=`${capRise>0?'+':''}${fmtNum(capRise)}${def.unit}`;tr.insertCell().append(rise);
     sets.forEach((g,si)=>{
-      const extra=capRise-(g[def.label]-base[def.label]);
+      const extra=extraNeeded(def,i,base,g);
       const td=tr.insertCell();cellNeedOnly(td,extra,def.unit);
-      td.title=`190 cap ${fmtNum(c1)}${def.unit} vs 180 cap ${fmtNum(c0)}${def.unit}; full-set gear ${fmtNum(g[def.label])}${def.unit} vs 180 gear ${fmtNum(base[def.label])}${def.unit}`;
+      const total190=g[def.label]+baseStatDefault(def.label,190),total180=base[def.label]+baseStatDefault(def.label,180);
+      td.title=`190 cap ${fmtNum(c1)}${def.unit} vs 180 cap ${fmtNum(c0)}${def.unit}; full-set total ${fmtNum(total190)}${def.unit} vs 180 total ${fmtNum(total180)}${def.unit}`;
       if(si>=1)td.className='group-start';
     });
   }
@@ -703,7 +712,7 @@ function bestAutoPicks(s){
   const keys=defs.map(d=>d.label);
   const count=keys.length;
   const i=schools.indexOf(s);
-  const capRise=keys.map(k=>capData[190][k][i]-capData[180][k][i]);
+  const capRise=keys.map(k=>(capData[190][k][i]-baseStatDefault(k,190))-(capData[180][k][i]-baseStatDefault(k,180)));
   const baseTotals=capGearTotals(s,Array(slots.length).fill(0));
   const base=keys.map(k=>baseTotals[k]);
   const keyIndex=Object.fromEntries(keys.map((k,idx)=>[k,idx]));
@@ -852,7 +861,7 @@ function buildCapGearStates(s,locks=null){
   const keys=capKeys;
   const count=keys.length;
   const i=schools.indexOf(s);
-  const caps=keys.map(key=>capData[190][key][i]);
+  const caps=keys.map(key=>capData[190][key][i]-baseStatDefault(key,190));
   const pickCount=allSetLabels.length+altPickDefs.length;
   const contributions=slots.map(piece=>Array.from({length:pickCount},(_,pick)=>{
     const values=new Array(count).fill(0);
@@ -1021,7 +1030,7 @@ function renderBuilder(){
       continue;
     }
     const c0=capData[180][def.label][i],cap=capData[190][def.label][i];
-    const a=g180[def.label],b=gMix[def.label];
+    const a=g180[def.label]+baseStatDefault(def.label,180),b=gMix[def.label]+baseStatDefault(def.label,190);
     tr.insertCell().textContent=`${fmtNum(a)}${def.unit}`;
     tr.insertCell().textContent=`${fmtNum(b)}${def.unit}`;
     const changeCell=tr.insertCell();
@@ -1032,7 +1041,7 @@ function renderBuilder(){
     const capSub=document.createElement('span');capSub.className='range';capSub.textContent=`180 cap ${fmtNum(c0)}${def.unit}`;capCell.append(capSub);
     const extra=extraNeeded(def,i,g180,gMix);
     const need=tr.insertCell();cellNeedOnly(need,extra,def.unit);
-    need.title=`190 cap ${fmtNum(cap)}${def.unit} vs 180 cap ${fmtNum(c0)}${def.unit}; gear ${fmtNum(b)}${def.unit} vs ${fmtNum(a)}${def.unit}`;
+    need.title=`190 cap ${fmtNum(cap)}${def.unit} vs 180 cap ${fmtNum(c0)}${def.unit}; total ${fmtNum(b)}${def.unit} vs ${fmtNum(a)}${def.unit}`;
   }
 }
 function renderFullCaps(){
@@ -1063,8 +1072,11 @@ function renderFullCaps(){
     const c0=capData[180][def.label][i],c1=capData[190][def.label][i];
     tr.insertCell().textContent=`${fmtNum(c0)}${def.unit} → ${fmtNum(c1)}${def.unit}`;
     [g0,g1,gs,gh].forEach((g,gi)=>{
+      const base=baseStatDefault(def.label,gi===0?180:190);
+      const total=g[def.label]+base;
+      const total180=g0[def.label]+baseStatDefault(def.label,180);
       const extra=extraNeeded(def,i,g0,g);
-      const td=setNeedCell(tr,g[def.label],extra,def.unit,`190 cap ${fmtNum(c1)}${def.unit} vs 180 cap ${fmtNum(c0)}${def.unit}; gear ${fmtNum(g[def.label])}${def.unit} vs 180 gear ${fmtNum(g0[def.label])}${def.unit}`);
+      const td=setNeedCell(tr,total,extra,def.unit,`190 cap ${fmtNum(c1)}${def.unit} vs 180 cap ${fmtNum(c0)}${def.unit}; total ${fmtNum(total)}${def.unit} vs 180 total ${fmtNum(total180)}${def.unit}`);
       if(gi===2||gi===3)td.className='group-start';
     });
   }
@@ -1430,16 +1442,18 @@ function renderCapPlan(){
     const unit=def?def.unit:'';
     const primary=capPlanPrimary.includes(key);
     const gear=result.gearTotals[key]||0;
+    const base=primary?0:baseStatDefault(key,190);
     const jewel=primary?(result.jewelTotals[key]||0):0;
     const pet=primary?(result.petTotals[key]||0):0;
     const mount=primary?(result.mountTotals[key]||0):0;
-    const total=primary?result.totals[key]:gear;
+    const total=primary?result.totals[key]:gear+base;
     const cap=capData[190][key][i];
     const need=cap-total;
     const tr=tbody.insertRow();
     if(key===ordered[capPlanPrimary.length])tr.className='gear-bonus-start';
     const th=document.createElement('th');th.scope='row';setStatLabel(th,def?def.label:key);tr.append(th);
     const gearTd=tr.insertCell();const gearMain=document.createElement('span');gearMain.className='value-main';gearMain.textContent=`${fmtNum(gear)}${unit}`;gearTd.append(gearMain);
+    if(base){const baseSub=document.createElement('span');baseSub.className='range';baseSub.textContent=`+${fmtNum(base)}${unit} base`;gearTd.append(baseSub);}
     tr.insertCell().textContent=jewel?`+${fmtNum(jewel)}${unit}`:'-';
     tr.insertCell().textContent=pet?`+${fmtNum(pet)}${unit}`:'-';
     tr.insertCell().textContent=mount?`+${fmtNum(mount)}${unit}`:'-';
