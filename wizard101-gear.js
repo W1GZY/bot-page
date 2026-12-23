@@ -468,6 +468,8 @@ const capData={
     Archmastery:[381,381,381,381,381,381,381]
   }
 };
+const baseSpellAccuracyBySchool={Fire:75,Ice:80,Storm:70,Myth:80,Life:90,Death:85,Balance:85};
+function baseSpellAccuracyFor(s){return baseSpellAccuracyBySchool[s&&s.name]||0;}
 function baseStatDefault(key,level){
   if(key==='Power Pip %'||key==='Power pip chance'||key==='Power pip chance %')return 40;
   if(key==='Shadow'||key==='Shadow rating')return level===180?90:95;
@@ -508,11 +510,15 @@ function deltaSpan(value,unit,reference){
   span.textContent=`${value>0?'+':''}${fmtNum(value)}${unit} vs ${reference}`;
   return span;
 }
-function valueCell(tr,value,unit,delta,reference){
+function appendOkNote(td,text){
+  const note=document.createElement('span');note.className='range cap-ok-note';note.textContent=text;td.append(note);
+}
+function valueCell(tr,value,unit,delta,reference,okNote=''){
   const td=tr.insertCell();
   if(value===null||value===undefined){td.textContent='-';return td;}
-  const main=document.createElement('span');main.className='value-main';main.textContent=`${fmtNum(value)}${unit}`;td.append(main);
+  const main=document.createElement('span');main.className='value-main'+(okNote?' cap-ok':'');main.textContent=`${fmtNum(value)}${unit}`;td.append(main);
   if(delta!==null&&delta!==undefined)td.append(deltaSpan(delta,unit,reference));
+  if(okNote)appendOkNote(td,okNote);
   return td;
 }
 function extraNeeded(def,index,base,current){
@@ -520,9 +526,10 @@ function extraNeeded(def,index,base,current){
   const rise=(c1-baseStatDefault(def.label,190))-(c0-baseStatDefault(def.label,180));
   return rise-(current[def.label]-base[def.label]);
 }
-function setNeedCell(tr,value,need,unit,title){
+function setNeedCell(tr,value,need,unit,title,okNote=''){
   const td=tr.insertCell();
-  const main=document.createElement('span');main.className='value-main';main.textContent=`${fmtNum(value)}${unit}`;td.append(main);
+  const main=document.createElement('span');main.className='value-main'+(okNote?' cap-ok':'');main.textContent=`${fmtNum(value)}${unit}`;td.append(main);
+  if(okNote)appendOkNote(td,okNote);
   cellNeedOnly(td,need,unit);
   if(title)td.title=title;
   return td;
@@ -638,10 +645,13 @@ function renderOverview(){
       continue;
     }
     const a180=a+baseStatDefault(key,180),b190=b+baseStatDefault(key,190),c190=c+baseStatDefault(key,190),d190=d+baseStatDefault(key,190);
-    valueCell(tr,a180,unit);
-    valueCell(tr,b190,unit,b190-a180,'180');
-    valueCell(tr,c190,unit,c190-b190,'190');
-    valueCell(tr,d190,unit,d190-b190,'190');
+    const pipKey=key==='Power pip chance',accKey=key==='Accuracy';
+    const baseAcc=baseSpellAccuracyFor(s);
+    const okNoteFor=v=>pipKey&&v>=100?'100% reached':accKey&&v+baseAcc>=100?'100% spell accuracy':'';
+    valueCell(tr,a180,unit,null,null,okNoteFor(a180));
+    valueCell(tr,b190,unit,b190-a180,'180',okNoteFor(b190));
+    valueCell(tr,c190,unit,c190-b190,'190',okNoteFor(c190));
+    valueCell(tr,d190,unit,d190-b190,'190',okNoteFor(d190));
   }
   renderOverviewExtra(s);
 }
@@ -1031,8 +1041,16 @@ function renderBuilder(){
     }
     const c0=capData[180][def.label][i],cap=capData[190][def.label][i];
     const a=g180[def.label]+baseStatDefault(def.label,180),b=gMix[def.label]+baseStatDefault(def.label,190);
-    tr.insertCell().textContent=`${fmtNum(a)}${def.unit}`;
-    tr.insertCell().textContent=`${fmtNum(b)}${def.unit}`;
+    const baseAcc=baseSpellAccuracyFor(s);
+    const okNoteForValue=value=>def.label==='Power Pip %'&&value>=100?'100% reached':def.label==='Accuracy'&&value+baseAcc>=100?'100% spell accuracy':'';
+    const putValue=(value)=>{
+      const cell=tr.insertCell();
+      const okNote=okNoteForValue(value);
+      const main=document.createElement('span');main.className='value-main'+(okNote?' cap-ok':'');main.textContent=`${fmtNum(value)}${def.unit}`;cell.append(main);
+      if(okNote)appendOkNote(cell,okNote);
+    };
+    putValue(a);
+    putValue(b);
     const changeCell=tr.insertCell();
     const change=document.createElement('span');const delta=b-a;
     change.className='diff '+(delta>0?'pos':delta<0?'neg':'zero');change.textContent=`${delta>0?'+':''}${fmtNum(delta)}${def.unit}`;changeCell.append(change);
@@ -1076,7 +1094,8 @@ function renderFullCaps(){
       const total=g[def.label]+base;
       const total180=g0[def.label]+baseStatDefault(def.label,180);
       const extra=extraNeeded(def,i,g0,g);
-      const td=setNeedCell(tr,total,extra,def.unit,`190 cap ${fmtNum(c1)}${def.unit} vs 180 cap ${fmtNum(c0)}${def.unit}; total ${fmtNum(total)}${def.unit} vs 180 total ${fmtNum(total180)}${def.unit}`);
+      const okNote=def.label==='Power Pip %'&&total>=100?'100% reached':def.label==='Accuracy'&&total+baseSpellAccuracyFor(s)>=100?'100% spell accuracy':'';
+      const td=setNeedCell(tr,total,extra,def.unit,`190 cap ${fmtNum(c1)}${def.unit} vs 180 cap ${fmtNum(c0)}${def.unit}; total ${fmtNum(total)}${def.unit} vs 180 total ${fmtNum(total180)}${def.unit}`,okNote);
       if(gi===2||gi===3)td.className='group-start';
     });
   }
@@ -1241,7 +1260,7 @@ function renderCapPlan(){
   const summary=document.getElementById('capPlanSummary');summary.replaceChildren();
   const prevTotals=kpiSnapshot&&kpiSnapshot.school===s.name?kpiSnapshot.totals:null;
   const nextTotals={};
-  [['Damage','Damage','%'],['Pierce','Pierce','%'],['Resist','Resist','%'],['Health (gear + pet)','Health','']].forEach(([label,key,unit])=>{
+  [['Damage','Damage','%'],['Pierce','Pierce','%'],['Resist','Resist','%'],['Health','Health','']].forEach(([label,key,unit])=>{
     const total=result.totals[key],cap=result.caps[key],need=result.need[key];
     nextTotals[key]=total;
     const card=document.createElement('div');card.className='gear-kpi';
@@ -1457,7 +1476,10 @@ function renderCapPlan(){
     tr.insertCell().textContent=jewel?`+${fmtNum(jewel)}${unit}`:'-';
     tr.insertCell().textContent=pet?`+${fmtNum(pet)}${unit}`:'-';
     tr.insertCell().textContent=mount?`+${fmtNum(mount)}${unit}`:'-';
-    const totalTd=tr.insertCell();const totalMain=document.createElement('span');totalMain.className='value-main';totalMain.textContent=`${fmtNum(total)}${unit}`;totalTd.append(totalMain);
+    const okNote=key==='Power Pip %'&&total>=100?'100% reached':key==='Accuracy'&&total+baseSpellAccuracyFor(s)>=100?'100% spell accuracy':'';
+    const totalTd=tr.insertCell();const totalMain=document.createElement('span');totalMain.className='value-main'+(okNote?' cap-ok':'');totalMain.textContent=`${fmtNum(total)}${unit}`;totalTd.append(totalMain);
+    if(okNote)appendOkNote(totalTd,okNote);
+    if(key==='Accuracy')totalTd.title=`${s.name} base spell accuracy ${fmtNum(baseSpellAccuracyFor(s))}% + ${fmtNum(total)}${unit} = ${fmtNum(total+baseSpellAccuracyFor(s))}%`;
     tr.insertCell().textContent=`${fmtNum(cap)}${unit}`;
     const needTd=tr.insertCell();cellNeedOnly(needTd,need,unit);
   });

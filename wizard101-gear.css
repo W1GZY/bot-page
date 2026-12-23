@@ -125,6 +125,8 @@ body.gear-standalone .content-wrapper { margin-left: 0; width: 100%; max-width: 
 .gear-data-table tbody tr:hover th { background: var(--bg-card-hover); }
 .gear-data-table td:last-child { color: var(--text-primary); }
 .gear-data-table .value-main { display: block; font-weight: 600; }
+.gear-data-table .value-main.cap-ok { color: #8fd19e; }
+.gear-data-table .cap-ok-note { color: #8fd19e; font-weight: 700; }
 .gear-data-table .diff { display: block; font-weight: 700; margin-top: 2px; font-size: 0.72rem; }
 .gear-data-table .diff.pos { color: var(--accent); }
 .gear-data-table .diff.neg { color: #d18b8b; }
