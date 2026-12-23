@@ -402,12 +402,12 @@
     });
 
     // Hero numbers roll up the first time the stats grid enters the viewport.
-    // Non-numeric labels and the live server count are skipped, so nothing
-    // overwrites data set elsewhere, and reduced motion leaves the numbers alone.
+    // Non-numeric labels are skipped, so nothing overwrites data set elsewhere,
+    // and reduced motion leaves the numbers alone.
     function runStatCountUps() {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         document.querySelectorAll('.stats-grid .stat-number').forEach(el => {
-            if (el.dataset.countUpDone || el.classList.contains('stat-word') || el.id === 'liveServerCount') return;
+            if (el.dataset.countUpDone || el.classList.contains('stat-word')) return;
             const match = el.textContent.trim().match(/^(\d[\d,.]*)(.*)$/);
             if (!match) return;
             // Only animate pure integers. A value like "99.9%" would lose its
@@ -2357,92 +2357,54 @@ let ticketStep = 1;
     }
 })();
 
-// Live server count: fills the stat card from the dashboard's public stats
-// bridge; show an explicit unavailable state rather than a stale or stuck count.
+// Bot comparison prices: the monthly price row is rendered from prices-data.js
+// so a vendor price change lives in that one config. index.html ships the cells
+// empty and the row hidden, and only removes hidden once something rendered.
 (function () {
-    // Dashboard route that proxies get_public_stats for the static site.
-    const STATS_ENDPOINT = 'https://dashboard-seanbo.vercel.app/api/public/stats';
-    const CACHE_KEY = 'seanbot.publicStats';
-    const CACHE_TTL_MS = 60 * 1000;
-    const REQUEST_TIMEOUT_MS = 4000;
+    if (typeof comparisonPrices === 'undefined') return;
 
-    function readCachedStats() {
-        try {
-            const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
-            if (!cached || !Number.isSafeInteger(cached.servers) || cached.servers < 0) return null;
-            if (Date.now() - Number(cached.fetchedAt || 0) > CACHE_TTL_MS) return null;
-            return cached;
-        } catch (error) {
-            return null;
+    function priceContent(entry) {
+        if (!entry || typeof entry.price !== 'string' || !entry.price.trim()) return null;
+        if (entry.free) {
+            const badge = document.createElement('span');
+            badge.className = 'badge-free';
+            badge.textContent = entry.price.trim();
+            return badge;
         }
+        const value = document.createElement(entry.url ? 'a' : 'span');
+        if (entry.url) {
+            value.href = entry.url;
+            value.target = '_blank';
+            value.rel = 'noopener noreferrer';
+        }
+        value.append(document.createTextNode(entry.price.trim()));
+        if (entry.period) {
+            const period = document.createElement('span');
+            period.className = 'price-period';
+            period.textContent = entry.period;
+            value.append(period);
+        }
+        return value;
     }
 
-    function writeCachedStats(stats) {
-        try {
-            sessionStorage.setItem(CACHE_KEY, JSON.stringify({
-                servers: stats.servers,
-                fetchedAt: Date.now()
-            }));
-        } catch (error) {
-            // Private mode or a full quota: the next visit just re-fetches.
-        }
-    }
-
-    function applyStats(stats) {
-        if (!stats || !Number.isSafeInteger(stats.servers) || stats.servers < 0) return;
-
-        // Plain digits: the counter animation parses this text.
-        const cardCount = document.getElementById('liveServerCount');
-        if (cardCount) cardCount.textContent = String(stats.servers);
-    }
-
-    async function loadLiveStats() {
-        if (!document.getElementById('liveServerCount')) return;
-
-        const cardCount = document.getElementById('liveServerCount');
-
-        // A failed lookup is not a number, so the card leaves rather than
-        // showing an error where a count belongs.
-        function hideUnavailableStat() {
-            const card = cardCount.closest('.stat-card');
-            if (card) card.hidden = true;
-        }
-
-        const cached = readCachedStats();
-        if (cached) {
-            applyStats(cached);
-            return;
-        }
-
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
-        try {
-            const response = await fetch(STATS_ENDPOINT, {
-                signal: controller.signal,
-                headers: { Accept: 'application/json' }
+    function renderComparisonPrices() {
+        document.querySelectorAll('.comparison-price-row').forEach(row => {
+            let rendered = 0;
+            row.querySelectorAll('[data-price-for]').forEach(cell => {
+                const entry = comparisonPrices[cell.dataset.priceFor];
+                const content = priceContent(entry);
+                if (content) {
+                    cell.replaceChildren(content);
+                    rendered += 1;
+                }
             });
-            if (!response.ok) {
-                hideUnavailableStat();
-                return;
-            }
-            const stats = await response.json();
-            if (!stats || !Number.isSafeInteger(stats.servers) || stats.servers < 0) {
-                hideUnavailableStat();
-                return;
-            }
-            applyStats(stats);
-            writeCachedStats(stats);
-        } catch (error) {
-            // Offline, CORS-blocked or unreachable: do not leave a false count.
-            hideUnavailableStat();
-        } finally {
-            clearTimeout(timeout);
-        }
+            if (rendered) row.hidden = false;
+        });
     }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', loadLiveStats);
+        document.addEventListener('DOMContentLoaded', renderComparisonPrices);
     } else {
-        loadLiveStats();
+        renderComparisonPrices();
     }
 })();

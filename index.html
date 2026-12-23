@@ -167,18 +167,18 @@
             </div>         
 
             <!-- Catalog counts are generated from the command reference and
-                 module settings. The server count is refreshed from the public API. -->
+                 module settings. -->
             <div class="stats-grid">
                 <div class="stat-card">
                     <div class="stat-number" data-site-stat="commands">605</div>
-                    <div class="stat-label">Command-reference entries (slash, prefix and right-click)</div>
+                    <div class="stat-label">Functionality &amp; Commands</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-number" data-site-stat="modules">50</div>
-                    <div class="stat-label">Dashboard module toggles</div>
+                    <div class="stat-number">0$/m</div>
+                    <div class="stat-label">Completely free</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-number stat-word" id="liveServerCount">Loading</div>
+                    <div class="stat-number">10+</div>
                     <div class="stat-label">Discord servers</div>
                 </div>
             </div>
@@ -973,7 +973,7 @@
             <section id="servers" class="section-block" hidden>
                 <div class="section-head is-center">
                     <h2 class="section-title">Featured communities</h2>
-                    <p class="section-lede">These servers opted in to appear here. The number above is the total number of Discord servers running SeanBot.</p>
+                    <p class="section-lede">These servers opted in to appear here.</p>
                 </div>
 
                 <div class="server-carousel" id="serverCarousel">
@@ -1049,7 +1049,8 @@
                             <tr><td><strong>Wizard101 suite</strong><br><span class="comparison-detail">Damage assistant, Beastmoon tracking, pet/spell lookup, deck sharing, TC values</span></td><td><span class="badge-check" role="img" aria-label="Yes"><i class="ph-bold ph-check" aria-hidden="true"></i></span></td><td><span class="badge-cross" role="img" aria-label="No"><i class="ph-bold ph-x" aria-hidden="true"></i></span></td><td><span class="badge-cross" role="img" aria-label="No"><i class="ph-bold ph-x" aria-hidden="true"></i></span></td><td><span class="badge-cross" role="img" aria-label="No"><i class="ph-bold ph-x" aria-hidden="true"></i></span></td><td><span class="badge-cross" role="img" aria-label="No"><i class="ph-bold ph-x" aria-hidden="true"></i></span></td></tr>
                             <tr><td><strong>Web control dashboard</strong><br><span class="comparison-detail">Configure it in a browser instead of typing commands</span></td><td><span class="badge-check" role="img" aria-label="Yes"><i class="ph-bold ph-check" aria-hidden="true"></i></span></td><td><span class="badge-check" role="img" aria-label="Yes"><i class="ph-bold ph-check" aria-hidden="true"></i></span></td><td><span class="badge-check" role="img" aria-label="Yes"><i class="ph-bold ph-check" aria-hidden="true"></i></span></td><td><span class="badge-check" role="img" aria-label="Yes"><i class="ph-bold ph-check" aria-hidden="true"></i></span></td><td><span class="badge-check" role="img" aria-label="Yes"><i class="ph-bold ph-check" aria-hidden="true"></i></span></td></tr>
                             <tr><td><strong>Cross-server federation</strong><br><span class="comparison-detail">Share channels, moderation and member identity across servers you trust</span></td><td><span class="badge-check" role="img" aria-label="Yes"><i class="ph-bold ph-check" aria-hidden="true"></i></span></td><td><span class="badge-unknown" role="img" aria-label="Not verified" title="Not verified from current official documentation">&mdash;</span></td><td><span class="badge-unknown" role="img" aria-label="Not verified" title="Not verified from current official documentation">&mdash;</span></td><td><span class="badge-unknown" role="img" aria-label="Not verified" title="Not verified from current official documentation">&mdash;</span></td><td><span class="badge-unknown" role="img" aria-label="Not verified" title="Not verified from current official documentation">&mdash;</span></td></tr>
-                            <tr class="comparison-price-row"><td><strong>Monthly plan price (USD)</strong><br><span class="comparison-detail">Published entry price for a monthly plan</span></td><td><span class="badge-free">Free</span></td><td><span class="badge-unknown" role="img" aria-label="Not verified" title="Monthly USD price not verified from official pricing page">&mdash;</span></td><td><a href="https://www.patreon.com/cw/carlbot/membership" target="_blank" rel="noopener noreferrer">$7.99<span class="price-period">/m*</span></a></td><td><span class="badge-unknown" role="img" aria-label="Not verified" title="Monthly USD price not verified from official pricing page">&mdash;</span></td><td><a href="https://probot.io/pricing" target="_blank" rel="noopener noreferrer">$5.00<span class="price-period">/m</span></a></td></tr>
+                            <!-- Prices come from prices-data.js; the row stays hidden without it. -->
+                            <tr class="comparison-price-row" hidden><td><strong>Monthly plan price (USD)</strong><br><span class="comparison-detail">Published entry price for a monthly plan</span></td><td data-price-for="seanbot"></td><td data-price-for="dyno"></td><td data-price-for="carlbot"></td><td data-price-for="mee6"></td><td data-price-for="probot"></td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -1743,12 +1744,13 @@
 </button>
 
 <script src="servers-data.js?v=189f2f74"></script>
+<script src="prices-data.js?v=fbf5caf4"></script>
 <script src="layout.js?v=20df8546"></script>
 <script src="command-search.js?v=aa8971ea"></script>
 
 <!-- docs-data.js (~210 KB) and commands-data.js (~100 KB) load only when their
  tab is first opened, so a visit that stays on the overview downloads neither. -->
-<script src="index.js?v=5c28593c"></script>
+<script src="index.js?v=7e5c9544"></script>
 
 </body>
 </html>
