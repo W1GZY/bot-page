@@ -467,7 +467,7 @@ function baseSpellAccuracyFor(s){return baseSpellAccuracyBySchool[s&&s.name]||0;
 function baseStatDefault(key,level){
   if(key==='Power Pip %'||key==='Power pip chance'||key==='Power pip chance %')return 40;
   if(key==='Shadow'||key==='Shadow rating')return level===180?90:95;
-  if(key==='Archmastery'||key==='Archmastery rating')return level===180?144:151;
+  if(key==='Archmastery'||key==='Archmastery rating')return level===180?144:152;
   return 0;
 }
 const capDefs=[

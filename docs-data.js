@@ -4,7 +4,7 @@ const docsData = [
         "id": "quickstart",
         "icon": "ph-rocket-launch",
         "title": "Install and set up",
-        "subtitle": "Invite SeanBot, move its role up, and run one check. Most features work from the moment it joins.",
+        "subtitle": "Invite SeanBot, move its role up, and run one check. Most features work from the moment it joins. Every module is free, with no trial or premium.",
         "content": [
             {
                 "type": "heading",
@@ -16,7 +16,7 @@ const docsData = [
                     "Invite SeanBot from this site. In **Server Settings**, **Roles**, drag its role above every role it should manage.",
                     "Leave View Channel, Send Messages, Embed Links and Read Message History on in the channels where it works.",
                     "Run `/staff diagnose` in a private staff channel to check bot permissions there and in the server.",
-                    "Sign in to the dashboard and open **Module Settings**. Switch off what this server will not use.",
+                    "Sign in to the dashboard and open **Module Settings**. Set the rules for this server: most modules start on, and you turn off what you will not use.",
                     "Pick a log channel in **Log Config**, then run one command and make one dashboard change to confirm both land."
                 ]
             },
@@ -79,7 +79,7 @@ const docsData = [
                 "type": "list",
                 "items": [
                     "Use **Enabled Only** for a short list of what is running.",
-                    "After switching off something scheduled, check its guide for messages or roles worth cleaning up."
+                    "After turning off something scheduled, check its guide for messages or roles worth cleaning up."
                 ]
             },
             {

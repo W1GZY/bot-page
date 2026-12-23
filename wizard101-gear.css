@@ -462,6 +462,16 @@ body.gear-standalone .content-wrapper { margin-left: 0; width: 100%; max-width: 
   .gear-plan-grid { grid-template-columns: minmax(0, 1fr); }
   .gear-plan-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gear-pet-talents { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #capPlanTable { min-width: 0; font-size: 0.76rem; }
+  #capPlanTable tr > :nth-child(n+2):nth-child(-n+5) { display: none; }
+  #capPlanTable th, #capPlanTable td { padding: 6px 4px; }
+  #capPlanTable tbody th { padding-left: 8px; }
+  #capPlanTable tbody tr { height: 41px; }
+  #capPlanTable thead th { white-space: normal; }
+  #capPlanTable .group-start { border-left: 0; }
+  #capPlanTable .value-note-wrap { display: flex; flex-direction: column; align-items: center; gap: 1px; line-height: 1.1; }
+  #capPlanTable .value-note-wrap .note-mirror { display: none; }
+  #capPlanTable .value-note-wrap .cap-ok-note { padding: 1px 4px; font-size: 0.58rem; }
 }
 @media (max-width: 420px) {
   .gear-app { padding-left: 9px; padding-right: 9px; }
@@ -469,4 +479,5 @@ body.gear-standalone .content-wrapper { margin-left: 0; width: 100%; max-width: 
   .gear-card strong { font-size: 0.82rem; }
   .gear-tabs button { padding: 7px 9px; }
   .gear-kpi { padding: 8px; }
+  #capPlanTable th, #capPlanTable td { padding-left: 3px; padding-right: 3px; }
 }
