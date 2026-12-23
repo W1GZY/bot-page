@@ -1,12 +1,47 @@
-/* Styles for the unlisted Wizard101 gear comparison page. Everything is
-   scoped under .gear-app so the shared site styles keep their own answers. */
+/* Styles for the unlisted Wizard101 gear comparison and Gear Builder pages.
+   Everything is scoped under .gear-app so the shared site styles keep their own answers. */
+body.gear-standalone .content-wrapper { margin-left: 0; width: 100%; max-width: 100vw; }
 .gear-app [hidden] { display: none !important; }
 .gear-app button { font: inherit; cursor: pointer; }
+.gear-emoji {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.15em;
+  height: 1.15em;
+  flex: 0 0 auto;
+  font-size: 1em;
+  line-height: 1;
+  vertical-align: -0.18em;
+  margin-right: 0.32em;
+}
+.gear-emoji img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .gear-hero { margin: 0 0 14px; }
 .gear-hero h1 { font-size: clamp(1.6rem, 3vw, 2.25rem); margin: 0; letter-spacing: -0.5px; }
 .gear-hero p { color: var(--text-secondary); margin: 4px 0 0; font-size: 0.92rem; }
+.gear-hero--split { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.gear-hero--split > div { min-width: 0; }
+.gear-page-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  background: var(--accent-glow);
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+.gear-page-link:hover { background: var(--bg-card-hover); color: var(--accent); border-color: var(--border-highlight); }
+.gear-page-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .gear-tabs { display: flex; gap: 7px; flex-wrap: wrap; margin: 5px 0 12px; }
 .gear-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   background: var(--bg-card);
   color: var(--text-primary);
   border: 1px solid var(--border);
@@ -17,6 +52,7 @@
 .gear-tabs button:hover { background: var(--bg-card-hover); border-color: var(--border-highlight); }
 .gear-tabs button[aria-pressed="true"] { color: var(--accent); background: var(--accent-glow); border-color: var(--accent); }
 .gear-tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gear-tabs button .gear-emoji { margin-right: 0; }
 .gear-tabs--slots button { padding: 7px 11px; }
 .gear-tabs--compact { margin: 0; gap: 6px; }
 .gear-tabs--compact button { padding: 6px 10px; font-size: 0.78rem; }
@@ -200,6 +236,7 @@
   border-radius: var(--radius-md);
   padding: 12px 14px;
   margin: 0 0 12px;
+  min-width: 0;
 }
 .gear-plan-card h3 { margin: 0 0 8px; font-size: 0.88rem; color: var(--accent); }
 .gear-plan-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 8px; }
@@ -245,7 +282,6 @@
 .gear-plan-value { color: var(--accent); font-weight: 700; }
 .gear-plan-sockets { color: var(--text-secondary); }
 .gear-plan-sub { margin: 0; font-size: 0.75rem; color: var(--text-secondary); }
-.gear-plan-note { margin: 8px 0 0; font-size: 0.76rem; color: var(--text-secondary); }
 .gear-pet-talents { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0 12px; }
 .gear-pet-talent { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .gear-pet-talent label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); }
@@ -277,7 +313,7 @@
   .gear-card canvas { width: min(100%, 260px); }
   .gear-picker { grid-template-columns: 1fr; }
   .gear-builder-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .gear-plan-grid { grid-template-columns: 1fr; }
+  .gear-plan-grid { grid-template-columns: minmax(0, 1fr); }
   .gear-plan-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gear-pet-talents { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
