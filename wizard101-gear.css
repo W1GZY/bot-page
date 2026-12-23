@@ -211,6 +211,8 @@
 .gear-plan-sockets { color: var(--text-secondary); }
 .gear-plan-sub { margin: 0; font-size: 0.75rem; color: var(--text-secondary); }
 .gear-plan-note { margin: 8px 0 0; font-size: 0.76rem; color: var(--text-secondary); }
+.gear-all-table { min-width: 760px; }
+.gear-all-table tr.gear-cap-hit td:nth-child(4) { color: #8fd19e; font-weight: 700; }
 .gear-data-table tbody tr.gear-bonus-start th,
 .gear-data-table tbody tr.gear-bonus-start td { border-top: 2px solid var(--border-highlight); }
 @media (max-width: 1000px) {

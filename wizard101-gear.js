@@ -124,21 +124,42 @@ const setSocketLayouts=[
 ];
 const jewelDamageBySchool={Storm:13,Ice:11};
 const PIERCE_JEWEL=6;
+const MOUNT_PIERCE=2;
+const petBaseStats={S:255,I:250,A:260,W:260,P:250};
+// Top attribute-boosting talents. These are the only selfish talents that can
+// improve a damage, pierce or resist cap build.
+const petSelfishDefs={
+  mighty:{name:()=> 'Mighty',stats:{S:65}},
+  thinkin:{name:()=> "Thinkin' Cap",stats:{W:65}},
+  cautious:{name:()=> 'Cautious',stats:{S:25,W:40}},
+  tenacious:{name:()=> 'Tenacious',stats:{S:50}},
+  crafty:{name:()=> 'Crafty',stats:{W:50}},
+  vigilant:{name:()=> 'Vigilant',stats:{S:25,W:25}},
+  vigorous:{name:()=> 'Vigorous',stats:{S:25,P:40}},
+  powerful:{name:()=> 'Powerful',stats:{P:65}},
+  bestOfShow:{name:()=> 'Best of Show',stats:{S:40,I:25}},
+  relentless:{name:()=> 'Relentless',stats:{A:65}},
+  unshakeable:{name:()=> 'Unshakeable',stats:{S:40,A:25}},
+  tireless:{name:()=> 'Tireless',stats:{S:25,A:25}},
+  durable:{name:()=> 'Durable',stats:{A:50}},
+  steadfast:{name:()=> 'Steadfast',stats:{A:40}}
+};
 const petTalentDefs=[
-  {key:'dealer',name:s=>s.name==='Life'?'Life-Bringer':`${s.name}-Dealer`,dmg:[10,11],pierce:[0,0],resist:[0,0],hp:[0,0]},
-  {key:'giver',name:s=>`${s.name}-Giver`,dmg:[6,7],pierce:[0,0],resist:[0,0],hp:[0,0]},
-  {key:'painGiver',name:()=> 'Pain-Giver',dmg:[6,7],pierce:[0,0],resist:[0,0],hp:[0,0]},
-  {key:'painBringer',name:()=> 'Pain-Bringer',dmg:[3,4],pierce:[0,0],resist:[0,0],hp:[0,0]},
-  {key:'boon',name:s=>`${s.name}-Boon`,dmg:[3,4],pierce:[0,0],resist:[0,0],hp:[0,0]},
-  {key:'breaker',name:()=> 'Armor Breaker',dmg:[0,0],pierce:[3,4],resist:[0,0],hp:[0,0]},
-  {key:'piercer',name:()=> 'Armor Piercer',dmg:[0,0],pierce:[2,2],resist:[0,0],hp:[0,0]},
-  {key:'proof',name:()=> 'Spell-Proof',dmg:[0,0],pierce:[0,0],resist:[10,11],hp:[0,0]},
-  {key:'defying',name:()=> 'Spell-Defying',dmg:[0,0],pierce:[0,0],resist:[5,6],hp:[0,0]},
-  {key:'bounty',name:()=> 'Health Bounty',dmg:[0,0],pierce:[0,0],resist:[0,0],hp:[155,155]},
-  {key:'gift',name:()=> 'Health Gift',dmg:[0,0],pierce:[0,0],resist:[0,0],hp:[129,129]},
-  {key:'boost',name:()=> 'Health Boost',dmg:[0,0],pierce:[0,0],resist:[0,0],hp:[103,103]},
-  {key:'addHealth',name:()=> 'Add Health',dmg:[0,0],pierce:[0,0],resist:[0,0],hp:[77,77]}
+  {key:'dealer',name:s=>s.name==='Life'?'Life-Bringer':`${s.name}-Dealer`,dmgCoeff:3,pierceCoeff:0},
+  {key:'giver',name:s=>`${s.name}-Giver`,dmgCoeff:2,pierceCoeff:0},
+  {key:'painGiver',name:()=> 'Pain-Giver',dmgCoeff:2,pierceCoeff:0},
+  {key:'painBringer',name:()=> 'Pain-Bringer',dmgCoeff:1,pierceCoeff:0},
+  {key:'boon',name:s=>`${s.name}-Boon`,dmgCoeff:1,pierceCoeff:0},
+  {key:'breaker',name:()=> 'Armor Breaker',dmgCoeff:0,pierceCoeff:5},
+  {key:'piercer',name:()=> 'Armor Piercer',dmgCoeff:0,pierceCoeff:3},
+  {key:'proof',name:()=> 'Spell-Proof',dmgCoeff:0,pierceCoeff:0,proof:true},
+  {key:'defying',name:()=> 'Spell-Defying',dmgCoeff:0,pierceCoeff:0,defying:true},
+  {key:'bounty',name:()=> 'Health Bounty',dmgCoeff:0,pierceCoeff:0,hp:155},
+  {key:'gift',name:()=> 'Health Gift',dmgCoeff:0,pierceCoeff:0,hp:129},
+  {key:'boost',name:()=> 'Health Boost',dmgCoeff:0,pierceCoeff:0,hp:103},
+  {key:'addHealth',name:()=> 'Add Health',dmgCoeff:0,pierceCoeff:0,hp:77}
 ];
+const petTalentByKey=Object.fromEntries(petTalentDefs.map(def=>[def.key,def]));
 const petPresetDefs=[
   {key:'auto',label:'Auto-pick best pet'},
   {key:'none',label:'No pet'},
@@ -148,8 +169,23 @@ const petPresetDefs=[
   {key:'triple-breaker-proof',label:'Triple damage + Armor Breaker + Spell-Proof + Mighty',talents:['dealer','giver','painGiver','breaker','proof'],mighty:true},
   {key:'triple-double',label:'Triple damage + double resist + Mighty',talents:['dealer','giver','painGiver','proof','defying'],mighty:true},
   {key:'pierce-resist',label:'Damage + double pierce + Spell-Proof + Mighty',talents:['dealer','giver','breaker','piercer','proof'],mighty:true},
+  {key:'max-pierce',label:'Max pierce + Dealer + 3 selfish',keys:['mighty','relentless','unshakeable','dealer','breaker','piercer']},
   {key:'health-resist',label:'Double resist + health + Mighty',talents:['proof','defying','bounty','gift','boost'],mighty:true}
 ];
+const mountPresetDefs=[
+  {key:'auto',label:'Auto-pick best mount'},
+  {key:'none',label:'No mount'},
+  {key:'damage',label:'Damage mount (+3, Balance +2)'},
+  {key:'pierce',label:'Pierce mount (+2)'}
+];
+function mountOptionsFor(s){
+  const damage=s.name==='Balance'?2:3;
+  return [
+    {key:'none',label:'No mount',damage:0,pierce:0},
+    {key:'damage',label:s.name==='Balance'?'Balance Ghulture (+2 damage)':`${s.name} Ghulture (+3 damage)`,damage,pierce:0},
+    {key:'pierce',label:'Vulpine Avenger (+2 pierce)',damage:0,pierce:MOUNT_PIERCE}
+  ];
+}
 const images=[new Image(),new Image()];images[0].src='assets/wizard101/gear-180.jpg?v=06fd0684';images[1].src='assets/wizard101/gear-190.jpg?v=ffb98019';
 let school=0,slot=0,view=0,set190Index=0;
 
@@ -571,6 +607,18 @@ const petProfilesBySchool={};
 const capPlanStateCache={};
 const capPlanResultCache={};
 const capPlanPrimary=['Damage','Pierce','Resist','Health'];
+let capPlanAllCache=null;
+function capPlanAllResults(){
+  if(capPlanAllCache)return capPlanAllCache;
+  capPlanAllCache=schools.map(s=>({school:s,result:bestCapBuild(s,'auto','auto')}));
+  return capPlanAllCache;
+}
+function capGapText(result){
+  const parts=[];
+  if(result.need.Damage>0)parts.push(`${fmtNum(result.need.Damage)}% damage`);
+  if(result.need.Pierce>0)parts.push(`${fmtNum(result.need.Pierce)}% pierce`);
+  return parts.length?parts.join(' + '):'Both caps hit';
+}
 function scoreLess(a,b){
   for(let i=0;i<a.length;i++){if(a[i]!==b[i])return a[i]<b[i];}
   return false;
@@ -578,42 +626,54 @@ function scoreLess(a,b){
 function jewelDamageFor(s){
   return jewelDamageBySchool[s.name]||12;
 }
+function petRawStats(keys){
+  const stats={...petBaseStats};
+  for(const key of keys){
+    const selfish=petSelfishDefs[key];
+    if(selfish)for(const [k,v] of Object.entries(selfish.stats))stats[k]+=v;
+  }
+  const xd=2*stats.S+2*stats.W+stats.P;
+  const xa=2*stats.S+2*stats.A+stats.P;
+  let damage=0,pierce=0,resist=0,health=0;
+  for(const key of keys){
+    if(petSelfishDefs[key])continue;
+    const talent=petTalentByKey[key];
+    if(!talent)continue;
+    if(talent.dmgCoeff)damage+=Math.round(talent.dmgCoeff/400*xd);
+    if(talent.pierceCoeff)pierce+=Math.round(talent.pierceCoeff/2000*xa);
+    if(talent.proof)resist+=Math.round(xa/125);
+    if(talent.defying)resist+=Math.round(xa/250);
+    if(talent.hp)health+=talent.hp;
+  }
+  return {damage,pierce,resist,health};
+}
+function petNameFor(s,key){
+  const selfish=petSelfishDefs[key];
+  if(selfish)return selfish.name();
+  const talent=petTalentByKey[key];
+  return talent?talent.name(s):key;
+}
+function petFromKeys(s,keys){
+  const raw=petRawStats(keys);
+  const names=keys.map(key=>petNameFor(s,key));
+  return {...raw,label:names.join(' + '),talents:names,mighty:keys.includes('mighty'),keys:keys.slice()};
+}
 function petContribution(s,def){
   if(def.key==='none')return {damage:0,pierce:0,resist:0,health:0,label:'No pet',talents:[],mighty:false};
-  const lookup=Object.fromEntries(petTalentDefs.map(t=>[t.key,t]));
-  const m=def.mighty?1:0;
-  let damage=0,pierce=0,resist=0,health=0;
-  const names=[];
-  for(const key of def.talents){
-    const talent=lookup[key];
-    if(!talent)continue;
-    damage+=talent.dmg[m];pierce+=talent.pierce[m];resist+=talent.resist[m];health+=talent.hp[m];
-    names.push(talent.name(s));
-  }
-  return {damage,pierce,resist,health,label:`${def.mighty?'Mighty + ':''}${names.join(' + ')}`,talents:names,mighty:!!def.mighty};
+  const keys=def.keys?def.keys.slice():[...(def.mighty?['mighty']:[]),...(def.talents||[])];
+  return petFromKeys(s,keys);
 }
+// The damage/pierce frontier for a 6-talent pet (5 manifested + 1 jewel):
+// 33/0, 29/4, 25/6 and 11/7. Values are derived from the in-game formulas.
+const petAutoProfileKeys=[
+  ['mighty','dealer','giver','painGiver','painBringer','boon'],
+  ['mighty','dealer','giver','painGiver','painBringer','breaker'],
+  ['mighty','dealer','giver','painGiver','breaker','piercer'],
+  ['mighty','relentless','unshakeable','dealer','breaker','piercer']
+];
 function buildPetProfiles(s){
   if(petProfilesBySchool[s.name])return petProfilesBySchool[s.name];
-  const found=new Map();
-  const add=(indices,mighty)=>{
-    const p=petContribution(s,{talents:indices.map(i=>petTalentDefs[i].key),mighty});
-    const key=[p.damage,p.pierce,p.resist,p.health].join(',');
-    const prev=found.get(key);
-    if(!prev||p.label.length<prev.label.length)found.set(key,p);
-  };
-  const choose=(start,left,chosen,done)=>{
-    if(left===0){done(chosen.slice());return;}
-    for(let i=start;i<=petTalentDefs.length-left;i++){
-      chosen.push(i);
-      choose(i+1,left-1,chosen,done);
-      chosen.pop();
-    }
-  };
-  choose(0,5,[],chosen=>add(chosen,true));
-  choose(0,6,[],chosen=>add(chosen,false));
-  const all=[...found.values()];
-  const frontier=all.filter(a=>!all.some(b=>b!==a&&b.damage>=a.damage&&b.pierce>=a.pierce&&b.resist>=a.resist&&b.health>=a.health&&(b.damage>a.damage||b.pierce>a.pierce||b.resist>a.resist||b.health>a.health)));
-  frontier.sort((a,b)=>b.damage-a.damage||b.pierce-a.pierce||b.resist-a.resist||b.health-a.health||a.label.localeCompare(b.label));
+  const frontier=petAutoProfileKeys.map(keys=>petFromKeys(s,keys));
   petProfilesBySchool[s.name]=frontier;
   return frontier;
 }
@@ -671,8 +731,8 @@ function buildCapGearStates(s){
   capPlanStateCache[s.name]=states;
   return states;
 }
-function bestCapBuild(s,presetKey){
-  const cacheKey=`${s.name}|${presetKey}`;
+function bestCapBuild(s,presetKey,mountKey= 'auto'){
+  const cacheKey=`${s.name}|${presetKey}|${mountKey}`;
   if(capPlanResultCache[cacheKey])return capPlanResultCache[cacheKey];
   const states=buildCapGearStates(s);
   const i=schools.indexOf(s);
@@ -680,6 +740,8 @@ function bestCapBuild(s,presetKey){
   const jewelDamage=jewelDamageFor(s);
   const preset=petPresetDefs.find(def=>def.key===presetKey)||petPresetDefs[0];
   const petOptions=preset.key==='auto'?buildPetProfiles(s):[petContribution(s,preset)];
+  const allMounts=mountOptionsFor(s);
+  const mountOptions=mountKey==='auto'||!mountKey?allMounts:(allMounts.filter(m=>m.key===mountKey).length?allMounts.filter(m=>m.key===mountKey):allMounts);
   let best=null;
   for(const st of states){
     for(let d=0;d<=st.circles;d++){
@@ -687,26 +749,29 @@ function bestCapBuild(s,presetKey){
       const gearDamage=st.damage+d*jewelDamage;
       const gearPierce=st.pierce+pierceCount*PIERCE_JEWEL;
       for(const pet of petOptions){
-        const totalDamage=gearDamage+pet.damage;
-        const totalPierce=gearPierce+pet.pierce;
-        const totalResist=st.resist+pet.resist;
-        const totalHealth=st.health+pet.health;
-        const needDamage=Math.max(0,caps.Damage-totalDamage);
-        const needPierce=Math.max(0,caps.Pierce-totalPierce);
-        const needResist=Math.max(0,caps.Resist-totalResist);
-        const needHealth=Math.max(0,caps.Health-totalHealth);
-        const score=[needDamage+needPierce,Math.max(needDamage,needPierce),needResist,needHealth,st.rest];
-        if(best&&!scoreLess(score,best.score))continue;
-        const gearTotals=Object.fromEntries(capKeys.map((key,idx)=>[key,st.totals[idx]]));
-        const jewelTotals={Damage:d*jewelDamage,Pierce:pierceCount*PIERCE_JEWEL,Resist:0,Health:0};
-        const petTotals={Damage:pet.damage,Pierce:pet.pierce,Resist:pet.resist,Health:pet.health};
-        best={
-          score,presetKey:preset.key,picks:st.picks.slice(),
-          jewel:{damage:d,pierce:pierceCount,circles:st.circles,jewelDamage,jewelPierce:PIERCE_JEWEL},
-          pet:{...pet},gearTotals,jewelTotals,petTotals,
-          totals:{Damage:totalDamage,Pierce:totalPierce,Resist:totalResist,Health:totalHealth},
-          need:{Damage:needDamage,Pierce:needPierce,Resist:needResist,Health:needHealth},caps
-        };
+        for(const mount of mountOptions){
+          const totalDamage=gearDamage+pet.damage+mount.damage;
+          const totalPierce=gearPierce+pet.pierce+mount.pierce;
+          const totalResist=st.resist+pet.resist;
+          const totalHealth=st.health+pet.health;
+          const needDamage=Math.max(0,caps.Damage-totalDamage);
+          const needPierce=Math.max(0,caps.Pierce-totalPierce);
+          const needResist=Math.max(0,caps.Resist-totalResist);
+          const needHealth=Math.max(0,caps.Health-totalHealth);
+          const score=[needDamage+needPierce,Math.max(needDamage,needPierce),needResist,needHealth,st.rest];
+          if(best&&!scoreLess(score,best.score))continue;
+          const gearTotals=Object.fromEntries(capKeys.map((key,idx)=>[key,st.totals[idx]]));
+          const jewelTotals={Damage:d*jewelDamage,Pierce:pierceCount*PIERCE_JEWEL,Resist:0,Health:0};
+          const petTotals={Damage:pet.damage,Pierce:pet.pierce,Resist:pet.resist,Health:pet.health};
+          const mountTotals={Damage:mount.damage,Pierce:mount.pierce,Resist:0,Health:0};
+          best={
+            score,presetKey:preset.key,picks:st.picks.slice(),
+            jewel:{damage:d,pierce:pierceCount,circles:st.circles,jewelDamage,jewelPierce:PIERCE_JEWEL},
+            pet:{...pet},mount:{...mount},gearTotals,jewelTotals,petTotals,mountTotals,
+            totals:{Damage:totalDamage,Pierce:totalPierce,Resist:totalResist,Health:totalHealth},
+            need:{Damage:needDamage,Pierce:needPierce,Resist:needResist,Health:needHealth},caps
+          };
+        }
       }
     }
   }
@@ -841,8 +906,10 @@ function renderCapPlan(){
   const s=schools[school];
   const select=document.getElementById('petPreset');
   const presetKey=select&&select.value?select.value:'auto';
-  const result=bestCapBuild(s,presetKey);
-  document.getElementById('capPlanTitle').textContent=`${s.name} - 190 caps with jewels and pet`;
+  const mountSelect=document.getElementById('mountPreset');
+  const mountKey=mountSelect&&mountSelect.value?mountSelect.value:'auto';
+  const result=bestCapBuild(s,presetKey,mountKey);
+  document.getElementById('capPlanTitle').textContent=`${s.name} - 190 caps with jewels, pet and mount`;
   const summary=document.getElementById('capPlanSummary');summary.replaceChildren();
   [['Damage','Damage','%'],['Pierce','Pierce','%'],['Resist','Resist','%'],['Health (gear + pet)','Health','']].forEach(([label,key,unit])=>{
     const total=result.totals[key],cap=result.caps[key],need=result.need[key];
@@ -905,19 +972,49 @@ function renderCapPlan(){
     const val=document.createElement('span');val.textContent=value;row.append(name,val);return row;
   };
   petHost.append(
-    petRow('Build',result.pet.label),
-    petRow('Damage',`+${fmtNum(result.pet.damage)}%`),
-    petRow('Pierce',`+${fmtNum(result.pet.pierce)}%`),
-    petRow('Resist',`+${fmtNum(result.pet.resist)}%`),
-    petRow('Health',`+${fmtNum(result.pet.health)}`)
+    petRow('Pet build',result.pet.label),
+    petRow('Pet damage',`+${fmtNum(result.pet.damage)}%`),
+    petRow('Pet pierce',`+${fmtNum(result.pet.pierce)}%`),
+    petRow('Pet resist',`+${fmtNum(result.pet.resist)}%`),
+    petRow('Pet health',`+${fmtNum(result.pet.health)}`),
+    petRow('Mount',result.mount.label)
   );
   const petNote=document.createElement('p');petNote.className='gear-plan-sub';
-  petNote.textContent='Pet values assume max pet stats (255/250/260/260/250); Mighty is included where shown and adds the +1 to damage, pierce and resist talents.';
+  petNote.textContent='Pet values use max attributes (255/250/260/260/250) and the in-game formulas, including selfish talents where they improve the build. Only one mount enchantment can be active at a time, and sword pins cannot boost your own school.';
   petHost.append(petNote);
+  const allTable=document.getElementById('capPlanAllTable');
+  if(allTable){
+    const allRows=capPlanAllResults();
+    allTable.replaceChildren();
+    const allHead=allTable.createTHead().insertRow();
+    ['School','Damage','Pierce','Missing','Best pet (damage / pierce)','Mount'].forEach(label=>{
+      const th=document.createElement('th');th.scope='col';th.textContent=label;allHead.append(th);
+    });
+    const allBody=allTable.createTBody();
+    for(const {school:sc,result:r} of allRows){
+      const gi=schools.indexOf(sc);
+      const tr=allBody.insertRow();
+      const name=document.createElement('th');name.scope='row';name.textContent=sc.name;tr.append(name);
+      const damageCell=tr.insertCell();
+      const damageMain=document.createElement('span');damageMain.className='value-main';damageMain.textContent=`${fmtNum(r.totals.Damage)}% / ${fmtNum(capData[190].Damage[gi])}%`;damageCell.append(damageMain);
+      const pierceCell=tr.insertCell();
+      const pierceMain=document.createElement('span');pierceMain.className='value-main';pierceMain.textContent=`${fmtNum(r.totals.Pierce)}% / ${fmtNum(capData[190].Pierce[gi])}%`;pierceCell.append(pierceMain);
+      const gapCell=tr.insertCell();
+      gapCell.className='diff '+((r.need.Damage||r.need.Pierce)?'need':'zero');
+      gapCell.textContent=capGapText(r);
+      const petCell=tr.insertCell();
+      petCell.textContent=`${r.pet.damage} / ${r.pet.pierce}`;
+      petCell.title=r.pet.label;
+      const mountCell=tr.insertCell();
+      mountCell.textContent=r.mount.key==='none'?'None':r.mount.damage?`+${r.mount.damage}% dmg`:`+${r.mount.pierce}% pierce`;
+      mountCell.title=r.mount.label;
+      if(!r.need.Damage&&!r.need.Pierce)tr.className='gear-cap-hit';
+    }
+  }
   const table=document.getElementById('capPlanTable');table.replaceChildren();
   const hr=table.createTHead().insertRow();
-  ['Stat','Gear','Jewels','Pet','Total','190 cap','Missing / Surplus'].forEach((label,idx)=>{
-    const th=document.createElement('th');th.scope='col';th.textContent=label;if(idx===2||idx===4)th.className='group-start';hr.append(th);
+  ['Stat','Gear','Jewels','Pet','Mount','Total','190 cap','Missing / Surplus'].forEach((label,idx)=>{
+    const th=document.createElement('th');th.scope='col';th.textContent=label;if(idx===2||idx===5)th.className='group-start';hr.append(th);
   });
   const tbody=table.createTBody();
   const ordered=[...capPlanPrimary,...capKeys.filter(key=>!capPlanPrimary.includes(key))];
@@ -929,6 +1026,7 @@ function renderCapPlan(){
     const gear=result.gearTotals[key]||0;
     const jewel=primary?(result.jewelTotals[key]||0):0;
     const pet=primary?(result.petTotals[key]||0):0;
+    const mount=primary?(result.mountTotals[key]||0):0;
     const total=primary?result.totals[key]:gear;
     const cap=capData[190][key][i];
     const need=cap-total;
@@ -938,11 +1036,34 @@ function renderCapPlan(){
     const gearTd=tr.insertCell();const gearMain=document.createElement('span');gearMain.className='value-main';gearMain.textContent=`${fmtNum(gear)}${unit}`;gearTd.append(gearMain);
     tr.insertCell().textContent=jewel?`+${fmtNum(jewel)}${unit}`:'-';
     tr.insertCell().textContent=pet?`+${fmtNum(pet)}${unit}`:'-';
+    tr.insertCell().textContent=mount?`+${fmtNum(mount)}${unit}`:'-';
     const totalTd=tr.insertCell();const totalMain=document.createElement('span');totalMain.className='value-main';totalMain.textContent=`${fmtNum(total)}${unit}`;totalTd.append(totalMain);
     tr.insertCell().textContent=`${fmtNum(cap)}${unit}`;
     const needTd=tr.insertCell();cellNeedOnly(needTd,need,unit);
   });
-  document.getElementById('capPlanNote').textContent='Health caps include the character base HP, which the gear, jewel and pet total above does not add. Jewel damage is 13% for Storm, 11% for Ice and 12% for every other school; pierce jewels are 6% each.';
+  const needDamage=result.need.Damage,needPierce=result.need.Pierce;
+  let status='This selection reaches both 190 damage and pierce caps.';
+  if(needDamage>0||needPierce>0){
+    const parts=[];
+    if(needDamage>0)parts.push(`${fmtNum(needDamage)}% damage`);
+    if(needPierce>0)parts.push(`${fmtNum(needPierce)}% pierce`);
+    status=`This selection is short ${parts.join(' and ')}.`;
+  }
+  const allRows=capPlanAllResults();
+  const hitRows=allRows.filter(({result:r})=>!r.need.Damage&&!r.need.Pierce);
+  const shortRows=allRows.filter(({result:r})=>r.need.Damage||r.need.Pierce);
+  let allNote;
+  if(hitRows.length){
+    const miss=hitRows.map(({school:sc,result:r})=>`${sc.name}${r.mount.key==='pierce'?' (with the +2% pierce mount)':''}`).join(', ');
+    allNote=`Best auto build per school: ${miss} ${hitRows.length===1?'reaches':'reach'} both 190 caps.`;
+  }else{
+    allNote='Best auto build per school: no school reaches both 190 caps.';
+  }
+  if(shortRows.length){
+    allNote+=` Short of the pair: ${shortRows.map(({school:sc,result:r})=>`${sc.name} by ${capGapText(r)}`).join('; ')}.`;
+  }
+  allNote+=' The 190 caps are gear caps (base character HP is separate); sword pins cannot boost your own school. Jewel damage is 13% for Storm, 11% for Ice and 12% for every other school; pierce jewels are 6% each.';
+  document.getElementById('capPlanNote').textContent=`${status} ${allNote}`;
 }
 function renderPiece(){
   const s=schools[school],piece=slots[slot];
@@ -998,5 +1119,11 @@ petPresetDefs.forEach(def=>{
 });
 petPresetSelect.value='auto';
 petPresetSelect.addEventListener('change',()=>{if(view===5)renderCapPlan();});
+const mountPresetSelect=document.getElementById('mountPreset');
+mountPresetDefs.forEach(def=>{
+  const option=document.createElement('option');option.value=def.key;option.textContent=def.label;mountPresetSelect.append(option);
+});
+mountPresetSelect.value='auto';
+mountPresetSelect.addEventListener('change',()=>{if(view===5)renderCapPlan();});
 images.forEach(img=>{img.onload=render;img.onerror=()=>{document.getElementById('stats').textContent='A source chart could not load.'};});
 render();
