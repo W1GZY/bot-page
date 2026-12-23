@@ -219,6 +219,7 @@ const lastRenderedPetKeys={};
 let lastCustomPetKeys=null;
 const gearLocksBySchool={};
 let gearCompareOpen=false;
+let kpiSnapshot=null;
 function gearLocksFor(s){
   if(!gearLocksBySchool[s.name])gearLocksBySchool[s.name]=Array(slots.length).fill(-1);
   return gearLocksBySchool[s.name];
@@ -1225,18 +1226,31 @@ function renderCapPlan(){
   const autoResult=hasLocks?bestCapBuild(s,presetKey,mountKey,customKeys,null,capMode):result;
   const displayedPetKeys=padPetKeys(presetKey==='custom'?customPetKeysBySchool[s.name]:result.pet.keys);
   lastRenderedPetKeys[s.name]=displayedPetKeys.slice();
-  setSchoolLabel(document.getElementById('capPlanTitle'),s.name);
   const summary=document.getElementById('capPlanSummary');summary.replaceChildren();
+  const prevTotals=kpiSnapshot&&kpiSnapshot.school===s.name?kpiSnapshot.totals:null;
+  const nextTotals={};
   [['Damage','Damage','%'],['Pierce','Pierce','%'],['Resist','Resist','%'],['Health (gear + pet)','Health','']].forEach(([label,key,unit])=>{
     const total=result.totals[key],cap=result.caps[key],need=result.need[key];
+    nextTotals[key]=total;
     const card=document.createElement('div');card.className='gear-kpi';
     const caption=document.createElement('span');caption.className='gear-kpi-label';setStatLabel(caption,label);
     const value=document.createElement('strong');value.className='gear-kpi-value';value.textContent=`${fmtNum(total)}${unit}`;
     const delta=document.createElement('span');
     delta.className='gear-kpi-delta diff '+(need>0?'need':need<0?'surplus':'zero');
     delta.textContent=need>0?`${fmtNum(need)}${unit} short of ${fmtNum(cap)}${unit}`:`Cap hit${total>cap?` (+${fmtNum(total-cap)}${unit})`:''}`;
-    card.append(caption,value,delta);summary.append(card);
+    card.append(caption,value,delta);
+    if(prevTotals&&prevTotals[key]!==total){
+      const change=total-prevTotals[key];
+      const changeBadge=document.createElement('span');
+      changeBadge.className='gear-kpi-change '+(change>0?'pos':'neg');
+      changeBadge.textContent=`${change>0?'▲':'▼'} ${change>0?'+':''}${fmtNum(change)}${unit}`;
+      changeBadge.title='Change from previous selection';
+      card.classList.add('gear-kpi-changed');
+      card.append(changeBadge);
+    }
+    summary.append(card);
   });
+  kpiSnapshot={school:s.name,totals:nextTotals};
   const clearLocksButton=document.getElementById('clearGearLocks');
   if(clearLocksButton)clearLocksButton.hidden=!hasLocks;
   const gearHost=document.getElementById('capPlanGear');gearHost.replaceChildren();
