@@ -300,6 +300,11 @@ body.gear-standalone .content-wrapper { margin-left: 0; width: 100%; max-width: 
   min-width: 0;
 }
 .gear-pet-talent select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (min-width: 781px) {
+  #capPlanPet { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 18px; row-gap: 4px; }
+  #capPlanPet .gear-plan-row { border-bottom: 0; padding-bottom: 0; }
+  #capPlanPet .gear-plan-sub { grid-column: 1 / -1; margin-top: 6px; }
+}
 .gear-all-table { min-width: 760px; }
 .gear-all-table tr.gear-cap-hit td:nth-child(4) { color: #8fd19e; font-weight: 700; }
 .gear-data-table tbody tr.gear-bonus-start th,

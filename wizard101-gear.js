@@ -1225,7 +1225,7 @@ function renderCapPlan(){
   const autoResult=hasLocks?bestCapBuild(s,presetKey,mountKey,customKeys,null,capMode):result;
   const displayedPetKeys=padPetKeys(presetKey==='custom'?customPetKeysBySchool[s.name]:result.pet.keys);
   lastRenderedPetKeys[s.name]=displayedPetKeys.slice();
-  setSchoolLabel(document.getElementById('capPlanTitle'),s.name,`${s.name} - Gear Builder`);
+  setSchoolLabel(document.getElementById('capPlanTitle'),s.name);
   const summary=document.getElementById('capPlanSummary');summary.replaceChildren();
   [['Damage','Damage','%'],['Pierce','Pierce','%'],['Resist','Resist','%'],['Health (gear + pet)','Health','']].forEach(([label,key,unit])=>{
     const total=result.totals[key],cap=result.caps[key],need=result.need[key];
@@ -1294,12 +1294,12 @@ function renderCapPlan(){
   }
   renderCapCompare(s,result,autoResult,hasLocks);
   const jewelHost=document.getElementById('capPlanJewels');jewelHost.replaceChildren();
-  const circleRows=[],noCircle=[];
+  const circleRows=[];
   slots.forEach((piece,pi)=>{
     const pick=result.picks[pi];
     const shapes=setSocketLayouts[pick][piece]||[];
     const circles=shapes.filter(shape=>shape==='Circle').length;
-    if(circles)circleRows.push({piece,shapes,circles});else noCircle.push(piece);
+    if(circles)circleRows.push({piece,shapes,circles});
   });
   const totalCircles=circleRows.reduce((total,row)=>total+row.circles,0);
   const jewelHeading=document.createElement('div');
@@ -1322,11 +1322,6 @@ function renderCapPlan(){
     jewel.textContent=parts.join(' + ');
     val.append(count,document.createTextNode(' -> '),jewel);item.append(slot,val);jewelHost.append(item);
   });
-  if(noCircle.length){
-    const note=document.createElement('p');note.className='gear-plan-sub';
-    note.textContent=`No circle sockets: ${noCircle.join(', ')}.`;
-    jewelHost.append(note);
-  }
   const talentHost=document.getElementById('petTalentGrid');
   if(talentHost){
     talentHost.replaceChildren();
