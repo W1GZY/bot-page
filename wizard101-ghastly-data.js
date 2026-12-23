@@ -1,6 +1,6 @@
-// Level 180 Private Eye's raid set + Attunement Rod.
+// Level 180 Private Eye's Ghastly set + Attunement Rod.
 // Indexed by school in the same order as the gear page, then by slot order.
-window.RAID_GEAR = {
+window.GHASTLY_GEAR = {
   Fire: [
     {"name":"Ardent Private Eye's Hat","hp":733,"mana":0,"ppc":0,"damage":38,"damageU":0,"pierce":9,"pierceU":0,"accuracy":6,"crit":213,"critU":0,"schoolPip":0,"univPip":0,"block":106,"resist":12,"shadow":20,"heal":0,"arch":0,"startingPip":0,"startingPower":0,"maxSpells":0,"maxCopies":0,"schoolCopies":0,"sideboard":0,"cards":[["King Artorius"]]},
     {"name":"Ardent Private Eye's Coat","hp":1644,"mana":0,"ppc":0,"damage":26,"damageU":0,"pierce":12,"pierceU":0,"accuracy":8,"crit":147,"critU":0,"schoolPip":0,"univPip":0,"block":132,"resist":13,"shadow":17,"heal":0,"arch":0,"startingPip":0,"startingPower":0,"maxSpells":0,"maxCopies":0,"schoolCopies":0,"sideboard":0,"cards":[["Immolate"]]},

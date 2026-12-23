@@ -19,13 +19,13 @@
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
     <link rel="stylesheet" href="global.css?v=26178796">
     <link rel="stylesheet" href="brand.css?v=d8de8e56">
-    <link rel="stylesheet" href="wizard101-gear.css?v=emoji1">
+    <link rel="stylesheet" href="wizard101-gear.css?v=emoji2">
     <script src="layout.js?v=20df8546" defer></script>
     <script src="wizard101-sakura-data.js?v=486bc38f"></script>
     <script src="wizard101-hanami-data.js?v=8c13e418"></script>
-    <script src="wizard101-raid-data.js?v=raid1"></script>
+    <script src="wizard101-ghastly-data.js?v=ghastly1"></script>
     <script src="wizard101-pin180-data.js?v=pin1"></script>
-    <script src="wizard101-gear.js?v=emoji2" defer></script>
+    <script src="wizard101-gear.js?v=emoji5" defer></script>
 </head>
 <body class="gear-standalone" data-nav="none" data-title="Wizard101 gear builder" data-gear-page="builder">
     <div class="content-wrapper">
@@ -33,8 +33,6 @@
             <div class="top-header-leading">
                 <div class="breadcrumbs">
                     <a href="index.html" class="breadcrumb-item"><i class="ph-fill ph-paw-print breadcrumb-icon"></i><span class="breadcrumb-brand-text">SeanBot.</span></a>
-                    <i class="ph ph-caret-right breadcrumb-separator"></i>
-                    <a href="wizard101-gear.html" class="breadcrumb-item">Wizard101 gear</a>
                     <i class="ph ph-caret-right breadcrumb-separator"></i>
                     <span class="breadcrumb-item active">Gear Builder</span>
                 </div>
@@ -90,9 +88,11 @@
                     <div class="gear-plan-card">
                         <div class="gear-plan-card-head">
                             <h3>⚙️ Recommended gear</h3>
-                            <button type="button" id="clearGearLocks" class="gear-lock-clear" hidden>Unlock all</button>
+                            <div class="gear-plan-card-actions">
+                                <button type="button" id="toggleGearCompare" class="gear-lock-clear" aria-pressed="false" aria-controls="capPlanCompare" hidden>Pinned vs auto</button>
+                                <button type="button" id="clearGearLocks" class="gear-lock-clear" hidden>Unlock all</button>
+                            </div>
                         </div>
-                        <p class="gear-plan-sub gear-lock-sub">Pin pieces you already own. Unlocked slots and jewels are re-picked to get closest to the 190 caps, and auto pet or mount adjust too.</p>
                         <div id="capPlanGear" class="gear-plan-list"></div>
                         <p id="capPlanLockNote" class="gear-plan-lock-note"></p>
                     </div>
@@ -103,20 +103,20 @@
                 </div>
                 <div id="capPlanCompare" class="gear-plan-card gear-compare-card" hidden>
                     <h3>📌 Pinned build vs auto build</h3>
-                    <p class="gear-plan-sub">Automatic build with the same pet and mount settings but no gear pins, compared with your pinned build.</p>
+                    <p class="gear-plan-sub">Auto-picker vs your manual selection.</p>
                     <div id="capPlanCompareSummary" class="gear-plan-list"></div>
                     <div class="gear-compare-title">What changed vs auto</div>
                     <div id="capPlanCompareList" class="gear-plan-list"></div>
                 </div>
                 <div class="gear-plan-card">
                     <h3>🐾 Pet build</h3>
-                    <p class="gear-plan-sub">Pick your pet's five manifested talents and pet jewel; gear and circle jewels are re-picked instantly for the closest damage and pierce totals.</p>
+                    <p class="gear-plan-sub">Manually pick your pet build (will change your gear accordingly)</p>
                     <div id="petTalentGrid" class="gear-pet-talents"></div>
                     <div id="capPlanPet" class="gear-plan-list"></div>
                 </div>
                 <div class="gear-overview-wrap"><table id="capPlanTable" class="gear-data-table"></table></div>
-                <h2 class="gear-cap-title">🌍 Every school at a glance</h2>
-                <p>Recommended</p>
+                <h2 class="gear-cap-title">🌍 Max Stats</h2>
+                <p>Achievable stats for every school by using Auto pick.</p>
                 <div class="gear-overview-wrap"><table id="capPlanAllTable" class="gear-data-table gear-all-table"></table></div>
             </section>
         </main>

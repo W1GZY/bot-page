@@ -241,6 +241,7 @@ body.gear-standalone .content-wrapper { margin-left: 0; width: 100%; max-width: 
 .gear-plan-card h3 { margin: 0 0 8px; font-size: 0.88rem; color: var(--accent); }
 .gear-plan-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 8px; }
 .gear-plan-card-head h3 { margin: 0; }
+.gear-plan-card-actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
 .gear-lock-sub { margin: 0 0 9px; }
 .gear-lock-clear {
   background: var(--bg-card);
@@ -253,6 +254,7 @@ body.gear-standalone .content-wrapper { margin-left: 0; width: 100%; max-width: 
 }
 .gear-lock-clear:hover { border-color: var(--border-highlight); background: var(--bg-card-hover); }
 .gear-lock-clear:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gear-lock-clear[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
 .gear-plan-lock-row { align-items: center; gap: 10px; }
 .gear-plan-lock-row > span:first-child { flex: 0 0 46px; }
 .gear-plan-lock-row .gear-lock-select { flex: 1 1 auto; min-width: 0; }
@@ -269,6 +271,7 @@ body.gear-standalone .content-wrapper { margin-left: 0; width: 100%; max-width: 
 .gear-lock-select.is-locked { border-color: var(--accent); color: var(--accent); font-weight: 600; }
 .gear-lock-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .gear-plan-lock-note { margin: 8px 0 0; font-size: 0.74rem; color: var(--text-secondary); }
+.gear-plan-lock-note[hidden] { display: none; }
 .gear-compare-card { border-color: var(--border-highlight); }
 .gear-compare-title { margin: 12px 0 6px; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); font-weight: 600; }
 .gear-compare-arrow { color: var(--text-secondary); }

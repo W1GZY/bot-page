@@ -124,14 +124,14 @@ const gear={
 };
 const sakuraGear=window.SAKURA_GEAR||{};
 const hanamiGear=window.HANAMI_GEAR||{};
-const raidGear=window.RAID_GEAR||{};
+const ghastlyGear=window.GHASTLY_GEAR||{};
 const pin180Gear=window.PIN_180_GEAR||{};
 const sets190=[
   {key:'sakura',label:'Sakura 190',short:'Sakura',gear:sakuraGear},
   {key:'hanami',label:'Hanami 190',short:'Hanami',gear:hanamiGear}
 ];
-const allSetLabels=['180','190','Sakura','Hanami','Raid'];
-const fullSetLabels=['180 Darkmoor','190 Ahamarra','Sakura 190','Hanami 190','Raid 180'];
+const allSetLabels=['180','190','Sakura','Hanami','Ghastly'];
+const fullSetLabels=['180 Darkmoor','190 Ahamarra','Sakura 190','Hanami 190','Ghastly 180'];
 // Optional 180 piece pins. They are offered in the Gear Builder lock menus
 // only and are never chosen automatically by the optimiser.
 const altPickDefs=[
@@ -218,6 +218,7 @@ const customPetKeysBySchool={};
 const lastRenderedPetKeys={};
 let lastCustomPetKeys=null;
 const gearLocksBySchool={};
+let gearCompareOpen=false;
 function gearLocksFor(s){
   if(!gearLocksBySchool[s.name])gearLocksBySchool[s.name]=Array(slots.length).fill(-1);
   return gearLocksBySchool[s.name];
@@ -363,7 +364,7 @@ function rowsFor(s,piece){
   const [oldStats,newStats]=gear[s.name][slotIndex];
   const sk=(sakuraGear[s.name]||[])[slotIndex]||{};
   const hm=(hanamiGear[s.name]||[])[slotIndex]||{};
-  const rd=(raidGear[s.name]||[])[slotIndex]||{};
+  const rd=(ghastlyGear[s.name]||[])[slotIndex]||{};
   const sv=field=>fieldValue(sk,field);
   const hv=field=>fieldValue(hm,field);
   const rv=field=>fieldValue(rd,field);
@@ -962,7 +963,7 @@ function renderBuilder(){
   }
   const current=mix[s.name];
   const uniform=current.every(v=>v===current[0])?current[0]:-1;
-  const presets=[['all180',0],['all190',1],['allSakura',2],['allHanami',3],['allRaid',4]];
+  const presets=[['all180',0],['all190',1],['allSakura',2],['allHanami',3],['allGhastly',4]];
   presets.forEach(([id,pick])=>{
     const button=document.getElementById(id);if(button)button.setAttribute('aria-pressed',String(uniform===pick));
   });
@@ -1077,7 +1078,7 @@ function pickItemName(s,pi,pick,piece){
   if(alt)return alt.name;
   if(pick===2)return ((sakuraGear[s.name]||[])[pi]||{}).name||`Sakura ${piece}`;
   if(pick===3)return ((hanamiGear[s.name]||[])[pi]||{}).name||`Hanami ${piece}`;
-  if(pick===4)return ((raidGear[s.name]||[])[pi]||{}).name||`Raid ${piece}`;
+  if(pick===4)return ((ghastlyGear[s.name]||[])[pi]||{}).name||`Ghastly ${piece}`;
   if(pick===1)return `${s.new} ${piece}`;
   return `${s.old} ${piece}`;
 }
@@ -1115,9 +1116,14 @@ function capCompareResultText(total,cap){
 }
 function renderCapCompare(s,result,autoResult,hasLocks){
   const card=document.getElementById('capPlanCompare');
+  const toggle=document.getElementById('toggleGearCompare');
+  if(toggle){
+    toggle.hidden=!hasLocks;
+    toggle.setAttribute('aria-pressed',gearCompareOpen?'true':'false');
+  }
   if(!card)return;
-  card.hidden=!hasLocks;
-  if(!hasLocks)return;
+  card.hidden=!(hasLocks&&gearCompareOpen);
+  if(card.hidden)return;
   const summary=document.getElementById('capPlanCompareSummary');
   const list=document.getElementById('capPlanCompareList');
   if(!summary||!list)return;
@@ -1279,9 +1285,11 @@ function renderCapPlan(){
       freedom.push('circle jewels');
       if(presetKey==='auto')freedom.push('pet talents');
       if(mountKey==='auto')freedom.push('mount');
+      lockNote.hidden=false;
       lockNote.textContent=`Pinned ${pinnedNames.length} piece${pinnedNames.length===1?'':'s'} (${pinnedNames.join(', ')}). Re-picked for compensation: ${freedom.join(', ')}.`;
     }else{
-      lockNote.textContent='No pieces pinned. Pick a slot to lock gear you already own; the rest of the build compensates automatically.';
+      lockNote.hidden=true;
+      lockNote.textContent='';
     }
   }
   renderCapCompare(s,result,autoResult,hasLocks);
@@ -1369,7 +1377,7 @@ function renderCapPlan(){
     petRow('Mount',result.mount.label)
   );
   const petNote=document.createElement('p');petNote.className='gear-plan-sub';
-  petNote.textContent='Pet values use max attributes (255/250/260/260/250) and the in-game formulas, including selfish talents where they improve the build. Any change to pet talents or mount re-picks the gear and circle jewels for the closest damage and pierce totals. Only one mount enchantment can be active at a time, and sword pins cannot boost your own school.';
+  petNote.textContent='Pet values use 2.0 (255/250/260/260/250) incl. selfish talents.';
   petHost.append(petNote);
   const allTable=document.getElementById('capPlanAllTable');
   if(allTable){
@@ -1484,7 +1492,7 @@ function render(){
 function setAll(pick){const name=schools[school].name;mix[name].fill(pick);autoPicked[name]=true;renderBuilder();}
 const autoBestButton=document.getElementById('autoBest');
 if(autoBestButton)autoBestButton.onclick=()=>{const name=schools[school].name;mix[name]=bestAutoPicks(schools[school]).picks.slice();autoPicked[name]=true;renderBuilder();};
-[['all180',0],['all190',1],['allSakura',2],['allHanami',3],['allRaid',4]].forEach(([id,pick])=>{
+[['all180',0],['all190',1],['allSakura',2],['allHanami',3],['allGhastly',4]].forEach(([id,pick])=>{
   const button=document.getElementById(id);if(button)button.onclick=()=>setAll(pick);
 });
 const petPresetSelect=document.getElementById('petPreset');
@@ -1520,6 +1528,11 @@ const capModeSelect=document.getElementById('capMode');  if(capModeSelect){
 const clearGearLocksButton=document.getElementById('clearGearLocks');
 if(clearGearLocksButton)clearGearLocksButton.addEventListener('click',()=>{
   delete gearLocksBySchool[schools[school].name];
+  if(gearBuilderOnly||view===5)renderCapPlan();
+});
+const toggleGearCompareButton=document.getElementById('toggleGearCompare');
+if(toggleGearCompareButton)toggleGearCompareButton.addEventListener('click',()=>{
+  gearCompareOpen=!gearCompareOpen;
   if(gearBuilderOnly||view===5)renderCapPlan();
 });
 function parsePetTalentsParam(value){
