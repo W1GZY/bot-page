@@ -162,6 +162,7 @@ const petTalentDefs=[
 const petTalentByKey=Object.fromEntries(petTalentDefs.map(def=>[def.key,def]));
 const petPresetDefs=[
   {key:'auto',label:'Auto-pick best pet'},
+  {key:'custom',label:'Custom (pick talents below)'},
   {key:'none',label:'No pet'},
   {key:'quint-damage',label:'Quint damage + Mighty',talents:['dealer','giver','painGiver','painBringer','boon'],mighty:true},
   {key:'quad-breaker',label:'Quad damage + Armor Breaker + Mighty',talents:['dealer','giver','painGiver','painBringer','breaker'],mighty:true},
@@ -172,6 +173,33 @@ const petPresetDefs=[
   {key:'max-pierce',label:'Max pierce + Dealer + 3 selfish',keys:['mighty','relentless','unshakeable','dealer','breaker','piercer']},
   {key:'health-resist',label:'Double resist + health + Mighty',talents:['proof','defying','bounty','gift','boost'],mighty:true}
 ];
+const petTalentGroups=[
+  {label:'Attribute talents',keys:Object.keys(petSelfishDefs)},
+  {label:'Damage talents',keys:['dealer','giver','painGiver','painBringer','boon']},
+  {label:'Pierce talents',keys:['breaker','piercer']},
+  {label:'Resist talents',keys:['proof','defying']},
+  {label:'Health talents',keys:['bounty','gift','boost','addHealth']}
+];
+const petSlotLabels=['Talent 1','Talent 2','Talent 3','Talent 4','Talent 5','Pet jewel'];
+const customPetKeysBySchool={};
+const lastRenderedPetKeys={};
+let lastCustomPetKeys=null;
+const gearLocksBySchool={};
+function gearLocksFor(s){
+  if(!gearLocksBySchool[s.name])gearLocksBySchool[s.name]=Array(slots.length).fill(-1);
+  return gearLocksBySchool[s.name];
+}
+function petKeysForPreset(def){
+  if(!def)return [];
+  if(def.keys)return def.keys.slice();
+  if(def.key==='none')return [];
+  return [...(def.mighty?['mighty']:[]),...(def.talents||[])];
+}
+function padPetKeys(keys){
+  const out=(keys||[]).slice(0,petSlotLabels.length);
+  while(out.length<petSlotLabels.length)out.push('');
+  return out;
+}
 const mountPresetDefs=[
   {key:'auto',label:'Auto-pick best mount'},
   {key:'none',label:'No mount'},
@@ -656,12 +684,11 @@ function petNameFor(s,key){
 function petFromKeys(s,keys){
   const raw=petRawStats(keys);
   const names=keys.map(key=>petNameFor(s,key));
-  return {...raw,label:names.join(' + '),talents:names,mighty:keys.includes('mighty'),keys:keys.slice()};
+  return {...raw,label:names.length?names.join(' + '):'No pet talents',talents:names,mighty:keys.includes('mighty'),keys:keys.slice()};
 }
 function petContribution(s,def){
   if(def.key==='none')return {damage:0,pierce:0,resist:0,health:0,label:'No pet',talents:[],mighty:false};
-  const keys=def.keys?def.keys.slice():[...(def.mighty?['mighty']:[]),...(def.talents||[])];
-  return petFromKeys(s,keys);
+  return petFromKeys(s,petKeysForPreset(def));
 }
 // The damage/pierce frontier for a 6-talent pet (5 manifested + 1 jewel):
 // 33/0, 29/4, 25/6 and 11/7. Values are derived from the in-game formulas.
@@ -677,8 +704,9 @@ function buildPetProfiles(s){
   petProfilesBySchool[s.name]=frontier;
   return frontier;
 }
-function buildCapGearStates(s){
-  if(capPlanStateCache[s.name])return capPlanStateCache[s.name];
+function buildCapGearStates(s,locks=null){
+  const stateKey=locks?`${s.name}|${locks.join(',')}`:s.name;
+  if(capPlanStateCache[stateKey])return capPlanStateCache[stateKey];
   const keys=capKeys;
   const count=keys.length;
   const i=schools.indexOf(s);
@@ -716,7 +744,9 @@ function buildCapGearStates(s){
       }
       return;
     }
-    for(let pick=0;pick<4;pick++){
+    const locked=locks&&locks[pi]>=0?locks[pi]:-1;
+    const first=locked>=0?locked:0,last=locked>=0?locked:3;
+    for(let pick=first;pick<=last;pick++){
       picks[pi]=pick;
       const contribution=contributions[pi][pick];
       for(let j=0;j<count;j++)sums[j]+=contribution.values[j];
@@ -728,18 +758,21 @@ function buildCapGearStates(s){
   };
   visit(0);
   const states=[...map.values()];
-  capPlanStateCache[s.name]=states;
+  capPlanStateCache[stateKey]=states;
   return states;
 }
-function bestCapBuild(s,presetKey,mountKey= 'auto'){
-  const cacheKey=`${s.name}|${presetKey}|${mountKey}`;
+function bestCapBuild(s,presetKey,mountKey='auto',customKeys=null,locks=null){
+  const custom=presetKey==='custom';
+  const cleanCustom=custom?(customKeys||[]).filter(Boolean):null;
+  const lockKey=locks?locks.join(','):'';
+  const cacheKey=(custom?`${s.name}|custom|${cleanCustom.join('+')}|${mountKey}`:`${s.name}|${presetKey}|${mountKey}`)+`|${lockKey}`;
   if(capPlanResultCache[cacheKey])return capPlanResultCache[cacheKey];
-  const states=buildCapGearStates(s);
+  const states=buildCapGearStates(s,locks);
   const i=schools.indexOf(s);
   const caps=Object.fromEntries(capKeys.map(key=>[key,capData[190][key][i]]));
   const jewelDamage=jewelDamageFor(s);
   const preset=petPresetDefs.find(def=>def.key===presetKey)||petPresetDefs[0];
-  const petOptions=preset.key==='auto'?buildPetProfiles(s):[petContribution(s,preset)];
+  const petOptions=preset.key==='auto'?buildPetProfiles(s):preset.key==='custom'?[petFromKeys(s,cleanCustom)]:[petContribution(s,preset)];
   const allMounts=mountOptionsFor(s);
   const mountOptions=mountKey==='auto'||!mountKey?allMounts:(allMounts.filter(m=>m.key===mountKey).length?allMounts.filter(m=>m.key===mountKey):allMounts);
   let best=null;
@@ -908,7 +941,16 @@ function renderCapPlan(){
   const presetKey=select&&select.value?select.value:'auto';
   const mountSelect=document.getElementById('mountPreset');
   const mountKey=mountSelect&&mountSelect.value?mountSelect.value:'auto';
-  const result=bestCapBuild(s,presetKey,mountKey);
+  if(presetKey==='custom'&&!customPetKeysBySchool[s.name])customPetKeysBySchool[s.name]=padPetKeys(lastCustomPetKeys||lastRenderedPetKeys[s.name]||[]);
+  if(presetKey==='custom')lastCustomPetKeys=customPetKeysBySchool[s.name].slice();
+  const customKeys=presetKey==='custom'?padPetKeys(customPetKeysBySchool[s.name]):null;
+  const locks=gearLocksBySchool[s.name]||null;
+  const hasLocks=!!(locks&&locks.some(value=>value>=0));
+  const activeLocks=hasLocks?locks:null;
+  const result=bestCapBuild(s,presetKey,mountKey,customKeys,activeLocks);
+  const autoResult=hasLocks?bestCapBuild(s,presetKey,mountKey,customKeys,null):result;
+  const displayedPetKeys=padPetKeys(presetKey==='custom'?customPetKeysBySchool[s.name]:result.pet.keys);
+  lastRenderedPetKeys[s.name]=displayedPetKeys.slice();
   document.getElementById('capPlanTitle').textContent=`${s.name} - 190 caps with jewels, pet and mount`;
   const summary=document.getElementById('capPlanSummary');summary.replaceChildren();
   [['Damage','Damage','%'],['Pierce','Pierce','%'],['Resist','Resist','%'],['Health (gear + pet)','Health','']].forEach(([label,key,unit])=>{
@@ -921,16 +963,53 @@ function renderCapPlan(){
     delta.textContent=need>0?`${fmtNum(need)}${unit} short of ${fmtNum(cap)}${unit}`:`Cap hit${total>cap?` (+${fmtNum(total-cap)}${unit})`:''}`;
     card.append(caption,value,delta);summary.append(card);
   });
+  const clearLocksButton=document.getElementById('clearGearLocks');
+  if(clearLocksButton)clearLocksButton.hidden=!hasLocks;
   const gearHost=document.getElementById('capPlanGear');gearHost.replaceChildren();
+  const pinnedNames=[];
   slots.forEach((piece,pi)=>{
     const pick=result.picks[pi];
-    const row=document.createElement('div');row.className='gear-plan-row';
+    const autoPick=autoResult.picks[pi];
+    const locked=hasLocks&&locks[pi]>=0?locks[pi]:-1;
+    if(locked>=0)pinnedNames.push(`${piece} ${pickLabel(locked)}`);
+    const row=document.createElement('div');row.className='gear-plan-row gear-plan-lock-row';
     const slot=document.createElement('span');slot.textContent=piece;
-    const val=document.createElement('span');
-    const level=document.createElement('span');level.className='gear-plan-value';level.textContent=pickLabel(pick);
-    val.append(level,document.createTextNode(` ${pickItemName(s,pi,pick,piece)}`));
-    row.append(slot,val);gearHost.append(row);
+    const lockSelect=document.createElement('select');
+    lockSelect.className='gear-lock-select'+(locked>=0?' is-locked':'');
+    lockSelect.setAttribute('aria-label',`${s.name} ${piece} gear lock`);
+    const autoOption=document.createElement('option');
+    autoOption.value='-1';
+    autoOption.textContent=`Auto - ${pickLabel(autoPick)} ${pickItemName(s,pi,autoPick,piece)}`;
+    lockSelect.append(autoOption);
+    allSetLabels.forEach((label,li)=>{
+      const option=document.createElement('option');
+      option.value=String(li);
+      option.textContent=`Pin ${label} - ${pickItemName(s,pi,li,piece)}`;
+      lockSelect.append(option);
+    });
+    lockSelect.value=locked>=0?String(locked):'-1';
+    lockSelect.title=lockSelect.options[lockSelect.selectedIndex].textContent;
+    lockSelect.addEventListener('change',()=>{
+      const state=gearLocksFor(s);
+      state[pi]=Number(lockSelect.value);
+      if(view===5)renderCapPlan();
+    });
+    row.append(slot,lockSelect);gearHost.append(row);
   });
+  const lockNote=document.getElementById('capPlanLockNote');
+  if(lockNote){
+    if(hasLocks){
+      const remaining=slots.length-pinnedNames.length;
+      const freedom=[];
+      if(remaining)freedom.push(`${remaining} unpinned gear slot${remaining===1?'':'s'}`);
+      freedom.push('circle jewels');
+      if(presetKey==='auto')freedom.push('pet talents');
+      if(mountKey==='auto')freedom.push('mount');
+      lockNote.textContent=`Pinned ${pinnedNames.length} piece${pinnedNames.length===1?'':'s'} (${pinnedNames.join(', ')}). Re-picked for compensation: ${freedom.join(', ')}.`;
+    }else{
+      lockNote.textContent='No pieces pinned. Pick a slot to lock gear you already own; the rest of the build compensates automatically.';
+    }
+  }
   const jewelHost=document.getElementById('capPlanJewels');jewelHost.replaceChildren();
   const circleRows=[],noCircle=[];
   slots.forEach((piece,pi)=>{
@@ -965,6 +1044,41 @@ function renderCapPlan(){
     note.textContent=`No circle sockets: ${noCircle.join(', ')}.`;
     jewelHost.append(note);
   }
+  const talentHost=document.getElementById('petTalentGrid');
+  if(talentHost){
+    talentHost.replaceChildren();
+    displayedPetKeys.forEach((selectedKey,idx)=>{
+      const wrap=document.createElement('div');wrap.className='gear-pet-talent';
+      const label=document.createElement('label');label.htmlFor=`petTalent${idx}`;label.textContent=petSlotLabels[idx];
+      const talentSelect=document.createElement('select');talentSelect.id=`petTalent${idx}`;
+      talentSelect.setAttribute('aria-label',`${s.name} pet ${petSlotLabels[idx].toLowerCase()}`);
+      const empty=document.createElement('option');empty.value='';empty.textContent=idx===5?'None':'Empty';talentSelect.append(empty);
+      petTalentGroups.forEach(group=>{
+        const optgroup=document.createElement('optgroup');optgroup.label=group.label;
+        group.keys.forEach(key=>{
+          const option=document.createElement('option');option.value=key;option.textContent=petNameFor(s,key);optgroup.append(option);
+        });
+        talentSelect.append(optgroup);
+      });
+      talentSelect.value=selectedKey||'';
+      talentSelect.addEventListener('change',()=>{
+        const activeSelect=document.getElementById('petPreset');
+        const wasCustom=activeSelect&&activeSelect.value==='custom';
+        const next=padPetKeys(wasCustom?(customPetKeysBySchool[s.name]||displayedPetKeys):displayedPetKeys);
+        const old=next[idx],picked=talentSelect.value;
+        next[idx]=picked;
+        if(picked){
+          const dup=next.findIndex((key,di)=>di!==idx&&key===picked);
+          if(dup>=0)next[dup]=old;
+        }
+        customPetKeysBySchool[s.name]=next;
+        lastCustomPetKeys=next.slice();
+        if(activeSelect)activeSelect.value='custom';
+        if(view===5)renderCapPlan();
+      });
+      wrap.append(label,talentSelect);talentHost.append(wrap);
+    });
+  }
   const petHost=document.getElementById('capPlanPet');petHost.replaceChildren();
   const petRow=(label,value)=>{
     const row=document.createElement('div');row.className='gear-plan-row';
@@ -980,7 +1094,7 @@ function renderCapPlan(){
     petRow('Mount',result.mount.label)
   );
   const petNote=document.createElement('p');petNote.className='gear-plan-sub';
-  petNote.textContent='Pet values use max attributes (255/250/260/260/250) and the in-game formulas, including selfish talents where they improve the build. Only one mount enchantment can be active at a time, and sword pins cannot boost your own school.';
+  petNote.textContent='Pet values use max attributes (255/250/260/260/250) and the in-game formulas, including selfish talents where they improve the build. Any change to pet talents or mount re-picks the gear and circle jewels for the closest damage and pierce totals. Only one mount enchantment can be active at a time, and sword pins cannot boost your own school.';
   petHost.append(petNote);
   const allTable=document.getElementById('capPlanAllTable');
   if(allTable){
@@ -1118,12 +1232,24 @@ petPresetDefs.forEach(def=>{
   const option=document.createElement('option');option.value=def.key;option.textContent=def.label;petPresetSelect.append(option);
 });
 petPresetSelect.value='auto';
-petPresetSelect.addEventListener('change',()=>{if(view===5)renderCapPlan();});
+petPresetSelect.addEventListener('change',()=>{
+  const s=schools[school];
+  if(petPresetSelect.value==='custom'&&!customPetKeysBySchool[s.name]){
+    customPetKeysBySchool[s.name]=padPetKeys(lastRenderedPetKeys[s.name]||[]);
+    lastCustomPetKeys=customPetKeysBySchool[s.name].slice();
+  }
+  if(view===5)renderCapPlan();
+});
 const mountPresetSelect=document.getElementById('mountPreset');
 mountPresetDefs.forEach(def=>{
   const option=document.createElement('option');option.value=def.key;option.textContent=def.label;mountPresetSelect.append(option);
 });
 mountPresetSelect.value='auto';
 mountPresetSelect.addEventListener('change',()=>{if(view===5)renderCapPlan();});
+const clearGearLocksButton=document.getElementById('clearGearLocks');
+if(clearGearLocksButton)clearGearLocksButton.addEventListener('click',()=>{
+  delete gearLocksBySchool[schools[school].name];
+  if(view===5)renderCapPlan();
+});
 images.forEach(img=>{img.onload=render;img.onerror=()=>{document.getElementById('stats').textContent='A source chart could not load.'};});
 render();

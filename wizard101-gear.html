@@ -20,11 +20,11 @@
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
     <link rel="stylesheet" href="global.css?v=26178796">
     <link rel="stylesheet" href="brand.css?v=d8de8e56">
-    <link rel="stylesheet" href="wizard101-gear.css?v=cap3">
+    <link rel="stylesheet" href="wizard101-gear.css?v=cap5">
     <script src="layout.js?v=20df8546" defer></script>
     <script src="wizard101-sakura-data.js?v=486bc38f"></script>
     <script src="wizard101-hanami-data.js?v=8c13e418"></script>
-    <script src="wizard101-gear.js?v=cap3" defer></script>
+    <script src="wizard101-gear.js?v=cap5" defer></script>
 </head>
 <body data-nav="none" data-title="Wizard101 gear">
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
@@ -148,7 +148,7 @@
 
             <section id="capPlan" hidden aria-labelledby="capPlanTitle">
                 <h2 id="capPlanTitle">Fire - 190 caps with jewels, pet and mount</h2>
-                <p>Gear, jewels, pet and mount are compared directly with the 190 caps. Every circle socket can take either a damage jewel or a pierce jewel.</p>
+                <p>Gear, jewels, pet and mount are compared directly with the 190 caps. Pin gear you already own, pick a pet build or your own pet talents and mount, and the rest of the build is re-picked to get closest to the 190 damage and pierce caps. Every circle socket can take either a damage jewel or a pierce jewel.</p>
                 <div class="gear-plan-controls">
                     <label for="petPreset">Pet build</label>
                     <select id="petPreset"></select>
@@ -158,8 +158,13 @@
                 <div id="capPlanSummary" class="gear-plan-kpis" aria-live="polite"></div>
                 <div class="gear-plan-grid">
                     <div class="gear-plan-card">
-                        <h3>Recommended gear</h3>
+                        <div class="gear-plan-card-head">
+                            <h3>Recommended gear</h3>
+                            <button type="button" id="clearGearLocks" class="gear-lock-clear" hidden>Unlock all</button>
+                        </div>
+                        <p class="gear-plan-sub gear-lock-sub">Pin pieces you already own. Unlocked slots, jewels, pet and mount are re-picked to get closest to the 190 caps.</p>
                         <div id="capPlanGear" class="gear-plan-list"></div>
+                        <p id="capPlanLockNote" class="gear-plan-lock-note"></p>
                     </div>
                     <div class="gear-plan-card">
                         <h3>Circle sockets and jewels</h3>
@@ -168,6 +173,8 @@
                 </div>
                 <div class="gear-plan-card">
                     <h3>Pet build</h3>
+                    <p class="gear-plan-sub">Pick your pet's five manifested talents and pet jewel; gear and circle jewels are re-picked instantly for the closest damage and pierce totals.</p>
+                    <div id="petTalentGrid" class="gear-pet-talents"></div>
                     <div id="capPlanPet" class="gear-plan-list"></div>
                 </div>
                 <div class="gear-overview-wrap"><table id="capPlanTable" class="gear-data-table"></table></div>
