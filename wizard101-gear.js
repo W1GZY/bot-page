@@ -111,16 +111,19 @@ const gear={
 };
 const sakuraGear=window.SAKURA_GEAR||{};
 const hanamiGear=window.HANAMI_GEAR||{};
+const raidGear=window.RAID_GEAR||{};
 const sets190=[
   {key:'sakura',label:'Sakura 190',short:'Sakura',gear:sakuraGear},
   {key:'hanami',label:'Hanami 190',short:'Hanami',gear:hanamiGear}
 ];
-const allSetLabels=['180','190','Sakura','Hanami'];
+const allSetLabels=['180','190','Sakura','Hanami','Raid'];
+const fullSetLabels=['180 Darkmoor','190 Ahamarra','Sakura 190','Hanami 190','Raid 180'];
 const setSocketLayouts=[
   {Hat:[],Robe:[],Boots:[],Wand:['Square'],Athame:['Tear','Circle','Circle','Square'],Amulet:['Triangle','Circle'],Ring:['Tear','Circle','Square'],Deck:['Circle']},
   {Hat:[],Robe:[],Boots:[],Wand:['Square'],Athame:['Tear','Circle','Circle','Square'],Amulet:['Triangle','Circle'],Ring:['Tear','Circle','Square'],Deck:['Circle']},
   {Hat:[],Robe:[],Boots:[],Wand:['Triangle'],Athame:['Triangle','Tear','Circle','Square'],Amulet:['Triangle','Square'],Ring:['Triangle','Tear','Square'],Deck:['Triangle']},
-  {Hat:[],Robe:[],Boots:[],Wand:['Square'],Athame:['Triangle','Circle','Circle','Square'],Amulet:['Triangle','Circle'],Ring:['Tear','Circle','Square'],Deck:['Circle']}
+  {Hat:[],Robe:[],Boots:[],Wand:['Square'],Athame:['Triangle','Circle','Circle','Square'],Amulet:['Triangle','Circle'],Ring:['Tear','Circle','Square'],Deck:['Circle']},
+  {Hat:[],Robe:[],Boots:[],Wand:['Square'],Athame:['Tear','Circle','Circle','Square'],Amulet:['Triangle','Circle'],Ring:['Tear','Circle','Square'],Deck:['Circle']}
 ];
 const jewelDamageBySchool={Storm:13,Ice:11};
 const PIERCE_JEWEL=6;
@@ -246,30 +249,32 @@ function rowsFor(s,piece){
   const [oldStats,newStats]=gear[s.name][slotIndex];
   const sk=(sakuraGear[s.name]||[])[slotIndex]||{};
   const hm=(hanamiGear[s.name]||[])[slotIndex]||{};
+  const rd=(raidGear[s.name]||[])[slotIndex]||{};
   const sv=field=>fieldValue(sk,field);
   const hv=field=>fieldValue(hm,field);
-  const row=(label,a,b,c,d)=>[label,a,b,c,d];
-  const pair=(label,i,field)=>row(label,oldStats[i],newStats[i],sv(field),hv(field));
+  const rv=field=>fieldValue(rd,field);
+  const row=(label,a,b,c,d,e)=>[label,a,b,c,d,e];
+  const pair=(label,i,field)=>row(label,oldStats[i],newStats[i],sv(field),hv(field),rv(field));
   if(piece==='Wand'){
     return [
       pair('Block rating',0,'block'),
-      row(`${s.name} critical rating (combined)`,oldStats[1]+oldStats[7],newStats[1]+newStats[7],sv('crit')+sv('critU'),hv('crit')+hv('critU')),
-      row(`${s.name} damage (combined)`,oldStats[2]+oldStats[4],newStats[2]+newStats[4],sv('damage')+sv('damageU'),hv('damage')+hv('damageU')),
+      row(`${s.name} critical rating (combined)`,oldStats[1]+oldStats[7],newStats[1]+newStats[7],sv('crit')+sv('critU'),hv('crit')+hv('critU'),rv('crit')+rv('critU')),
+      row(`${s.name} damage (combined)`,oldStats[2]+oldStats[4],newStats[2]+newStats[4],sv('damage')+sv('damageU'),hv('damage')+hv('damageU'),rv('damage')+rv('damageU')),
       pair('Starting power pips',3,'startingPower'),pair('Pierce',5,'pierce'),pair('Pip conversion rating',6,'schoolPip'),pair('Accuracy %',8,'accuracy'),
-      row('Universal pip conversion',0,0,sv('univPip'),hv('univPip')),
-      row('Shadow rating',0,0,sv('shadow'),hv('shadow'))
+      row('Universal pip conversion',0,0,sv('univPip'),hv('univPip'),rv('univPip')),
+      row('Shadow rating',0,0,sv('shadow'),hv('shadow'),rv('shadow'))
     ];
   }
   if(piece==='Athame'){
     return [pair('HP',0,'hp'),pair('Mana',1,'mana'),pair('Power pip chance %',2,'ppc'),pair('Block rating',3,'block'),
-      row('Damage (combined)',oldStats[4]+oldStats[5],newStats[4]+newStats[5],sv('damage')+sv('damageU'),hv('damage')+hv('damageU')),
-      row('Outgoing healing %',0,0,sv('heal'),hv('heal'))];
+      row('Damage (combined)',oldStats[4]+oldStats[5],newStats[4]+newStats[5],sv('damage')+sv('damageU'),hv('damage')+hv('damageU'),rv('damage')+rv('damageU')),
+      row('Outgoing healing %',0,0,sv('heal'),hv('heal'),rv('heal'))];
   }
   if(piece==='Ring'){
     return [pair('HP',0,'hp'),pair('Mana',1,'mana'),pair('Power pip chance %',2,'ppc'),
-      row('Damage (combined)',oldStats[3]+oldStats[5],newStats[3]+newStats[5],sv('damage')+sv('damageU'),hv('damage')+hv('damageU')),
-      row(`${s.name} critical rating`,oldStats[4],newStats[4],sv('crit')+sv('critU'),hv('crit')+hv('critU')),
-      row('Outgoing healing %',0,0,sv('heal'),hv('heal'))];
+      row('Damage (combined)',oldStats[3]+oldStats[5],newStats[3]+newStats[5],sv('damage')+sv('damageU'),hv('damage')+hv('damageU'),rv('damage')+rv('damageU')),
+      row(`${s.name} critical rating`,oldStats[4],newStats[4],sv('crit')+sv('critU'),hv('crit')+hv('critU'),rv('crit')+rv('critU')),
+      row('Outgoing healing %',0,0,sv('heal'),hv('heal'),rv('heal'))];
   }
   if(piece==='Amulet'){
     return [pair('Block rating',0,'block'),pair('Resist',1,'resist'),pair(`${s.name} pip conversion`,2,'schoolPip'),pair('HP',3,'hp'),pair('Universal pip conversion',4,'univPip')];
@@ -277,13 +282,20 @@ function rowsFor(s,piece){
   if(piece==='Deck'){
     return [pair('Max spells',0,'maxSpells'),pair('Max copies',1,'maxCopies'),pair('School copies',2,'schoolCopies'),pair('Sideboard',3,'sideboard'),pair('HP',4,'hp'),
       pair('Block rating',5,'block'),pair(`${s.name} critical rating`,6,'crit'),pair('Starting pips',7,'startingPip'),pair('Archmastery rating',8,'arch'),
-      row(`${s.name} pip conversion`,0,0,sv('schoolPip'),hv('schoolPip'))];
+      row(`${s.name} pip conversion`,0,0,sv('schoolPip'),hv('schoolPip'),rv('schoolPip'))];
   }
   const fields={HP:'hp','Power pip chance %':'ppc','Block rating':'block',Resist:'resist','Accuracy %':'accuracy',Pierce:'pierce','Critical rating':'crit',Damage:'damage'};
   const friendly={Damage:`${s.name} damage`,Pierce:`${s.name} pierce`,'Critical rating':`${s.name} critical rating`,'Accuracy %':`${s.name} accuracy %`};
-  const rows=statKeys[piece].map((label,i)=>row(friendly[label]||label,oldStats[i],newStats[i],sv(fields[label]),hv(fields[label])));
-  rows.push(row('Shadow rating',0,0,sv('shadow'),hv('shadow')));
+  const rows=statKeys[piece].map((label,i)=>row(friendly[label]||label,oldStats[i],newStats[i],sv(fields[label]),hv(fields[label]),rv(fields[label])));
+  rows.push(row('Shadow rating',0,0,sv('shadow'),hv('shadow'),rv('shadow')));
   return rows;
+}
+function pickValue(row,pick){
+  if(pick===4)return row[5];
+  if(pick===3)return row[4];
+  if(pick===2)return row[3];
+  if(pick===1)return row[2];
+  return row[1];
 }
 const overviewStats=[
   ['HP',''],['Mana',''],
@@ -396,9 +408,10 @@ function capGearTotals(s,picks){
   out.Pips=0;out.Power=0;
   for(let pi=0;pi<slots.length;pi++){
     const pick=picks[pi]||0;
-    for(const [label,a,b,c,d] of rowsFor(s,slots[pi])){
-      if(a===null||b===null)continue;
-      const v=pick===3?d:pick===2?c:pick===1?b:a;
+    for(const row of rowsFor(s,slots[pi])){
+      const label=row[0];
+      if(row[1]===null||row[2]===null)continue;
+      const v=pickValue(row,pick);
       if(label==='Starting pips'){out.Pips+=v;continue;}
       if(label==='Starting power pips'){out.Power+=v;continue;}
       const capKey=gearCapKey[canonicalStat(s,label)];
@@ -427,11 +440,12 @@ function builderTotals(s){
   const old=new Map(),cur=new Map();
   slots.forEach((piece,pi)=>{
     const pick=mix[s.name][pi]||0;
-    for(const [label,a,b,c,d] of rowsFor(s,piece)){
-      if(a===null||b===null)continue;
+    for(const row of rowsFor(s,piece)){
+      const label=row[0];
+      if(row[1]===null||row[2]===null)continue;
       const key=canonicalStat(s,label);
       const add=(map,v)=>map.set(key,(map.get(key)||0)+v);
-      add(old,a);add(cur,pick===3?d:pick===2?c:pick===1?b:a);
+      add(old,row[1]);add(cur,pickValue(row,pick));
     }
   });
   return {old,cur};
@@ -578,12 +592,12 @@ function bestAutoPicks(s){
   const keyIndex=Object.fromEntries(keys.map((k,idx)=>[k,idx]));
   const contributions=slots.map(piece=>{
     const rows=rowsFor(s,piece);
-    return [0,1,2,3].map(pick=>{
+    return allSetLabels.map((_,pick)=>{
       const values=new Array(count).fill(0);
-      for(const [label,a,b,c,d] of rows){
-        if(a===null||b===null)continue;
-        const idx=keyIndex[gearCapKey[canonicalStat(s,label)]];
-        if(idx!==undefined)values[idx]+=pick===3?d:pick===2?c:pick===1?b:a;
+      for(const row of rows){
+        if(row[1]===null||row[2]===null)continue;
+        const idx=keyIndex[gearCapKey[canonicalStat(s,row[0])]];
+        if(idx!==undefined)values[idx]+=pickValue(row,pick);
       }
       return values;
     });
@@ -616,7 +630,7 @@ function bestAutoPicks(s){
       if(better){bestScore=[dp,maxdp,resist,health,all];bestPicks=currentPicks.slice();}
       return;
     }
-    for(let pick=0;pick<4;pick++){
+    for(let pick=0;pick<allSetLabels.length;pick++){
       currentPicks[pi]=pick;
       const add=contributions[pi][pick];
       for(let j=0;j<count;j++)sums[j]+=add[j];
@@ -711,14 +725,14 @@ function buildCapGearStates(s,locks=null){
   const count=keys.length;
   const i=schools.indexOf(s);
   const caps=keys.map(key=>capData[190][key][i]);
-  const contributions=slots.map((piece,pi)=>[0,1,2,3].map(pick=>{
+  const contributions=slots.map((piece,pi)=>allSetLabels.map((_,pick)=>{
     const values=new Array(count).fill(0);
-    for(const [label,a,b,c,d] of rowsFor(s,piece)){
-      if(a===null||b===null)continue;
-      const capKey=gearCapKey[canonicalStat(s,label)];
+    for(const row of rowsFor(s,piece)){
+      if(row[1]===null||row[2]===null)continue;
+      const capKey=gearCapKey[canonicalStat(s,row[0])];
       const idx=capKey===undefined?undefined:capKeyIndex[capKey];
       if(idx===undefined)continue;
-      values[idx]+=pick===3?d:pick===2?c:pick===1?b:a;
+      values[idx]+=pickValue(row,pick);
     }
     const shapes=setSocketLayouts[pick][piece]||[];
     return {values,circles:shapes.filter(shape=>shape==='Circle').length};
@@ -745,7 +759,7 @@ function buildCapGearStates(s,locks=null){
       return;
     }
     const locked=locks&&locks[pi]>=0?locks[pi]:-1;
-    const first=locked>=0?locked:0,last=locked>=0?locked:3;
+    const first=locked>=0?locked:0,last=locked>=0?locked:allSetLabels.length-1;
     for(let pick=first;pick<=last;pick++){
       picks[pi]=pick;
       const contribution=contributions[pi][pick];
@@ -821,7 +835,7 @@ function renderBuilder(){
   }
   const current=mix[s.name];
   const uniform=current.every(v=>v===current[0])?current[0]:-1;
-  const presets=[['all180',0],['all190',1],['allSakura',2],['allHanami',3]];
+  const presets=[['all180',0],['all190',1],['allSakura',2],['allHanami',3],['allRaid',4]];
   presets.forEach(([id,pick])=>{
     const button=document.getElementById(id);if(button)button.setAttribute('aria-pressed',String(uniform===pick));
   });
@@ -830,7 +844,7 @@ function renderBuilder(){
   const picker=document.getElementById('piecePicker');picker.replaceChildren();
   slots.forEach((piece,pi)=>{
     const pick=current[pi]||0;
-    const chosenName=pick===0?`${s.old} ${piece}`:pick===1?`${s.new} ${piece}`:((sets190[pick-2]?.gear[s.name]||[])[pi]?.name||`${sets190[pick-2]?.short||''} ${piece}`);
+    const chosenName=pickItemName(s,pi,pick,piece);
     const row=document.createElement('div');row.className='gear-pick';
     const head=document.createElement('div');head.className='gear-pick-head';
     const slotLabel=document.createElement('span');slotLabel.className='gear-slot-label';slotLabel.textContent=piece;
@@ -840,7 +854,7 @@ function renderBuilder(){
     allSetLabels.forEach((label,li)=>{
       const button=document.createElement('button');button.type='button';button.textContent=label;
       button.setAttribute('aria-pressed',String(pick===li));
-      button.setAttribute('aria-label',`${s.name} ${piece} ${li===0?'180 Darkmoor':li===1?'190 Ahamarra':sets190[li-2].label}`);
+      button.setAttribute('aria-label',`${s.name} ${piece} ${fullSetLabels[li]||label}`);
       button.onclick=()=>{mix[s.name][pi]=li;renderBuilder();};
       levels.append(button);
     });
@@ -927,13 +941,134 @@ function renderFullCaps(){
   }
 }
 function pickLabel(pick){
-  return pick===0?'180':pick===1?'190':pick===2?'Sakura':'Hanami';
+  return allSetLabels[pick]||allSetLabels[0];
 }
 function pickItemName(s,pi,pick,piece){
   if(pick===2)return ((sakuraGear[s.name]||[])[pi]||{}).name||`Sakura ${piece}`;
   if(pick===3)return ((hanamiGear[s.name]||[])[pi]||{}).name||`Hanami ${piece}`;
+  if(pick===4)return ((raidGear[s.name]||[])[pi]||{}).name||`Raid ${piece}`;
   if(pick===1)return `${s.new} ${piece}`;
   return `${s.old} ${piece}`;
+}
+function jewelSlotsFor(result){
+  const rows=[];
+  let damageLeft=result.jewel.damage;
+  slots.forEach((piece,pi)=>{
+    const shapes=setSocketLayouts[result.picks[pi]][piece]||[];
+    const circles=shapes.filter(shape=>shape==='Circle').length;
+    if(!circles)return;
+    const damage=Math.min(circles,damageLeft);
+    damageLeft-=damage;
+    rows.push({piece,circles,damage,pierce:circles-damage});
+  });
+  return rows;
+}
+function jewelSlotText(row,jewelDamage){
+  if(!row)return 'no circle sockets';
+  const parts=[];
+  if(row.damage)parts.push(`${row.damage}x ${jewelDamage}% damage`);
+  if(row.pierce)parts.push(`${row.pierce}x ${PIERCE_JEWEL}% pierce`);
+  return `${row.circles} circle${row.circles===1?'':'s'}: ${parts.join(' + ')}`;
+}
+function petCompareText(pet){
+  if(pet.label==='No pet'||pet.label==='No pet talents')return pet.label;
+  const stats=[`+${fmtNum(pet.damage)}% damage`,`+${fmtNum(pet.pierce)}% pierce`];
+  if(pet.resist)stats.push(`+${fmtNum(pet.resist)}% resist`);
+  if(pet.health)stats.push(`+${fmtNum(pet.health)} health`);
+  return `${pet.label} (${stats.join(', ')})`;
+}
+function capCompareResultText(total,cap){
+  if(total>cap)return `${fmtNum(total)}% (cap hit, +${fmtNum(total-cap)}%)`;
+  if(total===cap)return `${fmtNum(total)}% (cap hit)`;
+  return `${fmtNum(total)}% (${fmtNum(cap-total)}% short)`;
+}
+function renderCapCompare(s,result,autoResult,hasLocks){
+  const card=document.getElementById('capPlanCompare');
+  if(!card)return;
+  card.hidden=!hasLocks;
+  if(!hasLocks)return;
+  const summary=document.getElementById('capPlanCompareSummary');
+  const list=document.getElementById('capPlanCompareList');
+  if(!summary||!list)return;
+  summary.replaceChildren();
+  list.replaceChildren();
+  const makeRow=(label,value)=>
+    {const item=document.createElement('div');item.className='gear-plan-row';const name=document.createElement('span');name.textContent=label;const val=document.createElement('span');val.textContent=value;item.append(name,val);return item;};
+  const diffValue=(autoText,pinnedText)=>{
+    const val=document.createElement('span');
+    const autoSpan=document.createElement('span');autoSpan.className='gear-plan-sockets';autoSpan.textContent=`Auto: ${autoText}`;
+    const arrow=document.createElement('span');arrow.className='gear-compare-arrow';arrow.textContent=' -> ';
+    const pinSpan=document.createElement('span');pinSpan.className='gear-plan-value';pinSpan.textContent=`Pinned: ${pinnedText}`;
+    val.append(autoSpan,arrow,pinSpan);
+    return val;
+  };
+  const changeRow=(label,autoText,pinnedText)=>{
+    const item=document.createElement('div');item.className='gear-plan-row';
+    const name=document.createElement('span');name.textContent=label;
+    item.append(name,diffValue(autoText,pinnedText));
+    return item;
+  };
+  for(const [key,label] of [['Damage','Damage'],['Pierce','Pierce']]){
+    const item=document.createElement('div');item.className='gear-plan-row';
+    const name=document.createElement('span');name.textContent=label;
+    const autoText=capCompareResultText(autoResult.totals[key],autoResult.caps[key]);
+    const pinnedText=capCompareResultText(result.totals[key],result.caps[key]);
+    item.append(name,diffValue(autoText,pinnedText));
+    summary.append(item);
+  }
+  let changed=0;
+  let gearChanged=false;
+  slots.forEach((piece,pi)=>{
+    const autoPick=autoResult.picks[pi];
+    const pinnedPick=result.picks[pi];
+    if(autoPick===pinnedPick)return;
+    gearChanged=true;changed++;
+    const locked=hasLocks&&(gearLocksBySchool[s.name]||[])[pi]>=0;
+    const label=locked?`${piece} (your pin)`:`${piece} (compensated)`;
+    list.append(changeRow(label,`${pickLabel(autoPick)} ${pickItemName(s,pi,autoPick,piece)}`,`${pickLabel(pinnedPick)} ${pickItemName(s,pi,pinnedPick,piece)}`));
+  });
+  if(!gearChanged)list.append(makeRow('Gear','Unchanged'));
+  const jewelDamage=jewelDamageFor(s);
+  const autoJewelMap=new Map(jewelSlotsFor(autoResult).map(item=>[item.piece,item]));
+  const pinJewelMap=new Map(jewelSlotsFor(result).map(item=>[item.piece,item]));
+  const jewelSig=item=>item?`${item.circles}|${item.damage}|${item.pierce}`:'none';
+  const autoJewelTotal=`+${autoResult.jewelTotals.Damage}% damage / +${autoResult.jewelTotals.Pierce}% pierce`;
+  const pinJewelTotal=`+${result.jewelTotals.Damage}% damage / +${result.jewelTotals.Pierce}% pierce`;
+  let jewelTotalChanged=false;
+  if(autoJewelTotal!==pinJewelTotal){
+    list.append(changeRow('Jewels',autoJewelTotal,pinJewelTotal));
+    jewelTotalChanged=true;changed++;
+  }
+  let jewelSlotChanged=false;
+  slots.forEach(piece=>{
+    const a=autoJewelMap.get(piece),b=pinJewelMap.get(piece);
+    if(!a&&!b)return;
+    if(jewelSig(a)===jewelSig(b))return;
+    jewelSlotChanged=true;changed++;
+    list.append(changeRow(`${piece} jewels`,jewelSlotText(a,jewelDamage),jewelSlotText(b,jewelDamage)));
+  });
+  if(!jewelTotalChanged&&!jewelSlotChanged)list.append(makeRow('Jewels',`Unchanged (${pinJewelTotal})`));
+  const autoPetText=petCompareText(autoResult.pet);
+  const pinPetText=petCompareText(result.pet);
+  if(autoPetText!==pinPetText){
+    list.append(changeRow('Pet talents',autoPetText,pinPetText));
+    changed++;
+  }else{
+    list.append(makeRow('Pet talents',`Unchanged (${pinPetText})`));
+  }
+  const autoMount=autoResult.mount,pinMount=result.mount;
+  const mountChanged=autoMount.key!==pinMount.key||autoMount.damage!==pinMount.damage||autoMount.pierce!==pinMount.pierce;
+  if(mountChanged){
+    list.append(changeRow('Mount',autoMount.label,pinMount.label));
+    changed++;
+  }else{
+    list.append(makeRow('Mount',`Unchanged (${pinMount.label})`));
+  }
+  if(!changed){
+    const note=document.createElement('p');note.className='gear-plan-sub gear-compare-none';
+    note.textContent='Your pinned pieces already match the auto build, so no compensation was needed.';
+    list.append(note);
+  }
 }
 function renderCapPlan(){
   const s=schools[school];
@@ -951,7 +1086,7 @@ function renderCapPlan(){
   const autoResult=hasLocks?bestCapBuild(s,presetKey,mountKey,customKeys,null):result;
   const displayedPetKeys=padPetKeys(presetKey==='custom'?customPetKeysBySchool[s.name]:result.pet.keys);
   lastRenderedPetKeys[s.name]=displayedPetKeys.slice();
-  document.getElementById('capPlanTitle').textContent=`${s.name} - 190 caps with jewels, pet and mount`;
+  document.getElementById('capPlanTitle').textContent=`${s.name} - Gear Builder`;
   const summary=document.getElementById('capPlanSummary');summary.replaceChildren();
   [['Damage','Damage','%'],['Pierce','Pierce','%'],['Resist','Resist','%'],['Health (gear + pet)','Health','']].forEach(([label,key,unit])=>{
     const total=result.totals[key],cap=result.caps[key],need=result.need[key];
@@ -1010,6 +1145,7 @@ function renderCapPlan(){
       lockNote.textContent='No pieces pinned. Pick a slot to lock gear you already own; the rest of the build compensates automatically.';
     }
   }
+  renderCapCompare(s,result,autoResult,hasLocks);
   const jewelHost=document.getElementById('capPlanJewels');jewelHost.replaceChildren();
   const circleRows=[],noCircle=[];
   slots.forEach((piece,pi)=>{
@@ -1201,7 +1337,7 @@ function renderPiece(){
   }
 }
 function render(){
-  tabs('views',['Piece comparison','190 Sets','Full set overview','Build a set','Stat caps','Jewels & pet'],i=>{view=i;render();},view);
+  tabs('views',['Piece comparison','190 Sets','Full set overview','Build a set','Stat caps','Gear Builder'],i=>{view=i;render();},view);
   const pieceView=view===0,setsView=view===1,overview=view===2,builder=view===3,caps=view===4,capPlan=view===5;
   document.getElementById('slots').hidden=!(pieceView||setsView);
   document.getElementById('name').hidden=overview||builder||caps||capPlan;
@@ -1227,6 +1363,7 @@ document.getElementById('all180').onclick=()=>setAll(0);
 document.getElementById('all190').onclick=()=>setAll(1);
 document.getElementById('allSakura').onclick=()=>setAll(2);
 document.getElementById('allHanami').onclick=()=>setAll(3);
+document.getElementById('allRaid').onclick=()=>setAll(4);
 const petPresetSelect=document.getElementById('petPreset');
 petPresetDefs.forEach(def=>{
   const option=document.createElement('option');option.value=def.key;option.textContent=def.label;petPresetSelect.append(option);

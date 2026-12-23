@@ -20,11 +20,12 @@
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
     <link rel="stylesheet" href="global.css?v=26178796">
     <link rel="stylesheet" href="brand.css?v=d8de8e56">
-    <link rel="stylesheet" href="wizard101-gear.css?v=cap5">
+    <link rel="stylesheet" href="wizard101-gear.css?v=raid1">
     <script src="layout.js?v=20df8546" defer></script>
     <script src="wizard101-sakura-data.js?v=486bc38f"></script>
     <script src="wizard101-hanami-data.js?v=8c13e418"></script>
-    <script src="wizard101-gear.js?v=cap5" defer></script>
+    <script src="wizard101-raid-data.js?v=raid1"></script>
+    <script src="wizard101-gear.js?v=raid1" defer></script>
 </head>
 <body data-nav="none" data-title="Wizard101 gear">
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
@@ -86,7 +87,7 @@
         <main class="content gear-app">
             <div class="gear-hero">
                 <h1>Wizard101 gear comparison</h1>
-                <p>Compare 180 Darkmoor, 190 Ahamarra, 190 Sakura, and 190 Hanami gear.</p>
+                <p>Compare 180 Darkmoor, 190 Ahamarra, 190 Sakura, and 190 Hanami gear, then build your own set around the 190 caps.</p>
             </div>
             <nav id="views" class="gear-tabs" aria-label="View"></nav>
             <nav id="schools" class="gear-tabs" aria-label="School"></nav>
@@ -133,6 +134,7 @@
                     <button type="button" id="all190">All 190</button>
                     <button type="button" id="allSakura">All Sakura</button>
                     <button type="button" id="allHanami">All Hanami</button>
+                    <button type="button" id="allRaid">All Raid</button>
                 </div>
                 <div id="piecePicker" class="gear-picker"></div>
                 <div id="builderSummary" class="gear-builder-summary" aria-live="polite"></div>
@@ -147,8 +149,8 @@
             </section>
 
             <section id="capPlan" hidden aria-labelledby="capPlanTitle">
-                <h2 id="capPlanTitle">Fire - 190 caps with jewels, pet and mount</h2>
-                <p>Gear, jewels, pet and mount are compared directly with the 190 caps. Pin gear you already own, pick a pet build or your own pet talents and mount, and the rest of the build is re-picked to get closest to the 190 damage and pierce caps. Every circle socket can take either a damage jewel or a pierce jewel.</p>
+                <h2 id="capPlanTitle">Gear Builder</h2>
+                <p>In the Gear Builder, gear from 180 Darkmoor, the 180 Private Eye's raid set with Attunement Rod, and the 190 sets is compared directly with the 190 caps. Pin gear you already own, pick a pet build or your own pet talents and mount, and the rest of the build is re-picked to get closest to the 190 damage and pierce caps. Every circle socket can take either a damage jewel or a pierce jewel.</p>
                 <div class="gear-plan-controls">
                     <label for="petPreset">Pet build</label>
                     <select id="petPreset"></select>
@@ -162,7 +164,7 @@
                             <h3>Recommended gear</h3>
                             <button type="button" id="clearGearLocks" class="gear-lock-clear" hidden>Unlock all</button>
                         </div>
-                        <p class="gear-plan-sub gear-lock-sub">Pin pieces you already own. Unlocked slots, jewels, pet and mount are re-picked to get closest to the 190 caps.</p>
+                        <p class="gear-plan-sub gear-lock-sub">Pin pieces you already own. Unlocked slots and jewels are re-picked to get closest to the 190 caps, and auto pet or mount adjust too.</p>
                         <div id="capPlanGear" class="gear-plan-list"></div>
                         <p id="capPlanLockNote" class="gear-plan-lock-note"></p>
                     </div>
@@ -170,6 +172,13 @@
                         <h3>Circle sockets and jewels</h3>
                         <div id="capPlanJewels" class="gear-plan-list"></div>
                     </div>
+                </div>
+                <div id="capPlanCompare" class="gear-plan-card gear-compare-card" hidden>
+                    <h3>Pinned build vs auto build</h3>
+                    <p class="gear-plan-sub">Automatic build with the same pet and mount settings but no gear pins, compared with your pinned build.</p>
+                    <div id="capPlanCompareSummary" class="gear-plan-list"></div>
+                    <div class="gear-compare-title">What changed vs auto</div>
+                    <div id="capPlanCompareList" class="gear-plan-list"></div>
                 </div>
                 <div class="gear-plan-card">
                     <h3>Pet build</h3>
