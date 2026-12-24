@@ -203,15 +203,6 @@
             border-color: var(--accent);
             font-weight: 700;
         }
-        .pill-badge {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border);
-            color: var(--text-secondary);
-            font-size: 0.8rem;
-            font-weight: 600;
-            padding: 4px 10px;
-            border-radius: 20px;
-        }
         .showcase-image-frame {
             position: relative;
             border-radius: var(--radius-md);
@@ -2637,18 +2628,12 @@
 .mock-verified-badge { background: #57F287; color: #000; width: 18px; height: 18px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 900; }
 .mock-vote { background: rgba(88,101,242,0.3); border: 1px solid #5865F2; border-radius: 8px; padding: 4px 10px; font-size: 0.825rem; color: #fff; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
 .mock-vote--muted { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 4px 10px; font-size: 0.825rem; color: #b5bac1; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
-.showcase-badge--blurple { background: rgba(88, 101, 242, 0.15); color: #5865F2; border-color: rgba(88, 101, 242, 0.3); }
-.showcase-badge--blurple-light { background: rgba(88, 101, 242, 0.15); color: #c9cdfb; border-color: rgba(88, 101, 242, 0.3); }
-.showcase-badge--gold { background: rgba(255, 215, 0, 0.15); color: #FFD700; border-color: rgba(255, 215, 0, 0.3); }
-.showcase-badge--green { background: rgba(87, 242, 135, 0.15); color: #57F287; border-color: rgba(87, 242, 135, 0.3); }
-.showcase-badge--pink { background: rgba(236, 72, 153, 0.16); color: #f9a8d4; border-color: rgba(236, 72, 153, 0.26); }
 .showcase-copy { color: var(--text-secondary); line-height: 1.7; font-size: 0.925rem; }
 .showcase-frame { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; backdrop-filter: blur(16px); }
 .showcase-tabs-row { display: flex; flex-wrap: wrap; gap: 10px; padding-bottom: 12px; margin-bottom: 24px; border-bottom: 1px solid var(--border); }
 @media (max-width: 700px) {
     .showcase-tabs-row { flex-wrap: nowrap; overflow-x: auto; }
 }
-.showcase-tags { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
 .showcase-title { font-size: 1.5rem; font-weight: 800; margin: 12px 0; letter-spacing: -0.3px; }
 
 /* ------------------------------------------------------------------
