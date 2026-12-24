@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SeanBot - Discord Moderation, Analytics & Community Tools</title>
-    <meta name="description" content="Perfect bot for your server needs. Completely free.">
+    <meta name="description" content="Everything from Security to community management. All handled from one source.">
     <link rel="canonical" href="https://sean.bot.nu/">
     <meta name="theme-color" content="#09090b">
 
@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="SeanBot">
     <meta property="og:title" content="SeanBot - Discord Moderation, Analytics & Community Tools">
-    <meta property="og:description" content="Perfect bot for your server needs. Completely free.">
+    <meta property="og:description" content="Everything from Security to community management. All handled from one source.">
     <meta property="og:url" content="https://sean.bot.nu/">
     <meta property="og:image" content="https://sean.bot.nu/assets/og-image.png?v=5e48fb45">
     <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
     <meta property="og:image:alt" content="The SeanBot home page, showing its tagline and command buttons">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="SeanBot - Discord Moderation, Analytics & Community Tools">
-    <meta name="twitter:description" content="Perfect bot for your server needs. Completely free.">
+    <meta name="twitter:description" content="Everything from Security to community management. All handled from one source.">
     <meta name="twitter:image" content="https://sean.bot.nu/assets/og-image.png?v=5e48fb45">
 
     <link rel="icon" href="/favicon.svg?v=852f4d1d" type="image/svg+xml">
@@ -43,8 +43,8 @@
 
     <!-- The Documentation and Commands tabs live on this page, so docs.css
  loads here too, ahead of index.css and its layout overrides. -->
-    <link rel="stylesheet" href="docs.css?v=7985cca9">
-    <link rel="stylesheet" href="index.css?v=eca851e9">
+    <link rel="stylesheet" href="docs.css?v=10364b27">
+    <link rel="stylesheet" href="index.css?v=1dbd0ef1">
 
     <script type="application/ld+json">
     {
@@ -55,7 +55,7 @@
         "image": "https://sean.bot.nu/assets/og-image.png",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Discord",
-        "description": "Perfect bot for your server needs. Completely free.",
+        "description": "Everything from Security to community management. All handled from one source.",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "featureList": [
             "Moderation and anti-raid protection",
@@ -100,7 +100,7 @@
             <a href="features.html" class="site-nav-link"><i class="ph ph-stack"></i><span>Features</span></a>
             <a href="#docs" class="site-nav-link" data-tab="docs"><i class="ph ph-book-open"></i><span>Documentation</span></a>
             <a href="#commands" class="site-nav-link" data-tab="commands"><i class="ph ph-terminal-window"></i><span>Commands</span></a>
-            <a href="invite.html" target="_blank" rel="noopener" class="site-nav-mobile-invite"><i class="ph-fill ph-discord-logo"></i> Invite SeanBot</a>
+            <a href="invite.html?ref=nav" target="_blank" rel="noopener" class="site-nav-mobile-invite"><i class="ph-fill ph-discord-logo"></i> Invite SeanBot</a>
         </nav>
 
         <div class="header-right site-header-actions">
@@ -132,7 +132,7 @@
                 </div>
             </div>
 
-            <a href="invite.html" target="_blank" rel="noopener" class="topbar-invite-btn site-desktop-invite">
+            <a href="invite.html?ref=nav" target="_blank" rel="noopener" class="topbar-invite-btn site-desktop-invite">
                 <i class="ph-fill ph-discord-logo"></i> Invite
             </a>
         </div>
@@ -149,11 +149,11 @@
                     SeanBot runs the parts of Discord nobody wants to run.
                 </h1>
                 <p class="hero-desc">
-                    Perfect bot for your server needs. Completely free.
+                    Everything from Security to community management. All handled from one source.
                 </p>
 
                 <div class="hero-actions">
-                    <a href="invite.html" target="_blank" class="btn-large btn-primary">
+                    <a href="invite.html?ref=hero" target="_blank" class="btn-large btn-primary">
                         <i class="ph-bold ph-discord-logo"></i> Invite SeanBot to Server
                     </a>
                     <button onclick="switchTab('commands')" data-tab="commands" class="btn-large btn-secondary">
@@ -189,22 +189,286 @@
                 </div>
                 <div class="persona-grid">
                     <div class="persona-card">
-                        <i class="ph-duotone ph-shield-check"></i>
+                        <svg class="persona-art" viewBox="0 0 240 160" width="240" height="160" aria-hidden="true" focusable="false">
+                            <defs>
+                                <radialGradient id="pa-bg-1" cx="36%" cy="28%" r="84%">
+                                    <stop offset="0" class="pa-stop-blob-inner"/>
+                                    <stop offset="0.58" class="pa-stop-blob-mid"/>
+                                    <stop offset="1" class="pa-stop-blob-outer"/>
+                                </radialGradient>
+                                <linearGradient id="pa-shield-grad" x1="0.15" y1="0" x2="0.85" y2="1">
+                                    <stop offset="0" class="pa-stop-primary-light"/>
+                                    <stop offset="0.46" class="pa-stop-primary-mid"/>
+                                    <stop offset="1" class="pa-stop-primary-deep"/>
+                                </linearGradient>
+                                <linearGradient id="pa-lock-grad" x1="0" y1="0" x2="0.8" y2="1">
+                                    <stop offset="0" stop-color="#FFE67A"/>
+                                    <stop offset="1" stop-color="#F5B21A"/>
+                                </linearGradient>
+                                <linearGradient id="pa-bubble-grad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0" stop-color="#FF8CA0"/>
+                                    <stop offset="1" stop-color="#F04F6C"/>
+                                </linearGradient>
+                                <filter id="pa-safeguard-lift" x="-35%" y="-35%" width="170%" height="180%">
+                                    <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#050816" flood-opacity="0.45"/>
+                                </filter>
+                                <filter id="pa-safeguard-soft" x="-40%" y="-40%" width="180%" height="180%">
+                                    <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#050816" flood-opacity="0.35"/>
+                                </filter>
+                            </defs>
+                            <circle cx="120" cy="80" r="58" fill="url(#pa-bg-1)"/>
+                            <circle class="pa-orbit" cx="120" cy="80" r="72" fill="none" stroke="var(--art-orbit)" stroke-opacity="0.38" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1 6"/>
+                            <circle class="pa-satellite" cx="192" cy="80" r="2.6" fill="var(--art-primary-light)"/>
+                            <ellipse cx="119" cy="79" rx="46" ry="48" fill="var(--art-halo)" fill-opacity="0.2"/>
+                            <g stroke="var(--art-orbit)" stroke-opacity="0.42" stroke-width="3" stroke-linecap="round">
+                                <path d="M17 96h14"/>
+                                <path d="M12 108h20"/>
+                                <path d="M23 120h12"/>
+                            </g>
+                            <g transform="rotate(-7 58 50)" filter="url(#pa-safeguard-soft)">
+                                <path d="M32 29h46a10 10 0 0 1 10 10v17a10 10 0 0 1-10 10H52L37 77l3.5-11H32a10 10 0 0 1-10-10V39a10 10 0 0 1 10-10z" fill="#2A2146" stroke="url(#pa-bubble-grad)" stroke-width="4" stroke-linejoin="round"/>
+                                <path d="M36 42h35" stroke="#FF9BAA" stroke-width="3.5" stroke-linecap="round"/>
+                                <path d="M36 53h24" stroke="#FF9BAA" stroke-opacity="0.8" stroke-width="3.5" stroke-linecap="round"/>
+                            </g>
+                            <circle cx="91" cy="29" r="10" fill="#F45A77" stroke="#1B1E40" stroke-width="3"/>
+                            <path d="M87 25l8 8M95 25l-8 8" stroke="#FFF4F6" stroke-width="3" stroke-linecap="round"/>
+                            <g filter="url(#pa-safeguard-lift)">
+                                <path d="M122 38c14 8 25 9 37 10v33c0 25-15 43-37 54-22-11-37-29-37-54V48c12-1 23-2 37-10z" fill="url(#pa-shield-grad)" stroke="var(--art-primary-light)" stroke-width="3.5" stroke-linejoin="round"/>
+                                <path d="M122 38v97c-22-11-37-29-37-54V48c12-1 23-2 37-10z" fill="#FFFFFF" fill-opacity="0.1"/>
+                                <path d="M122 50c10 6 18 7 27 8v23c0 19-11 33-27 42-16-9-27-23-27-42V58c9-1 17-2 27-8z" fill="none" stroke="#DCE5FF" stroke-opacity="0.32" stroke-width="2"/>
+                                <path d="M103 82l13 13 25-28" fill="none" stroke="var(--art-ink)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                            </g>
+                            <g filter="url(#pa-safeguard-soft)">
+                                <path d="M158 106v-8a9 9 0 0 1 18 0v8" fill="none" stroke="var(--text-secondary)" stroke-width="5" stroke-linecap="round"/>
+                                <rect x="148" y="104" width="38" height="28" rx="8" fill="url(#pa-lock-grad)" stroke="#182142" stroke-width="2.5"/>
+                                <path d="M155 110v13" stroke="#FFF3B8" stroke-opacity="0.7" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="167" cy="115" r="3.2" fill="#8A5B00"/>
+                                <path d="M167 117v6" stroke="#8A5B00" stroke-width="3.2" stroke-linecap="round"/>
+                            </g>
+                            <path class="pa-sparkle" d="M193 34l3 8.4 8.4 3-8.4 3-3 8.4-3-8.4-8.4-3 8.4-3z" fill="var(--art-primary-light)"/>
+                            <path class="pa-sparkle pa-sparkle--late" d="M66 116l2 5.4 5.4 2-5.4 2-2 5.4-2-5.4-5.4-2 5.4-2z" fill="#FACC15"/>
+                            <circle cx="61" cy="100" r="3.2" fill="#22D3EE"/>
+                            <circle cx="187" cy="66" r="2.6" fill="#FB7185"/>
+                        </svg>
                         <h3>Keeping their server safe</h3>
                         <p>Set what's okay and what's not, then configure the server for how they want to run and what they want to allow.</p>
                     </div>
                     <div class="persona-card">
-                        <i class="ph-duotone ph-scroll"></i>
+                        <svg class="persona-art" viewBox="0 0 240 160" width="240" height="160" aria-hidden="true" focusable="false">
+                            <defs>
+                                <radialGradient id="pa-bg-2" cx="38%" cy="30%" r="84%">
+                                    <stop offset="0" class="pa-stop-blob-inner"/>
+                                    <stop offset="0.58" class="pa-stop-blob-mid"/>
+                                    <stop offset="1" class="pa-stop-blob-outer"/>
+                                </radialGradient>
+                                <linearGradient id="pa-paper-grad" x1="0" y1="0" x2="0.8" y2="1">
+                                    <stop offset="0" class="pa-stop-paper-light"/>
+                                    <stop offset="1" class="pa-stop-paper-shade"/>
+                                </linearGradient>
+                                <linearGradient id="pa-roll-grad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0" class="pa-stop-primary-light"/>
+                                    <stop offset="1" class="pa-stop-primary-deep"/>
+                                </linearGradient>
+                                <linearGradient id="pa-clock-grad" x1="0" y1="0" x2="0.8" y2="1">
+                                    <stop offset="0" stop-color="#FFE67A"/>
+                                    <stop offset="1" stop-color="#F5A91A"/>
+                                </linearGradient>
+                                <filter id="pa-audit-lift" x="-35%" y="-35%" width="170%" height="180%">
+                                    <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#07051A" flood-opacity="0.45"/>
+                                </filter>
+                                <filter id="pa-audit-soft" x="-40%" y="-40%" width="180%" height="180%">
+                                    <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#07051A" flood-opacity="0.35"/>
+                                </filter>
+                            </defs>
+                            <circle cx="120" cy="80" r="58" fill="url(#pa-bg-2)"/>
+                            <circle class="pa-orbit" cx="120" cy="80" r="72" fill="none" stroke="var(--art-orbit)" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1 6"/>
+                            <circle class="pa-satellite" cx="120" cy="8" r="2.6" fill="var(--art-primary-light)"/>
+                            <ellipse cx="122" cy="80" rx="46" ry="48" fill="var(--art-halo)" fill-opacity="0.16"/>
+                            <g transform="rotate(-4 120 80)" filter="url(#pa-audit-lift)">
+                                <rect x="74" y="43" width="92" height="82" rx="4" fill="url(#pa-paper-grad)"/>
+                                <path d="M74 45v78" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="4"/>
+                                <rect x="87" y="56" width="34" height="6" rx="3" fill="var(--art-primary-deep)" fill-opacity="0.8"/>
+                                <rect x="126" y="56" width="16" height="6" rx="3" fill="var(--art-primary-light)"/>
+                                <rect x="81" y="68" width="78" height="17" rx="6" fill="var(--art-primary-light)" fill-opacity="0.34"/>
+                                <circle cx="91" cy="76.5" r="4.5" fill="#F45A77"/>
+                                <rect x="101" y="74" width="46" height="5" rx="2.5" fill="var(--art-primary-deep)" fill-opacity="0.82"/>
+                                <circle cx="91" cy="96.5" r="4.5" fill="#06B6D4"/>
+                                <rect x="101" y="94" width="37" height="5" rx="2.5" fill="var(--art-primary-deep)" fill-opacity="0.72"/>
+                                <circle cx="91" cy="114.5" r="4.5" fill="#F5B21A"/>
+                                <rect x="101" y="112" width="44" height="5" rx="2.5" fill="var(--art-primary-deep)" fill-opacity="0.72"/>
+                                <rect x="64" y="32" width="112" height="16" rx="8" fill="url(#pa-roll-grad)" stroke="var(--art-primary-light)" stroke-opacity="0.45" stroke-width="1.5"/>
+                                <path d="M74 37h34" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="2.5" stroke-linecap="round"/>
+                                <rect x="60" y="119" width="120" height="17" rx="8.5" fill="url(#pa-roll-grad)" stroke="var(--art-primary-light)" stroke-opacity="0.4" stroke-width="1.5"/>
+                                <path d="M72 124h32" stroke="#FFFFFF" stroke-opacity="0.42" stroke-width="2.5" stroke-linecap="round"/>
+                                <path d="M156 32c3 7 2 13-1 17" fill="none" stroke="var(--art-primary-deep)" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round"/>
+                            </g>
+                            <g filter="url(#pa-audit-soft)">
+                                <circle cx="66" cy="51" r="18" fill="url(#pa-clock-grad)" stroke="#1C1338" stroke-width="3"/>
+                                <circle cx="66" cy="51" r="12" fill="none" stroke="#FFF2B8" stroke-opacity="0.55" stroke-width="1.8"/>
+                                <path d="M66 41v10l7 4" fill="none" stroke="#503500" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                            </g>
+                            <g filter="url(#pa-audit-lift)">
+                                <circle cx="165" cy="112" r="18" fill="var(--art-screen-top)" fill-opacity="0.94" stroke="#22D3EE" stroke-width="6"/>
+                                <path d="M154 108a12 12 0 0 1 8-7" fill="none" stroke="#CFFAFE" stroke-opacity="0.75" stroke-width="2.6" stroke-linecap="round"/>
+                                <path d="M178 125l14 14" fill="none" stroke="#22D3EE" stroke-width="7" stroke-linecap="round"/>
+                            </g>
+                            <path class="pa-sparkle" d="M193 30l3 8.4 8.4 3-8.4 3-3 8.4-3-8.4-8.4-3 8.4-3z" fill="#FB7185"/>
+                            <path class="pa-sparkle pa-sparkle--late" d="M37 101l2.2 6 6 2.2-6 2.2-2.2 6-2.2-6-6-2.2 6-2.2z" fill="#FACC15"/>
+                            <circle cx="201" cy="65" r="3" fill="#22D3EE"/>
+                            <circle cx="43" cy="82" r="2.4" fill="#A78BFA"/>
+                        </svg>
                         <h3>Knowing what happened</h3>
                         <p>Keeping track of edits, deleted messages, joins, leaves and role changes.</p>
                     </div>
                     <div class="persona-card">
-                        <i class="ph-duotone ph-globe"></i>
+                        <svg class="persona-art" viewBox="0 0 240 160" width="240" height="160" aria-hidden="true" focusable="false">
+                            <defs>
+                                <radialGradient id="pa-bg-3" cx="40%" cy="28%" r="86%">
+                                    <stop offset="0" class="pa-stop-blob-inner"/>
+                                    <stop offset="0.58" class="pa-stop-blob-mid"/>
+                                    <stop offset="1" class="pa-stop-blob-outer"/>
+                                </radialGradient>
+                                <linearGradient id="pa-globe-grad" x1="0.12" y1="0.08" x2="0.88" y2="0.94">
+                                    <stop offset="0" class="pa-stop-primary-light"/>
+                                    <stop offset="0.45" class="pa-stop-primary-mid"/>
+                                    <stop offset="1" class="pa-stop-primary-deep"/>
+                                </linearGradient>
+                                <linearGradient id="pa-sun-grad" x1="0" y1="0" x2="0.8" y2="1">
+                                    <stop offset="0" stop-color="#FFE67A"/>
+                                    <stop offset="1" stop-color="#F5A91A"/>
+                                </linearGradient>
+                                <linearGradient id="pa-coral-grad" x1="0" y1="0" x2="0.8" y2="1">
+                                    <stop offset="0" stop-color="#FDA4AF"/>
+                                    <stop offset="1" stop-color="#F43F5E"/>
+                                </linearGradient>
+                                <clipPath id="pa-globe-clip">
+                                    <circle cx="120" cy="80" r="43"/>
+                                </clipPath>
+                                <filter id="pa-tz-lift" x="-35%" y="-35%" width="170%" height="180%">
+                                    <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#04111D" flood-opacity="0.45"/>
+                                </filter>
+                                <filter id="pa-tz-soft" x="-40%" y="-40%" width="180%" height="180%">
+                                    <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#04111D" flood-opacity="0.35"/>
+                                </filter>
+                            </defs>
+                            <circle cx="120" cy="80" r="58" fill="url(#pa-bg-3)"/>
+                            <circle class="pa-orbit" cx="120" cy="80" r="72" fill="none" stroke="var(--art-orbit)" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1 6"/>
+                            <circle class="pa-satellite" cx="120" cy="8" r="2.6" fill="var(--art-primary-light)"/>
+                            <ellipse cx="120" cy="80" rx="46" ry="48" fill="var(--art-halo)" fill-opacity="0.12"/>
+                            <g filter="url(#pa-tz-lift)">
+                                <circle cx="120" cy="80" r="43" fill="url(#pa-globe-grad)" stroke="var(--art-orbit)" stroke-opacity="0.75" stroke-width="2.5"/>
+                                <g clip-path="url(#pa-globe-clip)">
+                                    <path d="M86 58c9-6 22-5 27 3 4 6-2 12-9 14-6 2-12 6-18 3-6-3-6-14 0-20z" fill="#CFFAFE" fill-opacity="0.28"/>
+                                    <path d="M133 84c10-3 19 4 20 12 1 7-6 12-14 11-8-1-15-5-14-13 1-5 3-8 8-10z" fill="#CFFAFE" fill-opacity="0.24"/>
+                                    <path d="M79 64c14 8 62 8 82 0" fill="none" stroke="#E0F2FE" stroke-opacity="0.38" stroke-width="2"/>
+                                    <path d="M77 96c14-8 68-8 86 0" fill="none" stroke="#E0F2FE" stroke-opacity="0.3" stroke-width="2"/>
+                                    <ellipse cx="120" cy="80" rx="18" ry="43" fill="none" stroke="#E0F2FE" stroke-opacity="0.42" stroke-width="2"/>
+                                    <ellipse cx="120" cy="80" rx="35" ry="43" fill="none" stroke="#E0F2FE" stroke-opacity="0.3" stroke-width="2"/>
+                                    <path d="M77 80h86" stroke="#E0F2FE" stroke-opacity="0.32" stroke-width="2"/>
+                                    <ellipse cx="103" cy="56" rx="17" ry="11" fill="#FFFFFF" fill-opacity="0.18" transform="rotate(-24 103 56)"/>
+                                </g>
+                            </g>
+                            <g transform="rotate(-7 54 119)" filter="url(#pa-tz-soft)">
+                                <rect x="34" y="101" width="40" height="37" rx="7" fill="var(--art-paper-light)" stroke="#0B2538" stroke-width="2.5"/>
+                                <path d="M34 108a7 7 0 0 1 7-7h26a7 7 0 0 1 7 7v5H34z" fill="#FB7185"/>
+                                <path d="M45 97v7M63 97v7" stroke="#0B2538" stroke-width="3.5" stroke-linecap="round"/>
+                                <circle cx="45" cy="120" r="2.4" fill="#0F766E"/>
+                                <circle cx="54" cy="120" r="2.4" fill="#0F766E"/>
+                                <circle cx="63" cy="120" r="2.4" fill="#0F766E"/>
+                                <circle cx="45" cy="129" r="2.4" fill="#0F766E"/>
+                                <circle cx="54" cy="129" r="3.4" fill="var(--art-primary-deep)"/>
+                                <path d="M60 129h5" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round"/>
+                            </g>
+                            <g filter="url(#pa-tz-soft)">
+                                <circle cx="55" cy="57" r="17" fill="url(#pa-sun-grad)" stroke="#0B2538" stroke-width="3"/>
+                                <circle cx="55" cy="57" r="11.5" fill="none" stroke="#FFF2B8" stroke-opacity="0.55" stroke-width="1.8"/>
+                                <path d="M55 47v10l7 4" fill="none" stroke="#503500" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </g>
+                            <g filter="url(#pa-tz-soft)">
+                                <circle cx="186" cy="111" r="15" fill="url(#pa-coral-grad)" stroke="#0B2538" stroke-width="3"/>
+                                <circle cx="186" cy="111" r="10" fill="none" stroke="#FFE4E6" stroke-opacity="0.55" stroke-width="1.6"/>
+                                <path d="M186 103v8l5 3" fill="none" stroke="#5C1020" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            </g>
+                            <path class="pa-sparkle pa-sparkle--late" d="M197 34l3 8.4 8.4 3-8.4 3-3 8.4-3-8.4-8.4-3 8.4-3z" fill="#FACC15"/>
+                            <path class="pa-sparkle" d="M76 28l2.2 6 6 2.2-6 2.2-2.2 6-2.2-6-6-2.2 6-2.2z" fill="#22D3EE"/>
+                            <circle cx="199" cy="74" r="2.8" fill="#FB7185"/>
+                            <circle cx="171" cy="143" r="2.8" fill="#5EEAD4"/>
+                            <circle cx="39" cy="80" r="2.4" fill="#A78BFA"/>
+                        </svg>
                         <h3>Planning across timezones</h3>
                         <p>Includes many great tools to track timezones and make it easier to plan and configure future events. This makes it a perfect solution for servers who want to have control over availability and generate timestamps from Discord.</p>
                     </div>
                     <div class="persona-card">
-                        <i class="ph-duotone ph-sliders-horizontal"></i>
+                        <svg class="persona-art" viewBox="0 0 240 160" width="240" height="160" aria-hidden="true" focusable="false">
+                            <defs>
+                                <radialGradient id="pa-bg-4" cx="38%" cy="28%" r="86%">
+                                    <stop offset="0" class="pa-stop-blob-inner"/>
+                                    <stop offset="0.58" class="pa-stop-blob-mid"/>
+                                    <stop offset="1" class="pa-stop-blob-outer"/>
+                                </radialGradient>
+                                <linearGradient id="pa-panel-grad" x1="0.1" y1="0" x2="0.9" y2="1">
+                                    <stop offset="0" class="pa-stop-panel-light"/>
+                                    <stop offset="0.52" class="pa-stop-panel-mid"/>
+                                    <stop offset="1" class="pa-stop-panel-deep"/>
+                                </linearGradient>
+                                <linearGradient id="pa-screen-grad" x1="0" y1="0" x2="0.9" y2="1">
+                                    <stop offset="0" class="pa-stop-screen-top"/>
+                                    <stop offset="1" class="pa-stop-screen-bottom"/>
+                                </linearGradient>
+                                <filter id="pa-dash-lift" x="-35%" y="-35%" width="170%" height="180%">
+                                    <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#040817" flood-opacity="0.45"/>
+                                </filter>
+                                <filter id="pa-dash-soft" x="-40%" y="-40%" width="180%" height="180%">
+                                    <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#040817" flood-opacity="0.35"/>
+                                </filter>
+                            </defs>
+                            <circle cx="120" cy="80" r="58" fill="url(#pa-bg-4)"/>
+                            <circle class="pa-orbit" cx="120" cy="80" r="72" fill="none" stroke="var(--art-orbit)" stroke-opacity="0.32" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1 6"/>
+                            <circle class="pa-satellite" cx="120" cy="152" r="2.6" fill="var(--art-primary-light)"/>
+                            <ellipse cx="120" cy="80" rx="46" ry="48" fill="var(--art-halo)" fill-opacity="0.1"/>
+                            <g transform="rotate(-9 88 83)" filter="url(#pa-dash-soft)">
+                                <rect x="43" y="55" width="82" height="57" rx="8" fill="var(--art-primary-deep)" fill-opacity="0.58" stroke="var(--art-orbit)" stroke-opacity="0.28" stroke-width="2"/>
+                                <path d="M43 69h82" stroke="var(--art-orbit)" stroke-opacity="0.2" stroke-width="2"/>
+                                <circle cx="53" cy="62" r="2" fill="var(--art-orbit)" fill-opacity="0.5"/>
+                                <circle cx="60" cy="62" r="2" fill="var(--art-orbit)" fill-opacity="0.4"/>
+                            </g>
+                            <g transform="rotate(8 156 82)" filter="url(#pa-dash-soft)">
+                                <rect x="117" y="52" width="82" height="60" rx="8" fill="var(--art-primary-deep)" fill-opacity="0.5" stroke="var(--art-orbit)" stroke-opacity="0.28" stroke-width="2"/>
+                                <path d="M117 67h82" stroke="var(--art-orbit)" stroke-opacity="0.2" stroke-width="2"/>
+                                <circle cx="127" cy="59.5" r="2" fill="var(--art-orbit)" fill-opacity="0.45"/>
+                                <circle cx="134" cy="59.5" r="2" fill="var(--art-orbit)" fill-opacity="0.35"/>
+                            </g>
+                            <g filter="url(#pa-dash-lift)">
+                                <rect x="70" y="42" width="108" height="81" rx="10" fill="url(#pa-panel-grad)" stroke="var(--art-primary-light)" stroke-opacity="0.9" stroke-width="2.5"/>
+                                <path d="M70 56a10 10 0 0 1 10-10h88a10 10 0 0 1 10 10v5H70z" fill="var(--art-window-bar)" fill-opacity="0.86"/>
+                                <circle cx="80" cy="51.5" r="2.3" fill="#FB7185"/>
+                                <circle cx="87" cy="51.5" r="2.3" fill="#FACC15"/>
+                                <circle cx="94" cy="51.5" r="2.3" fill="#34D399"/>
+                                <path d="M70 61h28v62H80a10 10 0 0 1-10-10z" fill="var(--art-sidebar)" fill-opacity="0.88"/>
+                                <rect x="75" y="68" width="8" height="8" rx="2.5" fill="var(--art-orbit)" fill-opacity="0.75"/>
+                                <rect x="75" y="82" width="8" height="8" rx="2.5" fill="var(--art-orbit)" fill-opacity="0.34"/>
+                                <rect x="75" y="96" width="8" height="8" rx="2.5" fill="var(--art-orbit)" fill-opacity="0.78"/>
+                                <rect x="96" y="64" width="72" height="31" rx="6" fill="url(#pa-screen-grad)" stroke="var(--art-orbit)" stroke-opacity="0.26" stroke-width="1.5"/>
+                                <rect x="105" y="81" width="6" height="8" rx="2" fill="var(--art-orbit)" fill-opacity="0.66"/>
+                                <rect x="115" y="76" width="6" height="13" rx="2" fill="#22D3EE"/>
+                                <rect x="125" y="79" width="6" height="10" rx="2" fill="var(--art-orbit)" fill-opacity="0.66"/>
+                                <rect x="135" y="72" width="6" height="17" rx="2" fill="#22D3EE"/>
+                                <rect x="145" y="75" width="6" height="14" rx="2" fill="#FACC15"/>
+                                <path d="M105 72l10-3 8 2 9-4 8 1 10-3" fill="none" stroke="var(--art-primary-light)" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <rect x="96" y="100" width="34" height="15" rx="4.5" fill="#E0F2FE" fill-opacity="0.1" stroke="var(--art-orbit)" stroke-opacity="0.25" stroke-width="1.5"/>
+                                <rect x="102" y="104" width="18" height="7" rx="3.5" fill="var(--art-primary-light)"/>
+                                <circle cx="117" cy="107.5" r="3.2" fill="#F8FAFC"/>
+                                <rect x="135" y="100" width="33" height="15" rx="4.5" fill="#E0F2FE" fill-opacity="0.1" stroke="var(--art-orbit)" stroke-opacity="0.25" stroke-width="1.5"/>
+                                <circle cx="143" cy="107.5" r="5" fill="#34D399"/>
+                                <path d="M140.5 107.5l1.8 1.8 3.2-3.6" fill="none" stroke="#083D2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M152 105h10M152 110h7" stroke="#BFDBFE" stroke-opacity="0.75" stroke-width="2.2" stroke-linecap="round"/>
+                            </g>
+                            <path class="pa-sparkle pa-sparkle--late2" d="M197 31l3 8.4 8.4 3-8.4 3-3 8.4-3-8.4-8.4-3 8.4-3z" fill="#FACC15"/>
+                            <path class="pa-sparkle pa-sparkle--late" d="M34 106l2.4 6.6 6.6 2.4-6.6 2.4-2.4 6.6-2.4-6.6-6.6-2.4 6.6-2.4z" fill="#22D3EE"/>
+                            <circle cx="45" cy="68" r="3" fill="#FB7185"/>
+                            <circle cx="188" cy="133" r="3.2" fill="#22D3EE"/>
+                            <circle cx="172" cy="35" r="2.4" fill="#A78BFA"/>
+                        </svg>
                         <h3>Fewer bot dashboards</h3>
                         <p>One dashboard configures tickets, polls, events, staff settings, moderation and game tools.</p>
                     </div>
@@ -255,7 +519,7 @@
                                 🚨 Mass Join Detected!
                             </div>
                             <div class="mock-log-body">
-                                <div><strong>Joins:</strong> <span class="mock-code--tight">Join-rate rule triggered (sample)</span></div>
+                                <div><strong>Joins:</strong> <span class="mock-code--tight">Join-rate rule triggered</span></div>
                                 <div><strong>Suspected Invites:</strong> <span class="mock-code--tight">3xFd9QkZ</span></div>
                                 <div class="mock-log-action">🛡️ Sample action: see server's configured policy</div>
                             </div>
@@ -319,7 +583,7 @@
                 <div class="glass-card mock-card">
                     <div class="mock-head">
                         <div class="mock-card-title">
-                            <i class="ph-fill ph-ticket mock-tint--blurple"></i> Ticket example
+                            <i class="ph-fill ph-ticket mock-tint--blurple"></i> Ticket preview
                         </div>
                     </div>
 
@@ -354,8 +618,8 @@
                                 <span class="mock-status-pill">OPEN</span>
                             </div>
                             <div class="mock-embed--open">
-                                <p class="mock-embed-intro">Example ticket welcome</p>
-                                <p class="mock-embed-text--small">This example welcome text can be customized by the server's support team.</p>
+                                <p class="mock-embed-intro">Ticket welcome</p>
+                                <p class="mock-embed-text--small">This welcome text can be customized by the server's support team.</p>
                             </div>
                         </div>
 
@@ -506,9 +770,8 @@
                 <div class="glass-card federation-preview mock-card--cyan">
                     <div class="federation-preview-header">
                         <div class="mock-card-title">
-                            <i class="ph-fill ph-globe-hemisphere-west mock-tint--cyan"></i> Example federation relay
+                            <i class="ph-fill ph-globe-hemisphere-west mock-tint--cyan"></i> Federation relay
                         </div>
-                        <span class="federation-live-badge">Example</span>
                     </div>
 
                     <div class="federation-route" aria-label="Federation route from Server A to Server B">
@@ -604,7 +867,7 @@
 
                     <div class="federation-privacy-note">
                         <i class="ph-fill ph-lock-key"></i>
-                        <span><strong>Privacy boundary:</strong> only channels administrators explicitly link to the same relay are shared. Do not link staff logs, tickets, or other channels you intend to keep private.</span>
+                        <span>You pick what you would like to share.</span>
                     </div>
                 </div>
 
@@ -626,7 +889,10 @@
                 <div>
                     <h2 class="section-title">Polls and raid sign-ups</h2>
                     <p class="section-lede">
-                        Make a quick reaction poll, or collect raid sign-ups with named spots and a waitlist. The mock poll here is an example, not a live server post.
+                        Make a quick reaction poll, or collect raid sign-ups with named spots and a waitlist.
+                    </p>
+                    <p class="section-lede section-lede--small">
+                        The mock poll here is not a live server post.
                     </p>
                     <ul class="feature-points">
                         <li class="feature-point"><i class="ph-fill ph-check-circle feature-point-icon--cyan"></i> Up to 20 answers, each with its own reaction, a number or the emoji the answer starts with.</li>
@@ -644,9 +910,6 @@
                             <span>raid-polls</span>
                             <span class="mock-head-note">SeanBot Polls</span>
                         </div>
-                        <div class="mock-head-status">
-                            Waiting for a command
-                        </div>
                     </div>
 
                     <div class="mock-composer">
@@ -659,7 +922,7 @@
                     <div class="mock-composer-input">
                         <div class="mock-composer-row">
                             <img class="mock-avatar--small" src="assets/seanbot.png?v=988bbbf1" alt="SeanBot">
-                            <span class="mock-author--white">Example: /poll create</span>
+                            <span class="mock-author--white">/poll create</span>
                             <span class="mock-command-chip">
                                 <span class="mock-command-key">question</span>
                                 <span class="mock-command-value--muted">Raid this weekend</span>
@@ -685,7 +948,7 @@
                         </div>
                         <div class="mock-panel--compact">
                             <div class="mock-row--meta">
-                                <span class="mock-author--muted">Example poll</span>
+                                <span class="mock-author--muted">Poll</span>
                             </div>
                             <div class="mock-embed-question">
                                 Raid this weekend
@@ -736,12 +999,11 @@
                         <div class="mock-card-title">
                             <i class="ph-fill ph-chart-bar feature-point-mark"></i> Top Server Emojis
                         </div>
-                        <span class="mock-caption">Illustrative sample data</span>
                     </div>
                     <div class="mock-stack">
                         <div>
                             <div class="mock-bar-row">
-                                <span>🔥 :fire_hype:</span> <span>1,420 uses (sample)</span>
+                                <span>🔥 :fire_hype:</span> <span>1,420 uses</span>
                             </div>
                             <div class="mock-bar-track">
                                 <div class="mock-bar-fill--85"></div>
@@ -749,7 +1011,7 @@
                         </div>
                         <div>
                             <div class="mock-bar-row">
-                                <span>💎 :diamond_boost:</span> <span>980 uses (sample)</span>
+                                <span>💎 :diamond_boost:</span> <span>980 uses</span>
                             </div>
                             <div class="mock-bar-track">
                                 <div class="mock-bar-fill--62"></div>
@@ -757,7 +1019,7 @@
                         </div>
                         <div>
                             <div class="mock-bar-row">
-                                <span>🚀 :rocket_launch:</span> <span>640 uses (sample)</span>
+                                <span>🚀 :rocket_launch:</span> <span>640 uses</span>
                             </div>
                             <div class="mock-bar-track">
                                 <div class="mock-bar-fill--45"></div>
@@ -780,7 +1042,7 @@
             <section id="showcase" class="section-block">
                 <div class="section-head is-center">
                     <h2 class="section-title"><span data-site-stat="previews">Seven</span> dashboard previews</h2>
-                    <p class="section-lede">Dashboard screenshots and illustrative UI mockups; sample names, counts and activity are not live server data.</p>
+                    <p class="section-lede section-lede--small">Dashboard screenshots and illustrative UI mockups; sample names, counts and activity are not live server data.</p>
                 </div>
 
                 <div class="showcase-container showcase-frame" id="showcaseRotator">
@@ -973,7 +1235,7 @@
             <section id="servers" class="section-block" hidden>
                 <div class="section-head is-center">
                     <h2 class="section-title">Featured communities</h2>
-                    <p class="section-lede">These servers opted in to appear here.</p>
+                    <p class="section-lede section-lede--small">These servers opted in to appear here.</p>
                 </div>
 
                 <div class="server-carousel" id="serverCarousel">
@@ -1064,536 +1326,86 @@
                         <a href="#showcase" class="section-cta-link">
                             <i class="ph-bold ph-monitor-play"></i> See the previews
                         </a>
-                        <a href="invite.html" target="_blank" rel="noopener" class="section-cta-btn">
+                        <a href="invite.html?ref=compare" target="_blank" rel="noopener" class="section-cta-btn">
                             <i class="ph-bold ph-discord-logo"></i> Invite SeanBot
                         </a>
                     </div>
                 </div>
             </section>
 
-            <section id="features" class="modules-section">
-                <div class="modules-heading">
-                    <div>
-                        <h2 class="section-title"><i class="ph-duotone ph-plugs-connected"></i> The module list</h2>
-                        <p>Filter by what you run, or search for the thing you need. Every card opens its guide.</p>
-                    </div>
-                    <span class="module-count-badge" id="moduleResultsSummary">Loading...</span>
+            <section id="features" class="section-block feature-index" aria-labelledby="feature-index-title">
+                <div class="section-head is-center">
+                    <h2 class="section-title" id="feature-index-title">Also included</h2>
+                    <p class="section-lede">The rest of the toolkit sits one switch away, including <span data-site-stat="wizard_tools">Eleven</span> Wizard101 tools. Search and browse every module on the features page.</p>
                 </div>
-
-                <div class="modules-toolbar">
-                    <label class="module-search" for="moduleSearch">
-                        <i class="ph ph-magnifying-glass"></i>
-                        <input id="moduleSearch" type="search" placeholder="Search modules..." autocomplete="off">
-                    </label>
-                    <div class="filter-pills" id="overviewCategoryFilters" aria-label="Filter modules">
-                        <button class="pill-btn active" type="button" data-category="all">All</button>
-                        <button class="pill-btn" type="button" data-category="w101">Wizard101</button>
-                        <button class="pill-btn" type="button" data-category="security">Moderation & Safety</button>
-                        <button class="pill-btn" type="button" data-category="community">Community & Events</button>
-                        <button class="pill-btn" type="button" data-category="utility">Utilities & Automation</button>
-                    </div>
+                <!-- module-index:start -->
+                <p class="feature-index-list">
+                    <a href="features.html#feature-server-risk-score">Server Risk Score</a>,
+                    <a href="features.html#feature-anti-raid">Anti-Raid</a>,
+                    <a href="features.html#feature-appeals-suggestions">Appeals &amp; Suggestions</a>,
+                    <a href="features.html#feature-audit-logs-quarantine">Audit Logs &amp; Quarantine</a>,
+                    <a href="features.html#feature-ban-relay-mod-feed">Ban Relay &amp; Mod Feed</a>,
+                    <a href="features.html#feature-global-enforcement">Global Enforcement</a>,
+                    <a href="features.html#feature-honeypot">Honeypot</a>,
+                    <a href="features.html#feature-invite-links">Invite Links</a>,
+                    <a href="features.html#feature-moderation">Moderation</a>,
+                    <a href="features.html#feature-vote-mutes">Vote Mutes</a>,
+                    <a href="features.html#feature-public-reports">Public Reports</a>,
+                    <a href="features.html#feature-member-reports">Member Reports</a>,
+                    <a href="features.html#feature-server-logs">Server Logs</a>,
+                    <a href="features.html#feature-staff-leave-of-absence">Staff Leave of Absence</a>,
+                    <a href="features.html#feature-verification">Verification</a>,
+                    <a href="features.html#feature-permission-audit">Permission Audit</a>,
+                    <a href="features.html#feature-applications">Applications</a>,
+                    <a href="features.html#feature-birthdays">Birthdays</a>,
+                    <a href="features.html#feature-introductions">Introductions</a>,
+                    <a href="features.html#feature-kudos">Kudos</a>,
+                    <a href="features.html#feature-self-role-menus">Self-Role Menus</a>,
+                    <a href="features.html#feature-sign-up-polls">Sign-up Polls</a>,
+                    <a href="features.html#feature-auto-pin">Auto-Pin</a>,
+                    <a href="features.html#feature-sticky-messages">Sticky Messages</a>,
+                    <a href="features.html#feature-cat-facts">Cat Facts</a>,
+                    <a href="features.html#feature-federation">Federation</a>,
+                    <a href="features.html#feature-giveaways">Giveaways</a>,
+                    <a href="features.html#feature-live-event-countdowns">Live Event Countdowns</a>,
+                    <a href="features.html#feature-quote-maker">Quote Maker</a>,
+                    <a href="features.html#feature-raid-event-organizer">Raid &amp; Event Organizer</a>,
+                    <a href="features.html#feature-reaction-roles-pings">Reaction Roles &amp; Pings</a>,
+                    <a href="features.html#feature-simple-polls">Simple Polls</a>,
+                    <a href="features.html#feature-slap">Slap</a>,
+                    <a href="features.html#feature-starboard">Starboard</a>,
+                    <a href="features.html#feature-temporary-voice-channels">Temporary Voice Channels</a>,
+                    <a href="features.html#feature-ticket-system">Ticket System</a>,
+                    <a href="features.html#feature-event-reminders">Event Reminders</a>,
+                    <a href="features.html#feature-welcome-farewell">Welcome &amp; Farewell</a>,
+                    <a href="features.html#feature-wizard101-tools">Wizard101 Tools</a>,
+                    <a href="features.html#feature-auto-reply">Auto-Reply</a>,
+                    <a href="features.html#feature-giveaway-feed">Giveaway Feed</a>,
+                    <a href="features.html#feature-live-counters">Live Counters</a>,
+                    <a href="features.html#feature-embed-builder">Embed Builder</a>,
+                    <a href="features.html#feature-emoji-analytics">Emoji Analytics</a>,
+                    <a href="features.html#feature-emoji-manager">Emoji Manager</a>,
+                    <a href="features.html#feature-ghost-ping-alerts">Ghost Ping Alerts</a>,
+                    <a href="features.html#feature-last-message-lookup">Last Message Lookup</a>,
+                    <a href="features.html#feature-member-activity">Member Activity</a>,
+                    <a href="features.html#feature-text-commands">Text Commands</a>,
+                    <a href="features.html#feature-remind-me">Remind Me</a>,
+                    <a href="features.html#feature-staff-list">Staff List</a>,
+                    <a href="features.html#feature-returning-roles">Returning Roles</a>,
+                    <a href="features.html#feature-server-statistics">Server Statistics</a>,
+                    <a href="features.html#feature-time-converter">Time Converter</a>,
+                    <a href="features.html#feature-timezones">Timezones</a>,
+                    <a href="features.html#feature-translation">Translation</a>,
+                    <a href="features.html#feature-config-health">Config Health</a>,
+                    <a href="features.html#feature-config-history">Config History</a>,
+                    <a href="features.html#feature-bulk-role-changes">Bulk Role Changes</a>,
+                    <a href="features.html#feature-custom-bot-manager">Custom Bot Manager</a>,
+                    <a href="features.html#feature-voice-analytics">Voice Analytics</a>.
+                </p>
+                <!-- module-index:end -->
+                <div class="section-cta-actions">
+                    <a href="features.html" class="btn-large btn-secondary feature-index-all">See every feature <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a>
                 </div>
-
-                <div class="grid" id="featuresGrid">
-                    <a class="glass-card feature-card module-card" data-category="community" data-search="sign-up polls community &amp; events build signup polls for game events, rosters, sign-ups, and votes for any game or activity, with slots added one at a time, caps, waitlists, automatic promotion notices, one-tap sign-up in each member's own timezone, flexible schedule formats, and optional banner art. advanced" data-doc="raidpolls" href="docs.html#raidpolls">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-chart-pie-slice"></i></span>
-                            <span class="module-category">Community &amp; Events</span>
-                        </div>
-                        <h3 class="feature-title">Sign-up Polls</h3>
-                        <p class="feature-desc">Sign-ups with named slots, a cap and a waitlist. When someone drops out the next person is promoted and told, without a moderator rebuilding the roster.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card featured" data-category="security" data-search="server risk score moderation &amp; safety watch active risk heat, adjust channel thresholds, and tune trusted-role sensitivity from the dashboard. anti-nuke anti nuke" data-doc="antiraid" href="docs.html#antiraid">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-gauge"></i></span>
-                            <span class="module-category">Moderation &amp; Safety</span>
-                        </div>
-                        <h3 class="feature-title">Server Risk Score</h3>
-                        <p class="feature-desc">A risk score that summarizes detected activity such as channel changes, permission changes and chat floods.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card featured" data-category="security" data-search="anti-raid moderation &amp; safety protect your server with zero-delay webhook scanning, automated raid detection, invite-link sweeps, and instant emergency channel locks." data-doc="antiraid" href="docs.html#antiraid">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-shield-check"></i></span>
-                            <span class="module-category">Moderation &amp; Safety</span>
-                        </div>
-                        <h3 class="feature-title">Anti-Raid</h3>
-                        <p class="feature-desc">Catches raid waves, spam floods, scam links and dodgy webhooks as they arrive. If it gets bad, one click locks the public channels until you have it under control.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="security" data-search="appeals &amp; suggestions moderation &amp; safety review ban appeals and community suggestions from dedicated dashboard pages, with staff logs and server access controls." data-doc="staff_tools" href="docs.html#staff_tools">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-chat-teardrop-text"></i></span>
-                            <span class="module-category">Moderation &amp; Safety</span>
-                        </div>
-                        <h3 class="feature-title">Appeals &amp; Suggestions</h3>
-                        <p class="feature-desc">Ban appeals and community suggestions each get their own page, so staff can review, answer and keep a record without scrolling a channel.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="community" data-search="applications community &amp; events run several application forms side by side, each with its own apply panel and questions, and review every submission in one queue with approve and deny decisions. apply staff event host" data-doc="applications" href="docs.html#applications">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-clipboard-text"></i></span>
-                            <span class="module-category">Community &amp; Events</span>
-                        </div>
-                        <h3 class="feature-title">Applications</h3>
-                        <p class="feature-desc">Set up forms for staff roles, event spots, or anything else. Members apply with one button, and you approve or deny each request in one place.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="community" data-search="birthdays community &amp; events members save their month and day, and one post a day celebrates everyone whose birthday it is. cake" data-doc="birthdays" href="docs.html#birthdays">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-cake"></i></span>
-                            <span class="module-category">Community &amp; Events</span>
-                        </div>
-                        <h3 class="feature-title">Birthdays</h3>
-                        <p class="feature-desc">Members save a month and day, and one post celebrates everyone whose birthday it is. No year is asked for or stored.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="community" data-search="introductions community &amp; events every top-level hello in the intro channel gets its own thread and a short staff checklist." data-doc="introductions" href="docs.html#introductions">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-hand-waving"></i></span>
-                            <span class="module-category">Community &amp; Events</span>
-                        </div>
-                        <h3 class="feature-title">Introductions</h3>
-                        <p class="feature-desc">Every hello in the intro channel gets its own thread and a checklist reply, so welcomes stay together.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="community" data-search="kudos community &amp; events members thank each other with a small daily limit and a leaderboard, without storing message text." data-doc="kudos" href="docs.html#kudos">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-star"></i></span>
-                            <span class="module-category">Community &amp; Events</span>
-                        </div>
-                        <h3 class="feature-title">Kudos</h3>
-                        <p class="feature-desc">Members thank each other with a daily limit and a leaderboard. Only the counts are kept, never the messages.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="community" data-search="self roles selfroles community &amp; events reaction menus that let members claim and drop their own roles, without a moderator in the loop." data-doc="selfroles" href="docs.html#selfroles">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-mask-happy"></i></span>
-                            <span class="module-category">Community &amp; Events</span>
-                        </div>
-                        <h3 class="feature-title">Self-Role Menus</h3>
-                        <p class="feature-desc">Reaction menus members use to claim and drop their own roles. Staff build them where members meet them.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card featured" data-category="security" data-search="audit logs &amp; quarantine moderation &amp; safety track deleted messages, message edits, member joins and leaves, role changes, and isolate untrusted accounts using member quarantine. jails jail" data-doc="logging" href="docs.html#logging">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-notebook"></i></span>
-                            <span class="module-category">Moderation &amp; Safety</span>
-                        </div>
-                        <h3 class="feature-title">Audit Logs &amp; Quarantine</h3>
-                        <p class="feature-desc">Edits, deletions, joins, leaves and role changes go to the channel you choose. Quarantine parks a suspicious account in a role it cannot talk past, with no ban needed.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="security" data-search="server logs viewer server logs server_logs moderation &amp; safety read a dated, searchable archive of everything the bot logged, without scrolling back through discord. audit logs" data-doc="logging" href="docs.html#logging">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-activity"></i></span>
-                            <span class="module-category">Moderation &amp; Safety</span>
-                        </div>
-                        <h3 class="feature-title">Server Logs Viewer</h3>
-                        <p class="feature-desc">A dated, searchable copy of everything the bot logged, so staff can read back last Tuesday without scrolling Discord.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="security" data-search="ban relay &amp; mod feed ban relay mod feed ban_relay moderation &amp; safety dm appeal instructions to members banned by another bot and keep third-party kicks and timeouts in one feed. audit log" data-doc="ban_relay" href="docs.html#ban_relay">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-paper-plane-tilt"></i></span>
-                            <span class="module-category">Moderation &amp; Safety</span>
-                        </div>
-                        <h3 class="feature-title">Ban Relay &amp; Mod Feed</h3>
-                        <p class="feature-desc">Another bot bans someone, and SeanBot DMs the appeal steps and records the action in one feed. Kicks and timeouts from other bots land there too.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="security" data-search="global enforcement global_enforcement moderation &amp; safety apply one timeout, kick or ban across every server you manage, with each server recording its own result." data-doc="global_enforcement" href="docs.html#global_enforcement">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-globe-hemisphere-west"></i></span>
-                            <span class="module-category">Moderation &amp; Safety</span>
-                        </div>
-                        <h3 class="feature-title">Global Enforcement</h3>
-                        <p class="feature-desc">Apply one timeout, kick or ban across every server in the network you choose. An approved appeal mirrors the unban to servers where the ban still stands.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="community" data-search="auto-pin &amp; sticky messages community &amp; events auto-pin channel announcements when vote thresholds are met and keep active sticky messages at the bottom of busy chat channels." data-doc="autopin" href="docs.html#autopin">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-push-pin"></i></span>
-                            <span class="module-category">Community &amp; Events</span>
-                        </div>
-                        <h3 class="feature-title">Auto-Pin &amp; Sticky Messages</h3>
-                        <p class="feature-desc">Messages the community reacts to get pinned, and one important message stays at the bottom of a busy channel.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="utility" data-search="auto-reply utility &amp; automation configure automatic replies for keywords, phrases, or mentions so common responses happen instantly." data-doc="autoreply" href="docs.html#autoreply">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-chat-centered-dots"></i></span>
-                            <span class="module-category">Utilities &amp; Automation</span>
-                        </div>
-                        <h3 class="feature-title">Auto-Reply</h3>
-                        <p class="feature-desc">Answer the questions staff are asked every day: a keyword, a phrase or a mention gets the reply you wrote.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card w101-suite" data-category="w101" data-search="wizard101 tools wizard101 complete for guilds, teams, events, deck building, damage calculation, pets, spells, stat caps, tapestries, roshambo, value checks, and more." data-doc="w101" href="docs.html#w101">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-magic-wand"></i></span>
-                            <span class="module-category">Wizard101</span>
-                        </div>
-                        <h3 class="feature-title">Wizard101 Tools</h3>
-                        <p class="feature-desc"><span data-site-stat="wizard_tools">Eleven</span> Wizard101 tools in one bundle, for raids, guild rosters and build planning: damage, decks, pets, spells, stat caps, tapestries and Team-Ups.</p>
-                        <div class="w101-tool-list">
-                            <span class="w101-tool-tag">Beastmoon</span>
-                            <span class="w101-tool-tag">Wizard Registry</span>
-                            <span class="w101-tool-tag">Damage Calculator</span>
-                            <span class="w101-tool-tag">Deck Builder</span>
-                            <span class="w101-tool-tag">Pets</span>
-                            <span class="w101-tool-tag">Spell Lookup</span>
-                            <span class="w101-tool-tag">Statcaps</span>
-                            <span class="w101-tool-tag">Tapestries</span>
-                            <span class="w101-tool-tag">Roshambo</span>
-                            <span class="w101-tool-tag">Value Check</span>
-                            <span class="w101-tool-tag">TeamUps</span>
-                        </div>
-                        <span class="module-learn-more">Explore all Wizard101 tools <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="community" data-search="cat facts community &amp; events serve random cat facts on demand. this module is mandatory for every server - no exceptions." data-doc="fun" href="docs.html#fun">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-cat"></i></span>
-                            <span class="module-category">Community &amp; Events</span>
-                        </div>
-                        <h3 class="feature-title">Cat Facts</h3>
-                        <p class="feature-desc">A random cat fact on demand. No server has ever been worse for it.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="utility" data-search="live counters utility &amp; automation add custom counters to your server and keep important totals visible in channel names or dashboard views. counters" data-doc="stats" href="docs.html#stats">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-list-numbers"></i></span>
-                            <span class="module-category">Utilities &amp; Automation</span>
-                        </div>
-                        <h3 class="feature-title">Live Counters</h3>
-                        <p class="feature-desc">Member counts, boosts and anything else you have a number for, kept up to date in a channel name.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="utility" data-search="embed builder utility &amp; automation design announcements, rules, reaction-role panels, and custom discord embeds with a live visual preview." data-doc="embeds" href="docs.html#embeds">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-paint-brush"></i></span>
-                            <span class="module-category">Utilities &amp; Automation</span>
-                        </div>
-                        <h3 class="feature-title">Embed Builder</h3>
-                        <p class="feature-desc">Write an announcement in the dashboard with a real Discord preview beside it, then post it in one click.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card featured" data-category="community" data-search="federation community &amp; events connect allied servers and communicate across approved channels without constantly switching communities." data-doc="federation" href="docs.html#federation">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-globe-hemisphere-west"></i></span>
-                            <span class="module-category">Community &amp; Events</span>
-                        </div>
-                        <h3 class="feature-title">Federation</h3>
-                        <p class="feature-desc">Share chosen channels with servers you trust, so one community does not have to live in five different Discords.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="community" data-search="bot support feed bot support botsupport bot_support community &amp; events keep a record of giveaways run by giveawaybot or carl-bot as entries arrive, when they end and if they are rerolled. giveaway" data-doc="giveaway_feed" href="docs.html#giveaway_feed">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-robot"></i></span>
-                            <span class="module-category">Community &amp; Events</span>
-                        </div>
-                        <h3 class="feature-title">Bot Support Feed</h3>
-                        <p class="feature-desc">A paper trail for giveaways run on GiveawayBot or Carl-bot, from the first entry to the winner and any reroll. The other bot still runs the giveaway; SeanBot keeps the record.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="utility" data-search="ghost ping alerts utility &amp; automation detect ghost pings when deleted messages mention users, and automatically sweep unwanted or spam reaction emojis from messages. sweeper" data-doc="antiping" href="docs.html#antiping">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-ghost"></i></span>
-                            <span class="module-category">Utilities &amp; Automation</span>
-                        </div>
-                        <h3 class="feature-title">Ghost Ping Alerts</h3>
-                        <p class="feature-desc">Tells you when someone pinged a member and deleted the message straight after. Also sweeps stray bot reactions off a post.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="security" data-search="invite links moderation &amp; safety create tracked invites with per-invite reward roles, welcome perks, join analytics, expiry alerts, and join-spike protection." data-doc="invites" href="docs.html#invites">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-link-simple"></i></span>
-                            <span class="module-category">Moderation &amp; Safety</span>
-                        </div>
-                        <h3 class="feature-title">Invite Links</h3>
-                        <p class="feature-desc">Every invite tracked, with a reward role attached and a leaderboard of who brings people in. Warns you before an invite expires, and when one link suddenly floods the server.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="community" data-search="live event countdowns community &amp; events run self-updating countdown channels for game updates, tournaments, raid sign-ups, and server events." data-doc="events" href="docs.html#events">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-hourglass-medium"></i></span>
-                            <span class="module-category">Community &amp; Events</span>
-                        </div>
-                        <h3 class="feature-title">Live Event Countdowns</h3>
-                        <p class="feature-desc">A channel name that updates to show the time remaining until an event.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="utility" data-search="member activity utility &amp; automation track member message activity and voice channel time, then assign automatic rank roles based on participation thresholds. stats" data-doc="activitytracker" href="docs.html#activitytracker">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-chart-line-up"></i></span>
-                            <span class="module-category">Utilities &amp; Automation</span>
-                        </div>
-                        <h3 class="feature-title">Member Activity</h3>
-                        <p class="feature-desc">Messages and voice time per member, with active and inactive roles handed out on a schedule you set.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="utility" data-search="voice analytics voicestats utility &amp; automation see how long members spend in voice, their longest sessions and when each channel is busiest." data-doc="voicestats" href="docs.html#voicestats">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-waveform"></i></span>
-                            <span class="module-category">Utilities &amp; Automation</span>
-                        </div>
-                        <h3 class="feature-title">Voice Analytics</h3>
-                        <p class="feature-desc">Time in voice per member, the longest unbroken sessions, and weekly charts of when each channel is busy. Private channels can be left out.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="utility" data-search="last message lookup last message last_messages utility &amp; automation see when a member last spoke, with a jump link, without storing what they said." data-doc="last_message_lookup" href="docs.html#last_message_lookup">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-clock-counter-clockwise"></i></span>
-                            <span class="module-category">Utilities &amp; Automation</span>
-                        </div>
-                        <h3 class="feature-title">Last Message Lookup</h3>
-                        <p class="feature-desc">Find when a member last spoke, in which channel, with a jump link. Only the newest message per member is kept, and the text is never stored.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="security" data-search="moderation moderation &amp; safety execute kicks, bans, unbans, softbans, timeouts, nickname edits, and channel locks with automatic logging and moderator action records." data-doc="moderation" href="docs.html#moderation">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-gavel"></i></span>
-                            <span class="module-category">Moderation &amp; Safety</span>
-                        </div>
-                        <h3 class="feature-title">Moderation</h3>
-                        <p class="feature-desc">Kick, ban, softban, timeout, rename and lock, each one logged next to the moderator who ran it.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="utility" data-search="text commands utility &amp; automation choose your own command prefix and keep familiar text commands available alongside modern interactions. prefix" data-doc="core" href="docs.html#core">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-terminal-window"></i></span>
-                            <span class="module-category">Utilities &amp; Automation</span>
-                        </div>
-                        <h3 class="feature-title">Text Commands</h3>
-                        <p class="feature-desc">Pick a text prefix such as ! to use the supported prefix commands alongside slash commands.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="utility" data-search="config health config_health utility &amp; automation find channels and roles that features still point at but no longer resolve, then repair one area at a time." data-doc="config_tools" href="docs.html#config_tools">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-heartbeat"></i></span>
-                            <span class="module-category">Utilities &amp; Automation</span>
-                        </div>
-                        <h3 class="feature-title">Config Health</h3>
-                        <p class="feature-desc">Lists every channel and role a feature points at that no longer resolves, or that the bot cannot see. Repair one area at a time, with an undo record.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="utility" data-search="config history config_history utility &amp; automation snapshot the whole settings document, compare a restore one setting at a time, and keep the last 20 copies." data-doc="config_tools" href="docs.html#config_tools">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-clock-counter-clockwise"></i></span>
-                            <span class="module-category">Utilities &amp; Automation</span>
-                        </div>
-                        <h3 class="feature-title">Config History</h3>
-                        <p class="feature-desc">Snapshots of the whole settings document, with a labelled restore that shows one setting per row before writing. The server keeps the 20 most recent.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="utility" data-search="bulk role changes bulk role role_sweep utility &amp; automation add or remove one role for every member a filter matches, behind a preview, with every run recorded." data-doc="config_tools" href="docs.html#config_tools">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-users-three"></i></span>
-                            <span class="module-category">Utilities &amp; Automation</span>
-                        </div>
-                        <h3 class="feature-title">Bulk Role Changes</h3>
-                        <p class="feature-desc">Add or remove one role for every member a filter names. Preview shows who would change, one run caps at 500 members, and every run is recorded.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="utility" data-search="custom bot manager custom bot custom_bot utility &amp; automation give the bot its own nickname and picture in this server without changing it anywhere else." data-doc="custom_bot" href="docs.html#custom_bot">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-robot"></i></span>
-                            <span class="module-category">Utilities &amp; Automation</span>
-                        </div>
-                        <h3 class="feature-title">Custom Bot Manager</h3>
-                        <p class="feature-desc">Give the bot its own nickname and picture in this server. The name and image stay local; commands, permissions and the bot's identity elsewhere do not change.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="security" data-search="public reports moderation &amp; safety give trusted community members a structured way to review reports and help make responsible decisions." data-doc="reports" href="docs.html#reports">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-users-three"></i></span>
-                            <span class="module-category">Moderation &amp; Safety</span>
-                        </div>
-                        <h3 class="feature-title">Public Reports</h3>
-                        <p class="feature-desc">Trusted members can review and vote on reports. Protected roles are excluded from the public-report workflow.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="security" data-search="permission audit permission_audit moderation &amp; safety see who holds administrator, what everyone grants and which roles sit above the bot, with two safe fixes." data-doc="config_tools" href="docs.html#config_tools">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-shield-warning"></i></span>
-                            <span class="module-category">Moderation &amp; Safety</span>
-                        </div>
-                        <h3 class="feature-title">Permission Audit</h3>
-                        <p class="feature-desc">Reports who holds Administrator directly or through a role, what @everyone grants and which roles sit out of reach. The two fixes it can make both preview first.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="community" data-search="quote maker community &amp; events turn memorable discord messages into shareable quote cards for your community's amusement." data-doc="fun" href="docs.html#fun">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-quotes"></i></span>
-                            <span class="module-category">Community &amp; Events</span>
-                        </div>
-                        <h3 class="feature-title">Quote Maker</h3>
-                        <p class="feature-desc">Turn any message into a quote card you can share.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="community" data-search="raid &amp; event organizer community &amp; events schedule community raids and events, post a raid or gold key signup sheet with the roles grouped, and keep the finished roster." data-doc="raids" href="docs.html#raids">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-calendar-plus"></i></span>
-                            <span class="module-category">Community &amp; Events</span>
-                        </div>
-                        <h3 class="feature-title">Raid &amp; Event Organizer</h3>
-                        <p class="feature-desc">Post a signup sheet with the roles grouped, ping the people who need it, and keep the finished roster afterwards.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="community" data-search="reaction roles &amp; pings community &amp; events let members pick roles from clear button or reaction panels that are easy for staff to publish and members to use." data-doc="reaction_pings" href="docs.html#reaction_pings">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-hand-tap"></i></span>
-                            <span class="module-category">Community &amp; Events</span>
-                        </div>
-                        <h3 class="feature-title">Reaction Roles &amp; Pings</h3>
-                        <p class="feature-desc">Members take roles from a button or reaction; event organizers can ping sign-ups when an event is about to start.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="utility" data-search="remind me utility &amp; automation set personal reminders inside discord. in case you forget, seanbot does not." data-doc="reminders" href="docs.html#reminders">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-alarm"></i></span>
-                            <span class="module-category">Utilities &amp; Automation</span>
-                        </div>
-                        <h3 class="feature-title">Remind Me</h3>
-                        <p class="feature-desc">Right-click a message and ask to be reminded later, in words: tonight, tomorrow morning, in two hours.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="security" data-search="member reports moderation &amp; safety let users report members or messages through a clear workflow that gives staff the context they need. report" data-doc="reports" href="docs.html#reports">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-warning-octagon"></i></span>
-                            <span class="module-category">Moderation &amp; Safety</span>
-                        </div>
-                        <h3 class="feature-title">Member Reports</h3>
-                        <p class="feature-desc">A member flags a message or a person, and it reaches staff with the message, the author and the context attached. Nobody in chat sees it happen.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="utility" data-search="returning roles utility &amp; automation automatically restore saved roles when a veteran member leaves and later returns to the server." data-doc="returning_roles" href="docs.html#returning_roles">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-arrow-u-up-left"></i></span>
-                            <span class="module-category">Utilities &amp; Automation</span>
-                        </div>
-                        <h3 class="feature-title">Returning Roles</h3>
-                        <p class="feature-desc">When a member comes back, the roles they had are handed back without a moderator in the middle.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="community" data-search="simple polls community &amp; events create quick, easy-to-use polls when you just need a straightforward community vote." data-doc="raidpolls" href="docs.html#raidpolls">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-check-square-offset"></i></span>
-                            <span class="module-category">Community &amp; Events</span>
-                        </div>
-                        <h3 class="feature-title">Simple Polls</h3>
-                        <p class="feature-desc">Ask a question, count the reactions, close it when you have an answer.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="community" data-search="slap community &amp; events slap users who do not behave, but be careful, because they may slap back." data-doc="fun" href="docs.html#fun">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-hand"></i></span>
-                            <span class="module-category">Community &amp; Events</span>
-                        </div>
-                        <h3 class="feature-title">Slap</h3>
-                        <p class="feature-desc">Slaps whoever deserves it. Retaliation is expected.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="security" data-search="staff leave of absence moderation &amp; safety manage moderator and staff leave requests with interactive approval forms, active loa status tracking, and welcome-back role restores. loa" data-doc="loa" href="docs.html#loa">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-calendar-x"></i></span>
-                            <span class="module-category">Moderation &amp; Safety</span>
-                        </div>
-                        <h3 class="feature-title">Staff Leave of Absence</h3>
-                        <p class="feature-desc">Staff file the dates they are away, someone approves it, and the leave role comes off on its own when they are due back.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="community" data-search="starboard community &amp; events build a fully customizable starboard with flexible thresholds, channels, reactions, and no artificial limits." data-doc="starboard" href="docs.html#starboard">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-star"></i></span>
-                            <span class="module-category">Community &amp; Events</span>
-                        </div>
-                        <h3 class="feature-title">Starboard</h3>
-                        <p class="feature-desc">Choose an emoji, reaction threshold and channel. Posts appear on the starboard when they reach the threshold and are removed if the count falls below it.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="utility" data-search="server statistics utility &amp; automation track server activity, growth, messages, voice sessions, and engagement so your staff does not have to. stats" data-doc="stats" href="docs.html#stats">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-chart-line-up"></i></span>
-                            <span class="module-category">Utilities &amp; Automation</span>
-                        </div>
-                        <h3 class="feature-title">Server Statistics</h3>
-                        <p class="feature-desc">See charts for messages, member growth, voice time and channel activity.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="community" data-search="temporary voice channels community &amp; events let members create and manage temporary voice channels with their own names, limits, and permissions. vc" data-doc="temp_vc" href="docs.html#temp_vc">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-speaker-high"></i></span>
-                            <span class="module-category">Community &amp; Events</span>
-                        </div>
-                        <h3 class="feature-title">Temporary Voice Channels</h3>
-                        <p class="feature-desc">A member claims their own voice channel, names it, caps it and locks it. It disappears when the last person leaves.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card featured" data-category="community" data-search="ticket system community &amp; events run a customizable ticket panel with private channels, staff controls, transcripts, and organized support flows." data-doc="tickets" href="docs.html#tickets">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-ticket"></i></span>
-                            <span class="module-category">Community &amp; Events</span>
-                        </div>
-                        <h3 class="feature-title">Ticket System</h3>
-                        <p class="feature-desc">A panel opens a ticket channel with access controlled by its privacy settings and the server's support roles. Staff can claim it, post staff notes in the ticket channel, and close it; transcripts can be generated and stored when configured.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="utility" data-search="time converter utility &amp; automation convert mentioned times directly inside discord so every member sees the correct local time. converters" data-doc="time_converter" href="docs.html#time_converter">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-arrows-left-right"></i></span>
-                            <span class="module-category">Utilities &amp; Automation</span>
-                        </div>
-                        <h3 class="feature-title">Time Converter</h3>
-                        <p class="feature-desc">A time someone types gets turned into a tag every reader sees in their own local time.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="community" data-search="event reminders community &amp; events create event reminders, timezone-safe timestamps, and reaction sign-ups so everyone knows when to show up. timeping" data-doc="timeping" href="docs.html#timeping">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-bell-ringing"></i></span>
-                            <span class="module-category">Community &amp; Events</span>
-                        </div>
-                        <h3 class="feature-title">Event Reminders</h3>
-                        <p class="feature-desc">Reminders that ping the right role at the right local time, with a reaction sign-up on the same message.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="utility" data-search="timezones utility &amp; automation look up and compare timezones, set a personal zone, and optionally receive regional roles." data-doc="timezones" href="docs.html#timezones">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-clock"></i></span>
-                            <span class="module-category">Utilities &amp; Automation</span>
-                        </div>
-                        <h3 class="feature-title">Timezones</h3>
-                        <p class="feature-desc">Look up and compare timezones; members can receive a regional role when automatic timezone roles are enabled.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="utility" data-search="translation utility &amp; automation translate messages inside discord when members need help communicating across languages." data-doc="translate_cog" href="docs.html#translate_cog">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-translate"></i></span>
-                            <span class="module-category">Utilities &amp; Automation</span>
-                        </div>
-                        <h3 class="feature-title">Translation</h3>
-                        <p class="feature-desc">Translate a message in place when two members do not share a language.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-                    <a class="glass-card feature-card module-card" data-category="community" data-search="welcome &amp; farewell community &amp; events greet new members, post farewells, and celebrate boosts, streams, and milestones with embed triggers." data-doc="embeds" href="docs.html#embeds">
-                        <div class="module-card-header">
-                            <span class="module-icon"><i class="ph-duotone ph-hand-waving"></i></span>
-                            <span class="module-category">Community &amp; Events</span>
-                        </div>
-                        <h3 class="feature-title">Welcome &amp; Farewell</h3>
-                        <p class="feature-desc">Welcome and goodbye messages, an optional welcome DM, a role for new arrivals, and nicknames tidied up when someone leaves.</p>
-                        <span class="module-learn-more">View documentation <i class="ph-bold ph-arrow-right"></i></span>
-                    </a>
-
-                </div>
-
-                <div class="module-empty-state" id="moduleEmptyState" hidden>
-                    <i class="ph-duotone ph-magnifying-glass"></i>
-                    <strong>No modules found</strong>
-                    <span>Try another search or choose a different category.</span>
-                </div>
-                <p class="modules-more">Click a module to open its setup guide. Module and command counts above are generated from the current catalogs.</p>
             </section>
 
             <section class="section-block" aria-labelledby="steps-title">
@@ -1628,7 +1440,7 @@
                     <h3>Give it a try in your server.</h3>
                     <p>There is no trial or premium. You set the rules, SeanBot brings joy and order. Completely free.</p>
                 </div>
-                <a href="invite.html" target="_blank" rel="noopener" class="section-cta-btn">
+                <a href="invite.html?ref=steps" target="_blank" rel="noopener" class="section-cta-btn">
                     <i class="ph-bold ph-discord-logo"></i> Invite SeanBot Free
                 </a>
             </div>
@@ -1692,7 +1504,7 @@
                 <p class="privacy-copy">Database connections are encrypted, and we do not sell, rent, or trade your data to anyone.</p>
 
                 <h2 class="privacy-heading">4. Contact & Support</h2>
-                <p class="privacy-close">Questions about any of this, or a request to remove your data, go to the staff team through the support tickets or the official Discord server. This tab is the short version; the full <a href="tos.html" class="privacy-link">Terms of Service &amp; Privacy Policy</a> stands on its own page.</p>
+                <p class="privacy-close">Questions about any of this, or a request to remove your data, go to the staff team through the support tickets or the official Discord server. This tab is the short version; the full <a href="tos.html" class="privacy-link">Terms of Service &amp; Privacy Policy</a> stands on its own page. For a plain-language view of Discord permissions and retention limits, see the <a href="transparency.html" class="privacy-link">Permissions &amp; Data page</a>.</p>
             </div>
         </section>
 
@@ -1721,7 +1533,7 @@
                     <h3>Find the command and its related guide.</h3>
                     <p><span data-site-stat="commands">605</span> listed slash, prefix and right-click command entries, counted from the command reference.</p>
                 </div>
-                <a href="invite.html" target="_blank" class="section-cta-btn">
+                <a href="invite.html?ref=commands" target="_blank" class="section-cta-btn">
                     <i class="ph-bold ph-discord-logo"></i> Invite SeanBot
                 </a>
             </div>
@@ -1733,6 +1545,7 @@
         <div class="footer-links">
             <a href="status.html">Status</a>
             <a href="setup.html">Setup</a>
+            <a href="transparency.html">Permissions &amp; Data</a>
             <a href="tos.html">Terms &amp; Privacy</a>
             <a href="cookies.html">Cookie Policy</a>
         </div>
@@ -1750,7 +1563,7 @@
 
 <!-- docs-data.js (~210 KB) and commands-data.js (~100 KB) load only when their
  tab is first opened, so a visit that stays on the overview downloads neither. -->
-<script src="index.js?v=7e5c9544"></script>
+<script src="index.js?v=2fcfe4df"></script>
 
 </body>
 </html>

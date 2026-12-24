@@ -1265,7 +1265,7 @@ const docsData = [
     {
         "id": "config_tools",
         "icon": "ph-heartbeat",
-        "title": "Config Health, History & Server Safety",
+        "title": "Config Health, Config History, Bulk Role Changes & Permission Audit",
         "subtitle": "Check broken references, keep a copy of the settings, change one role in bulk, and audit who holds Administrator.",
         "content": [
             {

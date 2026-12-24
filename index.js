@@ -31,11 +31,53 @@
         }, 50);
     }
 
+    // Shared gate for looping motion: tracks whether a section is on screen and
+    // whether the tab is visible, pauses CSS animations through a class, and
+    // tells each section's timer whether it may run.
+    function observeMotion(element, { threshold = 0, pausedClass = '', onChange } = {}) {
+        let onScreen = !('IntersectionObserver' in window);
+        let observer = null;
+
+        function sync() {
+            const active = onScreen && !document.hidden;
+            if (pausedClass) element.classList.toggle(pausedClass, !active);
+            if (onChange) onChange(active, onScreen);
+        }
+
+        function setOnScreen(value) {
+            if (value === onScreen) return;
+            onScreen = value;
+            sync();
+        }
+
+        if ('IntersectionObserver' in window) {
+            observer = new IntersectionObserver(entries => {
+                const entry = entries[entries.length - 1];
+                if (!entry) return;
+                setOnScreen(entry.isIntersecting);
+            }, { threshold });
+            observer.observe(element);
+        }
+        document.addEventListener('visibilitychange', sync);
+        window.addEventListener('pageshow', sync);
+        sync();
+
+        return {
+            refresh: sync,
+            destroy() {
+                if (observer) observer.disconnect();
+                document.removeEventListener('visibilitychange', sync);
+                window.removeEventListener('pageshow', sync);
+                if (pausedClass) element.classList.remove(pausedClass);
+            }
+        };
+    }
+
     const showcaseOrder = ['timezone', 'antiraid', 'voice', 'serverstats', 'events', 'emoji', 'embed'];
     const SHOWCASE_INTERVAL = 7000;
     let showcaseIndex = 0;
     let showcaseTimer = null;
-    let showcaseIsVisible = false;
+    let showcaseMotionActive = false;
     let showcaseUserSelected = false;
     // Screenshots stay deferred (data-src) until the carousel is near the
     // viewport, so the first paint is not held up by images nobody has reached.
@@ -43,7 +85,7 @@
 
     function scheduleShowcaseAdvance() {
         clearTimeout(showcaseTimer);
-        const shouldRun = showcaseIsVisible && !showcaseUserSelected && !document.hidden;
+        const shouldRun = showcaseMotionActive && !showcaseUserSelected;
         if (!shouldRun) return;
 
         showcaseTimer = window.setTimeout(() => {
@@ -73,7 +115,7 @@
     }
 
     // Load the panel on screen plus the one after it. Idempotent, so it is safe
-    // to call from the warmup observer, the visibility observer and a tab click.
+    // to call from the warmup observer, the motion gate and a tab click.
     function warmShowcaseImages() {
         showcaseIsWarm = true;
         const activePanel = document.getElementById(`showcase-${showcaseOrder[showcaseIndex]}`);
@@ -140,13 +182,15 @@
             });
         });
 
-        const visibilityObserver = new IntersectionObserver(entries => {
-            showcaseIsVisible = entries.some(entry => entry.isIntersecting);
-            if (showcaseIsVisible) warmShowcaseImages();
-            scheduleShowcaseAdvance();
-        }, { threshold: 0.35 });
-
-        visibilityObserver.observe(container);
+        observeMotion(container, {
+            threshold: 0.35,
+            pausedClass: 'showcase-motion-paused',
+            onChange(active, onScreen) {
+                showcaseMotionActive = active;
+                if (onScreen) warmShowcaseImages();
+                scheduleShowcaseAdvance();
+            }
+        });
 
         // The carousel screenshots are the heaviest assets on the page, so they
         // wait until the section is about one screen away and then load ahead of
@@ -158,7 +202,6 @@
         }, { rootMargin: '600px 0px', threshold: 0 });
         warmupObserver.observe(container);
 
-        document.addEventListener('visibilitychange', scheduleShowcaseAdvance);
         setShowcase(showcaseOrder[0]);
     }
 
@@ -172,7 +215,7 @@
         commands: initCommandsPage
     };
     const tabDataSources = {
-        docs: { src: 'docs-data.js?v=b48a4aa1', loaded: docsDataLoaded },
+        docs: { src: 'docs-data.js?v=e4e93c29', loaded: docsDataLoaded },
         commands: { src: 'commands-data.js?v=8af64b3a', loaded: commandsDataLoaded }
     };
     const tabBuilds = new Map();
@@ -346,61 +389,6 @@
         });
     });
 
-    const overviewPills = document.querySelectorAll('#overviewCategoryFilters .pill-btn');
-    const moduleSearch = document.getElementById('moduleSearch');
-    const moduleCards = Array.from(document.querySelectorAll('#featuresGrid .module-card'));
-    const moduleResultsSummary = document.getElementById('moduleResultsSummary');
-    const moduleEmptyState = document.getElementById('moduleEmptyState');
-    let activeModuleCategory = 'all';
-
-    function applyModuleFilters() {
-        const query = moduleSearch?.value.trim().toLowerCase() || '';
-        let visibleCount = 0;
-
-        moduleCards.forEach(card => {
-            const categoryMatches = activeModuleCategory === 'all' || card.dataset.category === activeModuleCategory;
-            // Visible copy is authoritative; data-search only adds keywords the card does not spell out.
-            const haystack = `${card.textContent} ${card.dataset.search || ''}`.toLowerCase();
-            const searchMatches = !query || haystack.includes(query);
-            const visible = categoryMatches && searchMatches;
-            card.style.display = visible ? 'flex' : 'none';
-            if (visible) visibleCount += 1;
-        });
-
-        if (moduleResultsSummary) {
-            moduleResultsSummary.textContent = `${visibleCount} module${visibleCount === 1 ? '' : 's'}`;
-        }
-        if (moduleEmptyState) moduleEmptyState.hidden = visibleCount !== 0;
-    }
-
-    overviewPills.forEach(pill => {
-        pill.addEventListener('click', () => {
-            overviewPills.forEach(item => item.classList.remove('active'));
-            pill.classList.add('active');
-            activeModuleCategory = pill.dataset.category || 'all';
-            applyModuleFilters();
-        });
-    });
-
-    moduleSearch?.addEventListener('input', applyModuleFilters);
-
-    // Keep the module-count badge in sync with the grid.
-    applyModuleFilters();
-
-    moduleCards.forEach(card => {
-        const openDoc = () => {
-            const docId = card.dataset.doc;
-            switchTab('docs');
-            if (docId) setTimeout(() => activateDoc(docId), 50);
-        };
-        card.addEventListener('click', event => {
-            // A modified click is a request for the real guide URL in a new tab.
-            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-            event.preventDefault();
-            openDoc();
-        });
-    });
-
     // Hero numbers roll up the first time the stats grid enters the viewport.
     // Non-numeric labels are skipped, so nothing overwrites data set elsewhere,
     // and reduced motion leaves the numbers alone.
@@ -500,8 +488,9 @@
         addTargets('#view-overview .feature-row > *', { direction: index => index % 2 === 0 ? 'left' : 'right', delay: index => index * 85 });
         addTargets('#showcase > div:first-child', { direction: 'down' });
         addTargets('#showcase > .showcase-container', { direction: 'zoom', delay: 100 });
-        addTargets('#features .modules-heading, #features .modules-toolbar', { delay: index => index * 90 });
-        addTargets('#featuresGrid .module-card', { direction: 'zoom', delay: index => (index % 6) * 60 });
+        addTargets('#features .section-head', { delay: 0 });
+        addTargets('#features .feature-index-list', { direction: 'zoom', delay: 80 });
+        addTargets('#features .section-cta-actions', { direction: 'zoom', delay: 120 });
         addTargets('#view-overview .section-cta-banner', { direction: 'zoom', delay: 60 });
         addTargets('#view-docs .docs-page-header, #view-docs #docsCategoryFilters, #view-docs .search-container', { delay: index => index * 70 });
         addTargets('#view-docs .docs-nav', { direction: 'left', delay: 80 });
@@ -1729,7 +1718,7 @@ let ticketStep = 1;
                 if (textElement) textElement.innerHTML = '';
                 
                 actionArea.innerHTML = `
-                    <a href="invite.html" target="_blank" style="background: #5865F2; color: #fff; text-decoration: none; font-weight: 700; padding: 7px 16px; border-radius: 4px; display: inline-flex; align-items: center; gap: 6px; font-size: 0.825rem; box-shadow: 0 2px 8px rgba(88, 101, 242, 0.4);">
+                    <a href="invite.html?ref=ticket-demo" target="_blank" style="background: #5865F2; color: #fff; text-decoration: none; font-weight: 700; padding: 7px 16px; border-radius: 4px; display: inline-flex; align-items: center; gap: 6px; font-size: 0.825rem; box-shadow: 0 2px 8px rgba(88, 101, 242, 0.4);">
                         <i class="ph-fill ph-discord-logo"></i> Invite SeanBot to Your Server
                     </a>
                     <button onclick="resetTicketDemo()" style="background: rgba(255,255,255,0.08); color: #dbdee1; border: 1px solid rgba(255,255,255,0.1); cursor: pointer; font-weight: 700; padding: 7px 14px; border-radius: 4px; display: inline-flex; align-items: center; gap: 6px; font-size: 0.825rem;">
@@ -2037,7 +2026,6 @@ let ticketStep = 1;
         panel.addEventListener('mouseleave', () => { const c = runtime(); if (c) c.setHovered(false); });
         panel.addEventListener('focusin', () => { const c = runtime(); if (c) c.setFocused(true); });
         panel.addEventListener('focusout', () => { const c = runtime(); if (c) c.setFocused(false); });
-        document.addEventListener('visibilitychange', () => { const c = runtime(); if (c) c.resume(); });
     }
 
     function buildCarousel(serverEntries) {
@@ -2089,10 +2077,13 @@ let ticketStep = 1;
 
         let activeIndex = 0;
         let timer = null;
-        let visible = false;
+        let remaining = SLIDE_INTERVAL;
+        let startedAt = 0;
+        let motionActive = false;
         let hovered = false;
         let focused = false;
         let scrollFrame = null;
+        let progressFrame = null;
 
         function prefersReducedMotion() {
             return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -2103,7 +2094,26 @@ let ticketStep = 1;
             return track.scrollWidth <= track.clientWidth + 1;
         }
 
+        function clearProgressFrame() {
+            if (progressFrame) {
+                window.cancelAnimationFrame(progressFrame);
+                progressFrame = null;
+            }
+        }
+
+        // A slide change starts a fresh countdown; pausing keeps the remaining
+        // time and freezes the front slide's progress bar where it stands.
+        function resetCountdown() {
+            window.clearTimeout(timer);
+            timer = null;
+            clearProgressFrame();
+            remaining = SLIDE_INTERVAL;
+            startedAt = 0;
+            slides.forEach(slide => slide.classList.remove('is-running'));
+        }
+
         function setActive(index) {
+            if (index !== activeIndex) resetCountdown();
             activeIndex = index;
             slides.forEach((slide, position) => {
                 const current = position === index;
@@ -2150,16 +2160,42 @@ let ticketStep = 1;
             schedule();
         }
 
-        // The countdown bar is dropped and re-added a frame later so it replays from
-        // zero, and only while the row is on screen, unhovered and unfocused.
+        // The countdown runs while the row is on screen, unhovered and unfocused.
+        // Pausing keeps the remaining time and leaves .is-running on the front
+        // slide so the bar resumes from its frozen position instead of zero.
         function schedule() {
-            window.clearTimeout(timer);
-            slides.forEach(slide => slide.classList.remove('is-running'));
-            const running = visible && !hovered && !focused && !document.hidden && slides.length > 1;
-            if (!running) return;
+            const running = motionActive && !hovered && !focused && slides.length > 1;
             const front = slides[activeIndex];
-            window.requestAnimationFrame(() => front.classList.add('is-running'));
-            timer = window.setTimeout(() => goTo(activeIndex + 1), SLIDE_INTERVAL);
+            if (!running) {
+                if (timer !== null) {
+                    window.clearTimeout(timer);
+                    timer = null;
+                    remaining = Math.max(0, remaining - (Date.now() - startedAt));
+                    startedAt = 0;
+                }
+                clearProgressFrame();
+                panel.classList.add('server-countdown-paused');
+                return;
+            }
+
+            panel.classList.remove('server-countdown-paused');
+            if (timer !== null) return;
+
+            if (!front.classList.contains('is-running')) {
+                const frontIndex = activeIndex;
+                progressFrame = window.requestAnimationFrame(() => {
+                    progressFrame = null;
+                    if (activeIndex !== frontIndex) return;
+                    if (!motionActive || hovered || focused || slides.length <= 1) return;
+                    slides[frontIndex].classList.add('is-running');
+                });
+            }
+            startedAt = Date.now();
+            timer = window.setTimeout(() => {
+                timer = null;
+                startedAt = 0;
+                goTo(activeIndex + 1);
+            }, Math.max(0, remaining));
         }
 
         // A swipe or drag is the reader's own move, so the dots follow the track.
@@ -2175,11 +2211,14 @@ let ticketStep = 1;
             });
         }
 
-        const observer = new IntersectionObserver(entries => {
-            visible = entries.some(entry => entry.isIntersecting);
-            schedule();
-        }, { threshold: 0.4 });
-        observer.observe(track);
+        const motionGate = observeMotion(panel, {
+            threshold: 0.4,
+            pausedClass: 'server-motion-paused',
+            onChange(active) {
+                motionActive = active;
+                schedule();
+            }
+        });
 
         wireCarouselOnce();
         section.hidden = false;
@@ -2201,13 +2240,16 @@ let ticketStep = 1;
             // belongs to whatever it landed on, such as the invite link.
             pick(index) { if (index !== activeIndex) goTo(index); },
             handleScroll,
-            resume: schedule,
             setHovered(value) { hovered = value; schedule(); },
             setFocused(value) { focused = value; schedule(); },
             destroy() {
                 window.clearTimeout(timer);
+                timer = null;
+                clearProgressFrame();
                 if (scrollFrame) window.cancelAnimationFrame(scrollFrame);
-                observer.disconnect();
+                slides.forEach(slide => slide.classList.remove('is-running'));
+                panel.classList.remove('server-countdown-paused');
+                motionGate.destroy();
             }
         };
     }
@@ -2261,24 +2303,10 @@ let ticketStep = 1;
         return new Promise(resolve => window.setTimeout(resolve, ms));
     }
 
-    // True when the page is being served off a developer's machine rather than
-    // from the site's own origin.
-    function isLocalPreview() {
-        const host = window.location.hostname;
-        return host === 'localhost' || host === '127.0.0.1' || host === '::1' || host === '';
-    }
-
-    // Local previews cannot fetch the list because dashboard CORS allows only the live origin.
     function buildLoadFailure() {
         const wrap = document.createElement('p');
         wrap.className = 'server-load-failure';
-        let message = 'The community list could not be loaded right now. ';
-        if (isLocalPreview()) {
-            message += 'A local preview is refused by the dashboard, which only answers its own '
-                + 'origin (sean.bot.nu). Paste a response from /api/public/servers into '
-                + 'servers-data.js to preview the grid here. ';
-        }
-        wrap.appendChild(document.createTextNode(message));
+        wrap.appendChild(document.createTextNode('The community list could not be loaded right now. '));
         const retry = document.createElement('button');
         retry.type = 'button';
         retry.className = 'server-load-retry';
@@ -2407,4 +2435,11 @@ let ticketStep = 1;
     } else {
         renderComparisonPrices();
     }
+})();
+
+// Pause persona illustration motion while the grid is off screen or the tab
+// is hidden, using the same gate as the showcase and community carousel.
+(function () {
+    const grid = document.querySelector('.persona-grid');
+    if (grid) observeMotion(grid, { pausedClass: 'persona-motion-paused' });
 })();

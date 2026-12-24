@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeanBot Permissions &amp; Data Retention</title>
+    <meta name="description" content="Plain-language list of the Discord permissions SeanBot asks for and how long the bot keeps different kinds of data.">
+    <link rel="canonical" href="https://sean.bot.nu/transparency.html">
+    <meta name="theme-color" content="#09090b">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SeanBot">
+    <meta property="og:title" content="SeanBot Permissions &amp; Data Retention">
+    <meta property="og:description" content="The Discord permissions SeanBot asks for and how long the bot keeps different kinds of data.">
+    <meta property="og:url" content="https://sean.bot.nu/transparency.html">
+    <meta property="og:image" content="https://sean.bot.nu/assets/og-image.png?v=5e48fb45">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SeanBot Permissions &amp; Data Retention">
+    <meta name="twitter:description" content="The Discord permissions SeanBot asks for and how long the bot keeps different kinds of data.">
+    <meta name="twitter:image" content="https://sean.bot.nu/assets/og-image.png?v=5e48fb45">
+
+    <link rel="icon" href="/favicon.svg?v=852f4d1d" type="image/svg+xml">
+    <link rel="icon" href="/favicon.ico?v=75682510" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=5a7207b6">
+
+    <!-- Self-hosted Inter: no font CDN sees a visitor. Rules live in global.css. -->
+    <link rel="preload" href="assets/fonts/inter-latin.woff2?v=3100e775" as="font" type="font/woff2" crossorigin>
+
+    <!-- Phosphor icons: only the weights this site uses (skips thin/light) -->
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
+
+    <script src="theme-init.js?v=b1713db3"></script>
+    <link rel="stylesheet" href="global.css?v=26178796">
+    <link rel="stylesheet" href="brand.css?v=d8de8e56">
+    <script src="layout.js?v=20df8546" defer></script>
+    <style>
+        .transparency-table-wrap {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            overflow-x: auto;
+            margin: 16px 0 24px;
+        }
+        .transparency-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            min-width: 660px;
+        }
+        .transparency-table th,
+        .transparency-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+            vertical-align: top;
+            line-height: 1.55;
+        }
+        .transparency-table tr:last-child th,
+        .transparency-table tr:last-child td {
+            border-bottom: none;
+        }
+        .transparency-table th {
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+        .transparency-table td:first-child {
+            width: 32%;
+            color: #fff;
+            font-weight: 700;
+        }
+        .transparency-table td:first-child code {
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+
+<body data-nav="none" data-title="Permissions & Data">
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <nav class="sidebar" id="sidebar" aria-label="Primary navigation">
+        <div class="brand">
+            <div class="brand-mark">
+                <i class="ph-fill ph-paw-print"></i>
+                <span>SeanBot<span class="brand-mark-dot">.</span></span>
+            </div>
+            <button class="hamburger" id="closeSidebarBtn" aria-label="Close navigation"><i class="ph ph-x"></i></button>
+        </div>
+        <div class="sidebar-menu-label">Menu</div>
+        <a href="index.html" class="nav-link"><i class="ph ph-house"></i><span>Overview</span></a>
+        <a href="features.html" class="nav-link"><i class="ph ph-stack"></i><span>Features</span></a>
+        <a href="status.html" class="nav-link"><i class="ph ph-activity"></i><span>Status</span></a>
+        <a href="setup.html" class="nav-link"><i class="ph ph-rocket-launch"></i><span>Setup</span></a>
+        <a href="docs.html" class="nav-link"><i class="ph ph-book-open"></i><span>Documentation</span></a>
+        <a href="commands.html" class="nav-link"><i class="ph ph-terminal-window"></i><span>Commands</span></a>
+    </nav>
+
+    <div class="content-wrapper">
+        <header class="top-header">
+            <div class="top-header-leading">
+                <button class="hamburger" id="openSidebarBtn" aria-label="Open navigation"><i class="ph ph-list"></i></button>
+                <div class="breadcrumbs">
+                    <a href="index.html" class="breadcrumb-item"><i class="ph-fill ph-paw-print breadcrumb-icon"></i><span class="breadcrumb-brand-text">SeanBot.</span></a>
+                    <i class="ph ph-caret-right breadcrumb-separator"></i>
+                    <span class="breadcrumb-item active">Permissions &amp; Data</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="dropdown-toggle" id="themeToggle" title="Change theme accent">
+                    <div class="active-display"></div><i class="ph ph-caret-down"></i>
+                    <div class="dropdown-menu-content">
+                        <div class="theme-menu-caption">Theme Accent</div>
+                        <div class="color-grid" id="colorGrid">
+                            <div class="accent-dot accent-dot--gold" data-accent="gold" title="Gold"></div>
+                            <div class="accent-dot accent-dot--amber" data-accent="amber" title="Amber"></div>
+                            <div class="accent-dot accent-dot--orange" data-accent="orange" title="Orange"></div>
+                            <div class="accent-dot accent-dot--rose" data-accent="rose" title="Rose"></div>
+                            <div class="accent-dot accent-dot--pink" data-accent="pink" title="Pink"></div>
+                            <div class="accent-dot accent-dot--purple" data-accent="purple" title="Purple"></div>
+                            <div class="accent-dot accent-dot--blurple" data-accent="blurple" title="Blurple"></div>
+                            <div class="accent-dot accent-dot--indigo" data-accent="indigo" title="Indigo"></div>
+                            <div class="accent-dot accent-dot--blue" data-accent="blue" title="Blue"></div>
+                            <div class="accent-dot accent-dot--cyan" data-accent="cyan" title="Cyan"></div>
+                            <div class="accent-dot accent-dot--teal" data-accent="teal" title="Teal"></div>
+                            <div class="accent-dot accent-dot--emerald" data-accent="emerald" title="Emerald"></div>
+                            <div class="accent-dot accent-dot--green" data-accent="green" title="Green"></div>
+                            <div class="accent-dot accent-dot--lime" data-accent="lime" title="Lime"></div>
+                        </div>
+                        <div class="theme-menu-subtitle">Palette</div>
+                        <div class="palette-options" role="radiogroup" aria-label="Theme palette">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="content auto-fade-in">
+        <div class="glass-card">
+
+            <h1 class="tos-title"><i class="ph-duotone ph-shield-check page-heading-icon" aria-hidden="true"></i>Permissions &amp; Data Retention</h1>
+            <div class="tos-date">Last Updated: 24. December 2026</div>
+
+            <div class="tos-section">
+                <p class="tos-muted">SeanBot asks for Discord permissions only where a feature needs them, and keeps data for a limited time. This page lists the permissions SeanBot requests and the retention limits for the main kinds of stored data. The <a href="tos.html">Terms of Service &amp; Privacy Policy</a> is the formal document; if this page and the policy disagree, the policy controls.</p>
+            </div>
+
+            <div class="tos-section">
+                <div class="tos-callout">
+                    <p class="tos-callout-title">Short version</p>
+                    <ul class="tos-callout-list">
+                        <li>SeanBot does not ask for Administrator. It asks for the specific permissions in the table under "Permissions".</li>
+                        <li>Features work from data inside the server that enabled them. SeanBot does not sell data, run ads, or build cross-server profiles.</li>
+                        <li>DMs sent to the bot are kept for up to 5 days.</li>
+                        <li>Anti-raid enforcement and quarantine records are kept for 90 days.</li>
+                        <li>The dashboard and this site use a small, fixed set of browser storage covered in the <a href="cookies.html">Cookie Policy</a>.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tos-section tos-section--spaced">
+                <h2>1. Permissions</h2>
+                <p>SeanBot requests the permissions in the table after this paragraph so it can run the features a server turns on. Granting a permission does not turn a feature on; server staff choose modules and channels in the dashboard. Discord still enforces role order and channel overrides, so SeanBot can only act on roles, members, and channels below its own access.</p>
+
+                <div class="transparency-table-wrap">
+                    <table class="transparency-table" aria-label="Discord permissions SeanBot requests">
+                        <thead>
+                            <tr>
+                                <th scope="col">Discord permission</th>
+                                <th scope="col">What SeanBot uses it for</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>View Channels, Read Message History</td>
+                                <td>See the channels and recent messages a feature needs, such as logging, auto-pin, tickets, moderation, and starboard.</td>
+                            </tr>
+                            <tr>
+                                <td>Send Messages, Send Messages in Threads, Create Public Threads, Create Private Threads</td>
+                                <td>Post replies, panels, logs, polls, events, and tickets, and open threads where a feature uses them.</td>
+                            </tr>
+                            <tr>
+                                <td>Embed Links, Attach Files, Add Reactions, Use External Emojis, Use Application Commands</td>
+                                <td>Send embeds and files, add reactions to menus, show custom emojis, and accept slash and context commands.</td>
+                            </tr>
+                            <tr>
+                                <td>Mention Everyone</td>
+                                <td>Ping @everyone or @here only when a command or event asks for that mention.</td>
+                            </tr>
+                            <tr>
+                                <td>Manage Messages, Manage Threads</td>
+                                <td>Delete, pin, and clean up messages, move or archive threads, and run moderation tools.</td>
+                            </tr>
+                            <tr>
+                                <td>Manage Channels, Manage Roles, Manage Nicknames</td>
+                                <td>Create and clean up temporary voice channels, lock channels, apply role groups, change nicknames when asked, and undo dangerous permission changes.</td>
+                            </tr>
+                            <tr>
+                                <td>Manage Webhooks</td>
+                                <td>Post logs or scheduled embeds through webhooks where a feature uses them.</td>
+                            </tr>
+                            <tr>
+                                <td>Manage Server</td>
+                                <td>Save module settings, invite tracking, and logging setup.</td>
+                            </tr>
+                            <tr>
+                                <td>View Audit Log</td>
+                                <td>Read moderation reasons and server changes that Discord records in the audit log.</td>
+                            </tr>
+                            <tr>
+                                <td>Create Invite</td>
+                                <td>Create invite links for invite tracking and staff tools.</td>
+                            </tr>
+                            <tr>
+                                <td>Create Expressions, Manage Expressions</td>
+                                <td>Approve emoji suggestions and run emoji lock features.</td>
+                            </tr>
+                            <tr>
+                                <td>Kick Members, Ban Members, Moderate Members</td>
+                                <td>Kick, ban, and time out members through moderation commands and automatic protection.</td>
+                            </tr>
+                            <tr>
+                                <td>Move Members, Connect</td>
+                                <td>Move members between voice channels for temporary channels and events. SeanBot does not listen to, record, or transcribe voice audio.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>SeanBot also leaves out Administrator, TTS, event, sticker, and server insight permissions. A server can remove or reduce permissions at any time, and features that need a missing permission will say so.</p>
+            </div>
+
+            <div class="tos-section tos-section--spaced">
+                <h2>2. Data retention</h2>
+                <p>Retention depends on the feature and what the server enabled. If a server never turns on a feature, SeanBot does not collect the data that feature needs. Removing the bot stops new collection; it does not erase existing data automatically.</p>
+
+                <div class="transparency-table-wrap">
+                    <table class="transparency-table" aria-label="SeanBot data retention limits">
+                        <thead>
+                            <tr>
+                                <th scope="col">Data</th>
+                                <th scope="col">How long it is kept</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Server settings and module setup</td>
+                                <td>Kept while SeanBot is in the server. Some records can remain briefly after removal so moderation or ticket history stays usable. Ask us to delete server data sooner.</td>
+                            </tr>
+                            <tr>
+                                <td>What you submit to features</td>
+                                <td>Timezones, event and poll signups, tickets, reports, appeals, warnings, and Wizard101 profiles stay with the server and feature they belong to until server staff or a valid deletion request removes them. Warnings can also expire when server staff set an expiry.</td>
+                            </tr>
+                            <tr>
+                                <td>Direct messages to SeanBot</td>
+                                <td>Up to 5 days. SeanBot posts a notice when it starts keeping DM text, and the stored copy is removed automatically after 5 days. Commands and attachments are not archived.</td>
+                            </tr>
+                            <tr>
+                                <td>Deleted or edited message snapshots</td>
+                                <td>Up to 72 hours. Kept only where a server enables message-delete or edit logging and snapshot storage is allowed. A snapshot holds a truncated copy of message text, embed titles or descriptions, attachment links, and mention counts. It is removed after the log is sent or when 72 hours pass.</td>
+                            </tr>
+                            <tr>
+                                <td>Archived log attachments</td>
+                                <td>30 days by default. When a server has deletion-log archiving enabled, copies of files from deleted log posts are removed after 30 days. A deployment can set a different limit between 1 and 365 days.</td>
+                            </tr>
+                            <tr>
+                                <td>Anti-raid enforcement and quarantine records</td>
+                                <td>90 days. Enforcement cases and quarantine session records are cleaned up after 90 days.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="tos-section tos-section--spaced">
+                <h2>3. Your choices</h2>
+                <p>Server staff control which modules are on, which channels and roles SeanBot can reach, and where logs go. A server can stop new collection by removing the bot. Removing the bot does not delete data that is already stored.</p>
+                <p>To ask for a copy of your data, a correction, or deletion, contact us by Discord DM at <strong class="tos-accent">@energetic_starfish_67605</strong>. We may ask you to verify that you control the Discord account first. The full list of privacy rights and legal exceptions is in section 2.3 of the <a href="tos.html">Terms of Service &amp; Privacy Policy</a>.</p>
+                <p>Questions about browser storage or the dashboard session cookie are answered in the <a href="cookies.html">Cookie Policy</a>.</p>
+            </div>
+
+        </div>
+
+        <footer class="page-footer">
+            <div>&copy; 2026 SeanBot. All rights reserved.</div>
+            <div class="page-footer-links">
+                <a href="transparency.html">Permissions &amp; Data</a>
+                <a href="tos.html">Terms &amp; Privacy</a>
+                <a href="cookies.html">Cookie Policy</a>
+                <a href="index.html"><i class="ph ph-arrow-left"></i> Back to Home</a>
+            </div>
+        </footer>
+    </div>
+
+</body>
+</html>

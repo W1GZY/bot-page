@@ -37,7 +37,7 @@
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
     <link rel="stylesheet" href="global.css?v=26178796">
     <link rel="stylesheet" href="brand.css?v=d8de8e56">
-    <link rel="stylesheet" href="docs.css?v=7985cca9">
+    <link rel="stylesheet" href="docs.css?v=10364b27">
     <script src="layout.js?v=20df8546" defer></script>
 </head>
 <body data-nav="none" data-title="Features">
@@ -104,17 +104,26 @@
                 <p class="docs-page-subtitle">Every module, all in one bot. There is no trial or premium. Most modules start switched on, and you set the rules from the dashboard.</p>
             </div>
 
-<nav class="cat-nav" aria-label="Feature categories">
-  <a class="cat-link" href="#cat-security"><i class="ph ph-shield-check" aria-hidden="true"></i> Moderation & Safety</a>
-  <a class="cat-link" href="#cat-community"><i class="ph ph-users-three" aria-hidden="true"></i> Community & Events</a>
-  <a class="cat-link" href="#cat-w101"><i class="ph ph-magic-wand" aria-hidden="true"></i> Wizard101</a>
-  <a class="cat-link" href="#cat-utility"><i class="ph ph-gear-six" aria-hidden="true"></i> Utilities & Automation</a>
-</nav>
+<div class="modules-toolbar feature-catalog-toolbar">
+  <label class="module-search" for="moduleSearch">
+    <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+    <input id="moduleSearch" type="search" placeholder="Search modules..." autocomplete="off">
+  </label>
+  <div class="filter-pills" id="featuresCategoryFilters" aria-label="Filter modules">
+    <button class="pill-btn active" type="button" data-category="all">All</button>
+    <button class="pill-btn" type="button" data-category="w101">Wizard101</button>
+    <button class="pill-btn" type="button" data-category="security">Moderation &amp; Safety</button>
+    <button class="pill-btn" type="button" data-category="community">Community &amp; Events</button>
+    <button class="pill-btn" type="button" data-category="utility">Utilities &amp; Automation</button>
+  </div>
+  <span class="module-count-badge" id="moduleResultsSummary" aria-live="polite">Loading...</span>
+</div>
 
+<!-- module-catalog:start -->
 <section class="feature-cat" id="cat-security">
-  <h2><i class="ph ph-shield-check" aria-hidden="true"></i> Moderation & Safety</h2>
+  <h2><i class="ph ph-shield-check" aria-hidden="true"></i> Moderation &amp; Safety</h2>
   <div class="feature-cat-grid">
-    <a class="feature-card feature-cat-card" href="docs.html#antiraid">
+    <a class="feature-card feature-cat-card" id="feature-server-risk-score" data-category="security" data-doc="antiraid" data-search="server risk score moderation &amp; safety watch active risk heat, adjust channel thresholds, and tune trusted-role sensitivity from the dashboard. anti-nuke anti nuke" href="docs.html#antiraid">
       <span class="feature-icon"><i class="ph-duotone ph-gauge" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Server Risk Score</h3>
@@ -122,7 +131,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#antiraid">
+    <a class="feature-card feature-cat-card" id="feature-anti-raid" data-category="security" data-doc="antiraid" data-search="anti-raid moderation &amp; safety protect your server with zero-delay webhook scanning, automated raid detection, invite-link sweeps, and instant emergency channel locks." href="docs.html#antiraid">
       <span class="feature-icon"><i class="ph-duotone ph-shield-check" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Anti-Raid</h3>
@@ -130,7 +139,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#staff_tools">
+    <a class="feature-card feature-cat-card" id="feature-appeals-suggestions" data-category="security" data-doc="staff_tools" data-search="appeals &amp; suggestions moderation &amp; safety review ban appeals and community suggestions from dedicated dashboard pages, with staff logs and server access controls." href="docs.html#staff_tools">
       <span class="feature-icon"><i class="ph-duotone ph-chat-teardrop-text" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Appeals &amp; Suggestions</h3>
@@ -138,7 +147,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#logging">
+    <a class="feature-card feature-cat-card" id="feature-audit-logs-quarantine" data-category="security" data-doc="logging" data-search="audit logs &amp; quarantine moderation &amp; safety track deleted messages, message edits, member joins and leaves, role changes, and isolate untrusted accounts using member quarantine. jails jail" href="docs.html#logging">
       <span class="feature-icon"><i class="ph-duotone ph-notebook" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Audit Logs &amp; Quarantine</h3>
@@ -146,7 +155,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#ban_relay">
+    <a class="feature-card feature-cat-card" id="feature-ban-relay-mod-feed" data-category="security" data-doc="ban_relay" data-search="ban relay &amp; mod feed ban relay mod feed ban_relay moderation &amp; safety dm appeal instructions to members banned by another bot and keep third-party kicks and timeouts in one feed. audit log" href="docs.html#ban_relay">
       <span class="feature-icon"><i class="ph-duotone ph-paper-plane-tilt" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Ban Relay &amp; Mod Feed</h3>
@@ -154,7 +163,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#global_enforcement">
+    <a class="feature-card feature-cat-card" id="feature-global-enforcement" data-category="security" data-doc="global_enforcement" data-search="global enforcement global_enforcement moderation &amp; safety apply one timeout, kick or ban across every server you manage, with each server recording its own result." href="docs.html#global_enforcement">
       <span class="feature-icon"><i class="ph-duotone ph-globe-hemisphere-west" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Global Enforcement</h3>
@@ -162,7 +171,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#honeypot">
+    <a class="feature-card feature-cat-card" id="feature-honeypot" data-category="security" data-doc="honeypot" data-search="honeypot trap channel scam bots decoy security moderation &amp; safety quarantine timeout kick ban" href="docs.html#honeypot">
       <span class="feature-icon"><i class="ph-duotone ph-magnet" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Honeypot</h3>
@@ -170,7 +179,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#invites">
+    <a class="feature-card feature-cat-card" id="feature-invite-links" data-category="security" data-doc="invites" data-search="invite links moderation &amp; safety create tracked invites with per-invite reward roles, welcome perks, join analytics, expiry alerts, and join-spike protection." href="docs.html#invites">
       <span class="feature-icon"><i class="ph-duotone ph-link-simple" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Invite Links</h3>
@@ -178,7 +187,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#moderation">
+    <a class="feature-card feature-cat-card" id="feature-moderation" data-category="security" data-doc="moderation" data-search="moderation moderation &amp; safety execute kicks, bans, unbans, softbans, timeouts, nickname edits, and channel locks with automatic logging and moderator action records." href="docs.html#moderation">
       <span class="feature-icon"><i class="ph-duotone ph-gavel" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Moderation</h3>
@@ -186,7 +195,15 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#reports">
+    <a class="feature-card feature-cat-card" id="feature-vote-mutes" data-category="security" data-doc="votemute" data-search="vote mutes moderation &amp; safety let the server vote to time a member out, with a quorum floor, vote window, cooldown, role lists and an escalation ladder. votemute" href="docs.html#votemute">
+      <span class="feature-icon"><i class="ph-duotone ph-hammer" aria-hidden="true"></i></span>
+      <span class="feature-cat-body">
+        <h3 class="feature-title">Vote Mutes</h3>
+        <p class="feature-desc">Members sign a vote card to time a member out. The threshold, vote window, cooldown and escalation ladder are all yours to set.</p>
+      </span>
+      <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
+    </a>
+    <a class="feature-card feature-cat-card" id="feature-public-reports" data-category="security" data-doc="reports" data-search="public reports moderation &amp; safety give trusted community members a structured way to review reports and help make responsible decisions." href="docs.html#reports">
       <span class="feature-icon"><i class="ph-duotone ph-users-three" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Public Reports</h3>
@@ -194,7 +211,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#reports">
+    <a class="feature-card feature-cat-card" id="feature-member-reports" data-category="security" data-doc="reports" data-search="member reports moderation &amp; safety let users report members or messages through a clear workflow that gives staff the context they need. report" href="docs.html#reports">
       <span class="feature-icon"><i class="ph-duotone ph-warning-octagon" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Member Reports</h3>
@@ -202,7 +219,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#logging">
+    <a class="feature-card feature-cat-card" id="feature-server-logs" data-category="security" data-doc="logging" data-search="server logs viewer server logs server_logs moderation &amp; safety read a dated, searchable archive of everything the bot logged, without scrolling back through discord. audit logs" href="docs.html#logging">
       <span class="feature-icon"><i class="ph-duotone ph-activity" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Server Logs</h3>
@@ -210,7 +227,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#loa">
+    <a class="feature-card feature-cat-card" id="feature-staff-leave-of-absence" data-category="security" data-doc="loa" data-search="staff leave of absence moderation &amp; safety manage moderator and staff leave requests with interactive approval forms, active loa status tracking, and welcome-back role restores. loa" href="docs.html#loa">
       <span class="feature-icon"><i class="ph-duotone ph-calendar-x" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Staff Leave of Absence</h3>
@@ -218,7 +235,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#verification">
+    <a class="feature-card feature-cat-card" id="feature-verification" data-category="security" data-doc="verification" data-search="verification verify captcha button question picture code new members fresh accounts avatar moderation &amp; safety" href="docs.html#verification">
       <span class="feature-icon"><i class="ph-duotone ph-seal-check" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Verification</h3>
@@ -226,13 +243,21 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
+    <a class="feature-card feature-cat-card" id="feature-permission-audit" data-category="security" data-doc="config_tools" data-search="permission audit permission_audit moderation &amp; safety see who holds administrator, what everyone grants and which roles sit above the bot, with two safe fixes." href="docs.html#config_tools">
+      <span class="feature-icon"><i class="ph-duotone ph-shield-warning" aria-hidden="true"></i></span>
+      <span class="feature-cat-body">
+        <h3 class="feature-title">Permission Audit</h3>
+        <p class="feature-desc">Reports who holds Administrator directly or through a role, what @everyone grants and which roles sit out of reach. The two fixes it can make both preview first.</p>
+      </span>
+      <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
+    </a>
   </div>
 </section>
 
 <section class="feature-cat" id="cat-community">
-  <h2><i class="ph ph-users-three" aria-hidden="true"></i> Community & Events</h2>
+  <h2><i class="ph ph-users-three" aria-hidden="true"></i> Community &amp; Events</h2>
   <div class="feature-cat-grid">
-    <a class="feature-card feature-cat-card" href="docs.html#applications">
+    <a class="feature-card feature-cat-card" id="feature-applications" data-category="community" data-doc="applications" data-search="applications community &amp; events run several application forms side by side, each with its own apply panel and questions, and review every submission in one queue with approve and deny decisions. apply staff event host" href="docs.html#applications">
       <span class="feature-icon"><i class="ph-duotone ph-clipboard-text" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Applications</h3>
@@ -240,7 +265,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#birthdays">
+    <a class="feature-card feature-cat-card" id="feature-birthdays" data-category="community" data-doc="birthdays" data-search="birthdays community &amp; events members save their month and day, and one post a day celebrates everyone whose birthday it is. cake" href="docs.html#birthdays">
       <span class="feature-icon"><i class="ph-duotone ph-cake" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Birthdays</h3>
@@ -248,7 +273,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#introductions">
+    <a class="feature-card feature-cat-card" id="feature-introductions" data-category="community" data-doc="introductions" data-search="introductions community &amp; events every top-level hello in the intro channel gets its own thread and a short staff checklist." href="docs.html#introductions">
       <span class="feature-icon"><i class="ph-duotone ph-hand-waving" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Introductions</h3>
@@ -256,7 +281,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#kudos">
+    <a class="feature-card feature-cat-card" id="feature-kudos" data-category="community" data-doc="kudos" data-search="kudos community &amp; events members thank each other with a small daily limit and a leaderboard, without storing message text." href="docs.html#kudos">
       <span class="feature-icon"><i class="ph-duotone ph-star" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Kudos</h3>
@@ -264,7 +289,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#selfroles">
+    <a class="feature-card feature-cat-card" id="feature-self-role-menus" data-category="community" data-doc="selfroles" data-search="self roles selfroles community &amp; events reaction menus that let members claim and drop their own roles, without a moderator in the loop." href="docs.html#selfroles">
       <span class="feature-icon"><i class="ph-duotone ph-mask-happy" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Self-Role Menus</h3>
@@ -272,7 +297,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#raidpolls">
+    <a class="feature-card feature-cat-card" id="feature-sign-up-polls" data-category="community" data-doc="raidpolls" data-search="sign-up polls community &amp; events build signup polls for game events, rosters, sign-ups, and votes for any game or activity, with slots added one at a time, caps, waitlists, automatic promotion notices, one-tap sign-up in each member&#x27;s own timezone, flexible schedule formats, and optional banner art. advanced" href="docs.html#raidpolls">
       <span class="feature-icon"><i class="ph-duotone ph-chart-pie-slice" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Sign-up Polls</h3>
@@ -280,7 +305,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#autopin">
+    <a class="feature-card feature-cat-card" id="feature-auto-pin" data-category="community" data-doc="autopin" data-search="auto-pin &amp; sticky messages community &amp; events auto-pin channel announcements when vote thresholds are met and keep active sticky messages at the bottom of busy chat channels." href="docs.html#autopin">
       <span class="feature-icon"><i class="ph-duotone ph-push-pin" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Auto-Pin</h3>
@@ -288,7 +313,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#sticky_messages">
+    <a class="feature-card feature-cat-card" id="feature-sticky-messages" data-category="community" data-doc="sticky_messages" data-search="auto-pin &amp; sticky messages community &amp; events auto-pin channel announcements when vote thresholds are met and keep active sticky messages at the bottom of busy chat channels." href="docs.html#sticky_messages">
       <span class="feature-icon"><i class="ph-duotone ph-push-pin-simple" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Sticky Messages</h3>
@@ -296,7 +321,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#fun">
+    <a class="feature-card feature-cat-card" id="feature-cat-facts" data-category="community" data-doc="fun" data-search="cat facts community &amp; events serve random cat facts on demand. this module is mandatory for every server - no exceptions." href="docs.html#fun">
       <span class="feature-icon"><i class="ph-duotone ph-cat" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Cat Facts</h3>
@@ -304,7 +329,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#federation">
+    <a class="feature-card feature-cat-card" id="feature-federation" data-category="community" data-doc="federation" data-search="federation community &amp; events connect allied servers and communicate across approved channels without constantly switching communities." href="docs.html#federation">
       <span class="feature-icon"><i class="ph-duotone ph-globe-hemisphere-west" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Federation</h3>
@@ -312,7 +337,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#giveaways">
+    <a class="feature-card feature-cat-card" id="feature-giveaways" data-category="community" data-doc="giveaways" data-search="giveaways giveaway entries winners rerolls reminders archive summary requirements community &amp; events" href="docs.html#giveaways">
       <span class="feature-icon"><i class="ph-duotone ph-gift" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Giveaways</h3>
@@ -320,7 +345,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#events">
+    <a class="feature-card feature-cat-card" id="feature-live-event-countdowns" data-category="community" data-doc="events" data-search="live event countdowns community &amp; events run self-updating countdown channels for game updates, tournaments, raid sign-ups, and server events." href="docs.html#events">
       <span class="feature-icon"><i class="ph-duotone ph-hourglass-medium" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Live Event Countdowns</h3>
@@ -328,7 +353,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#fun">
+    <a class="feature-card feature-cat-card" id="feature-quote-maker" data-category="community" data-doc="fun" data-search="quote maker community &amp; events turn memorable discord messages into shareable quote cards for your community&#x27;s amusement." href="docs.html#fun">
       <span class="feature-icon"><i class="ph-duotone ph-quotes" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Quote Maker</h3>
@@ -336,7 +361,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#raids">
+    <a class="feature-card feature-cat-card" id="feature-raid-event-organizer" data-category="community" data-doc="raids" data-search="raid &amp; event organizer community &amp; events schedule community raids and events, post a raid or gold key signup sheet with the roles grouped, and keep the finished roster." href="docs.html#raids">
       <span class="feature-icon"><i class="ph-duotone ph-calendar-plus" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Raid &amp; Event Organizer</h3>
@@ -344,7 +369,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#reaction_pings">
+    <a class="feature-card feature-cat-card" id="feature-reaction-roles-pings" data-category="community" data-doc="reaction_pings" data-search="reaction roles &amp; pings community &amp; events let members pick roles from clear button or reaction panels that are easy for staff to publish and members to use." href="docs.html#reaction_pings">
       <span class="feature-icon"><i class="ph-duotone ph-hand-tap" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Reaction Roles &amp; Pings</h3>
@@ -352,7 +377,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#raidpolls">
+    <a class="feature-card feature-cat-card" id="feature-simple-polls" data-category="community" data-doc="raidpolls" data-search="simple polls community &amp; events create quick, easy-to-use polls when you just need a straightforward community vote." href="docs.html#raidpolls">
       <span class="feature-icon"><i class="ph-duotone ph-check-square-offset" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Simple Polls</h3>
@@ -360,7 +385,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#fun">
+    <a class="feature-card feature-cat-card" id="feature-slap" data-category="community" data-doc="fun" data-search="slap community &amp; events slap users who do not behave, but be careful, because they may slap back." href="docs.html#fun">
       <span class="feature-icon"><i class="ph-duotone ph-hand" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Slap</h3>
@@ -368,7 +393,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#starboard">
+    <a class="feature-card feature-cat-card" id="feature-starboard" data-category="community" data-doc="starboard" data-search="starboard community &amp; events build a fully customizable starboard with flexible thresholds, channels, reactions, and no artificial limits." href="docs.html#starboard">
       <span class="feature-icon"><i class="ph-duotone ph-star" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Starboard</h3>
@@ -376,7 +401,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#temp_vc">
+    <a class="feature-card feature-cat-card" id="feature-temporary-voice-channels" data-category="community" data-doc="temp_vc" data-search="temporary voice channels community &amp; events let members create and manage temporary voice channels with their own names, limits, and permissions. vc" href="docs.html#temp_vc">
       <span class="feature-icon"><i class="ph-duotone ph-speaker-high" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Temporary Voice Channels</h3>
@@ -384,15 +409,15 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#tickets">
+    <a class="feature-card feature-cat-card" id="feature-ticket-system" data-category="community" data-doc="tickets" data-search="ticket system community &amp; events run a customizable ticket panel with private channels, staff controls, transcripts, and organized support flows." href="docs.html#tickets">
       <span class="feature-icon"><i class="ph-duotone ph-ticket" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Ticket System</h3>
-        <p class="feature-desc">A panel opens a ticket channel with access controlled by its privacy settings and the server's support roles. Staff can claim it, tag it, add notes and close it; transcripts can be generated and stored when configured.</p>
+        <p class="feature-desc">A panel opens a ticket channel with access controlled by its privacy settings and the server&#x27;s support roles. Staff can claim it, tag it, add notes and close it; transcripts can be generated and stored when configured.</p>
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#timeping">
+    <a class="feature-card feature-cat-card" id="feature-event-reminders" data-category="community" data-doc="timeping" data-search="event reminders community &amp; events create event reminders, timezone-safe timestamps, and reaction sign-ups so everyone knows when to show up. timeping" href="docs.html#timeping">
       <span class="feature-icon"><i class="ph-duotone ph-bell-ringing" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Event Reminders</h3>
@@ -400,7 +425,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#embeds">
+    <a class="feature-card feature-cat-card" id="feature-welcome-farewell" data-category="community" data-doc="embeds" data-search="welcome &amp; farewell community &amp; events greet new members, post farewells, and celebrate boosts, streams, and milestones with embed triggers." href="docs.html#embeds">
       <span class="feature-icon"><i class="ph-duotone ph-hand-waving" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Welcome &amp; Farewell</h3>
@@ -414,11 +439,24 @@
 <section class="feature-cat" id="cat-w101">
   <h2><i class="ph ph-magic-wand" aria-hidden="true"></i> Wizard101</h2>
   <div class="feature-cat-grid">
-    <a class="feature-card feature-cat-card" href="docs.html#w101">
+    <a class="feature-card feature-cat-card" id="feature-wizard101-tools" data-category="w101" data-doc="w101" data-search="wizard101 tools wizard101 complete for guilds, teams, events, deck building, damage calculation, pets, spells, stat caps, tapestries, roshambo, value checks, and more." href="docs.html#w101">
       <span class="feature-icon"><i class="ph-duotone ph-magic-wand" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Wizard101 Tools</h3>
-        <p class="feature-desc">Wizard101 tools for damage, decks, pets, spells, stat caps, tapestries and Team-Ups.</p>
+        <p class="feature-desc">Wizard101 tools in one bundle, for raids, guild rosters and build planning: damage, decks, pets, spells, stat caps, tapestries and Team-Ups.</p>
+      <span class="w101-tool-list">
+        <span class="w101-tool-tag">Beastmoon</span>
+        <span class="w101-tool-tag">Wizard Registry</span>
+        <span class="w101-tool-tag">Damage Calculator</span>
+        <span class="w101-tool-tag">Deck Builder</span>
+        <span class="w101-tool-tag">Pets</span>
+        <span class="w101-tool-tag">Spell Lookup</span>
+        <span class="w101-tool-tag">Statcaps</span>
+        <span class="w101-tool-tag">Tapestries</span>
+        <span class="w101-tool-tag">Roshambo</span>
+        <span class="w101-tool-tag">Value Check</span>
+        <span class="w101-tool-tag">TeamUps</span>
+      </span>
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
@@ -426,9 +464,9 @@
 </section>
 
 <section class="feature-cat" id="cat-utility">
-  <h2><i class="ph ph-gear-six" aria-hidden="true"></i> Utilities & Automation</h2>
+  <h2><i class="ph ph-gear-six" aria-hidden="true"></i> Utilities &amp; Automation</h2>
   <div class="feature-cat-grid">
-    <a class="feature-card feature-cat-card" href="docs.html#autoreply">
+    <a class="feature-card feature-cat-card" id="feature-auto-reply" data-category="utility" data-doc="autoreply" data-search="auto-reply utility &amp; automation configure automatic replies for keywords, phrases, or mentions so common responses happen instantly." href="docs.html#autoreply">
       <span class="feature-icon"><i class="ph-duotone ph-chat-centered-dots" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Auto-Reply</h3>
@@ -436,7 +474,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#giveaway_feed">
+    <a class="feature-card feature-cat-card" id="feature-giveaway-feed" data-category="utility" data-doc="giveaway_feed" data-search="bot support feed bot support botsupport bot_support community &amp; events keep a record of giveaways run by giveawaybot or carl-bot as entries arrive, when they end and if they are rerolled. giveaway" href="docs.html#giveaway_feed">
       <span class="feature-icon"><i class="ph-duotone ph-robot" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Giveaway Feed</h3>
@@ -444,7 +482,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#stats">
+    <a class="feature-card feature-cat-card" id="feature-live-counters" data-category="utility" data-doc="stats" data-search="live counters utility &amp; automation add custom counters to your server and keep important totals visible in channel names or dashboard views. counters" href="docs.html#stats">
       <span class="feature-icon"><i class="ph-duotone ph-list-numbers" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Live Counters</h3>
@@ -452,7 +490,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#embeds">
+    <a class="feature-card feature-cat-card" id="feature-embed-builder" data-category="utility" data-doc="embeds" data-search="embed builder utility &amp; automation design announcements, rules, reaction-role panels, and custom discord embeds with a live visual preview." href="docs.html#embeds">
       <span class="feature-icon"><i class="ph-duotone ph-paint-brush" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Embed Builder</h3>
@@ -460,7 +498,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#emoji_analytics">
+    <a class="feature-card feature-cat-card" id="feature-emoji-analytics" data-category="utility" data-doc="emoji_analytics" data-search="emoji analytics usage stats reactions typed emojis top15 leaderboard utility &amp; automation" href="docs.html#emoji_analytics">
       <span class="feature-icon"><i class="ph-duotone ph-chart-bar" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Emoji Analytics</h3>
@@ -468,7 +506,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#emojis">
+    <a class="feature-card feature-cat-card" id="feature-emoji-manager" data-category="utility" data-doc="emojis" data-search="emoji manager suggestions review uploads rename lock aliases cooldown stickers utility &amp; automation" href="docs.html#emojis">
       <span class="feature-icon"><i class="ph-duotone ph-smiley" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Emoji Manager</h3>
@@ -476,7 +514,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#antiping">
+    <a class="feature-card feature-cat-card" id="feature-ghost-ping-alerts" data-category="utility" data-doc="antiping" data-search="ghost ping alerts utility &amp; automation detect ghost pings when deleted messages mention users, and automatically sweep unwanted or spam reaction emojis from messages. sweeper" href="docs.html#antiping">
       <span class="feature-icon"><i class="ph-duotone ph-ghost" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Ghost Ping Alerts</h3>
@@ -484,7 +522,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#last_message_lookup">
+    <a class="feature-card feature-cat-card" id="feature-last-message-lookup" data-category="utility" data-doc="last_message_lookup" data-search="last message lookup last message last_messages utility &amp; automation see when a member last spoke, with a jump link, without storing what they said." href="docs.html#last_message_lookup">
       <span class="feature-icon"><i class="ph-duotone ph-clock-counter-clockwise" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Last Message Lookup</h3>
@@ -492,7 +530,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#activitytracker">
+    <a class="feature-card feature-cat-card" id="feature-member-activity" data-category="utility" data-doc="activitytracker" data-search="member activity utility &amp; automation track member message activity and voice channel time, then assign automatic rank roles based on participation thresholds. stats" href="docs.html#activitytracker">
       <span class="feature-icon"><i class="ph-duotone ph-chart-line-up" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Member Activity</h3>
@@ -500,7 +538,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#text_commands">
+    <a class="feature-card feature-cat-card" id="feature-text-commands" data-category="utility" data-doc="text_commands" data-search="text commands utility &amp; automation choose your own command prefix and keep familiar text commands available alongside modern interactions. prefix" href="docs.html#text_commands">
       <span class="feature-icon"><i class="ph-duotone ph-terminal-window" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Text Commands</h3>
@@ -508,7 +546,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#reminders">
+    <a class="feature-card feature-cat-card" id="feature-remind-me" data-category="utility" data-doc="reminders" data-search="remind me utility &amp; automation set personal reminders inside discord. in case you forget, seanbot does not." href="docs.html#reminders">
       <span class="feature-icon"><i class="ph-duotone ph-alarm" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Remind Me</h3>
@@ -516,7 +554,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#staff_list">
+    <a class="feature-card feature-cat-card" id="feature-staff-list" data-category="utility" data-doc="staff_list" data-search="staff list roster duty away message goals activity checks weekly report utility &amp; automation" href="docs.html#staff_list">
       <span class="feature-icon"><i class="ph-duotone ph-identification-badge" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Staff List</h3>
@@ -524,7 +562,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#returning_roles">
+    <a class="feature-card feature-cat-card" id="feature-returning-roles" data-category="utility" data-doc="returning_roles" data-search="returning roles utility &amp; automation automatically restore saved roles when a veteran member leaves and later returns to the server." href="docs.html#returning_roles">
       <span class="feature-icon"><i class="ph-duotone ph-arrow-u-up-left" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Returning Roles</h3>
@@ -532,7 +570,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#stats">
+    <a class="feature-card feature-cat-card" id="feature-server-statistics" data-category="utility" data-doc="stats" data-search="server statistics utility &amp; automation track server activity, growth, messages, voice sessions, and engagement so your staff does not have to. stats" href="docs.html#stats">
       <span class="feature-icon"><i class="ph-duotone ph-chart-line-up" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Server Statistics</h3>
@@ -540,7 +578,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#time_converter">
+    <a class="feature-card feature-cat-card" id="feature-time-converter" data-category="utility" data-doc="time_converter" data-search="time converter utility &amp; automation convert mentioned times directly inside discord so every member sees the correct local time. converters" href="docs.html#time_converter">
       <span class="feature-icon"><i class="ph-duotone ph-arrows-left-right" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Time Converter</h3>
@@ -548,7 +586,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#timezones">
+    <a class="feature-card feature-cat-card" id="feature-timezones" data-category="utility" data-doc="timezones" data-search="timezones utility &amp; automation look up and compare timezones, set a personal zone, and optionally receive regional roles." href="docs.html#timezones">
       <span class="feature-icon"><i class="ph-duotone ph-clock" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Timezones</h3>
@@ -556,7 +594,7 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
-    <a class="feature-card feature-cat-card" href="docs.html#translate_cog">
+    <a class="feature-card feature-cat-card" id="feature-translation" data-category="utility" data-doc="translate_cog" data-search="translation utility &amp; automation translate messages inside discord when members need help communicating across languages." href="docs.html#translate_cog">
       <span class="feature-icon"><i class="ph-duotone ph-translate" aria-hidden="true"></i></span>
       <span class="feature-cat-body">
         <h3 class="feature-title">Translation</h3>
@@ -564,17 +602,64 @@
       </span>
       <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
     </a>
+    <a class="feature-card feature-cat-card" id="feature-config-health" data-category="utility" data-doc="config_tools" data-search="config health config_health utility &amp; automation find channels and roles that features still point at but no longer resolve, then repair one area at a time." href="docs.html#config_tools">
+      <span class="feature-icon"><i class="ph-duotone ph-heartbeat" aria-hidden="true"></i></span>
+      <span class="feature-cat-body">
+        <h3 class="feature-title">Config Health</h3>
+        <p class="feature-desc">Lists every channel and role a feature points at that no longer resolves, or that the bot cannot see. Repair one area at a time, with an undo record.</p>
+      </span>
+      <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
+    </a>
+    <a class="feature-card feature-cat-card" id="feature-config-history" data-category="utility" data-doc="config_tools" data-search="config history config_history utility &amp; automation snapshot the whole settings document, compare a restore one setting at a time, and keep the last 20 copies." href="docs.html#config_tools">
+      <span class="feature-icon"><i class="ph-duotone ph-clock-counter-clockwise" aria-hidden="true"></i></span>
+      <span class="feature-cat-body">
+        <h3 class="feature-title">Config History</h3>
+        <p class="feature-desc">Snapshots of the whole settings document, with a labelled restore that shows one setting per row before writing. The server keeps the 20 most recent.</p>
+      </span>
+      <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
+    </a>
+    <a class="feature-card feature-cat-card" id="feature-bulk-role-changes" data-category="utility" data-doc="config_tools" data-search="bulk role changes bulk role role_sweep utility &amp; automation add or remove one role for every member a filter matches, behind a preview, with every run recorded." href="docs.html#config_tools">
+      <span class="feature-icon"><i class="ph-duotone ph-users-three" aria-hidden="true"></i></span>
+      <span class="feature-cat-body">
+        <h3 class="feature-title">Bulk Role Changes</h3>
+        <p class="feature-desc">Add or remove one role for every member a filter names. Preview shows who would change, one run caps at 500 members, and every run is recorded.</p>
+      </span>
+      <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
+    </a>
+    <a class="feature-card feature-cat-card" id="feature-custom-bot-manager" data-category="utility" data-doc="custom_bot" data-search="custom bot manager custom bot custom_bot utility &amp; automation give the bot its own nickname and picture in this server without changing it anywhere else." href="docs.html#custom_bot">
+      <span class="feature-icon"><i class="ph-duotone ph-robot" aria-hidden="true"></i></span>
+      <span class="feature-cat-body">
+        <h3 class="feature-title">Custom Bot Manager</h3>
+        <p class="feature-desc">Give the bot its own nickname and picture in this server. The name and image stay local; commands, permissions and the bot&#x27;s identity elsewhere do not change.</p>
+      </span>
+      <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
+    </a>
+    <a class="feature-card feature-cat-card" id="feature-voice-analytics" data-category="utility" data-doc="voicestats" data-search="voice analytics voicestats utility &amp; automation see how long members spend in voice, their longest sessions and when each channel is busiest." href="docs.html#voicestats">
+      <span class="feature-icon"><i class="ph-duotone ph-waveform" aria-hidden="true"></i></span>
+      <span class="feature-cat-body">
+        <h3 class="feature-title">Voice Analytics</h3>
+        <p class="feature-desc">Time in voice per member, the longest unbroken sessions, and weekly charts of when each channel is busy. Private channels can be left out.</p>
+      </span>
+      <span class="feature-cat-more">Read the guide <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span>
+    </a>
   </div>
 </section>
+<!-- module-catalog:end -->
 
 
-            <section class="section-block">
-                <div class="section-head is-center">
+            <div class="module-empty-state" id="moduleEmptyState" hidden>
+                <i class="ph-duotone ph-magnifying-glass" aria-hidden="true"></i>
+                <strong>No modules found</strong>
+                <span>Try another search or choose a different category.</span>
+            </div>
+            <p class="modules-more">Click a module to open its setup guide.</p>
+
+            <section class="section-block">                <div class="section-head is-center">
                     <h2 class="section-title">Ready to add it?</h2>
                     <p class="section-lede">Invite the bot, open the dashboard and set your rules. It takes a couple of minutes, and there is no trial or premium.</p>
                 </div>
                 <div class="setup-cta">
-                    <a href="invite.html" class="btn-large btn-primary"><i class="ph-bold ph-paw-print"></i> Invite SeanBot</a>
+                    <a href="invite.html?ref=features" class="btn-large btn-primary"><i class="ph-bold ph-paw-print"></i> Invite SeanBot</a>
                     <a href="docs.html" class="btn-large btn-secondary"><i class="ph-bold ph-book-open"></i> Read the guides</a>
                 </div>
             </section>
@@ -582,8 +667,10 @@
 
         <footer class="page-footer">
             <div>&copy; 2026 SeanBot. All rights reserved.</div>
-            <div class="page-footer-links"><a href="tos.html">Terms & Privacy</a><a href="cookies.html">Cookie Policy</a></div>
+            <div class="page-footer-links"><a href="transparency.html">Permissions & Data</a><a href="tos.html">Terms & Privacy</a><a href="cookies.html">Cookie Policy</a></div>
         </footer>
     </div>
+
+<script src="features.js?v=3a3072d1"></script>
 </body>
 </html>

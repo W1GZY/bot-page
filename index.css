@@ -1676,6 +1676,15 @@
             #featuresGrid { grid-template-columns: 1fr; }
             .module-card { min-height: 210px; }
         }
+        .showcase-container.showcase-motion-paused .showcase-panel.active,
+        .showcase-container.showcase-motion-paused .showcase-panel.active > :first-child,
+        .showcase-container.showcase-motion-paused .showcase-panel.active .showcase-image-frame,
+        .showcase-container.showcase-motion-paused .showcase-panel.active .showcase-kpi-card,
+        .showcase-container.showcase-motion-paused .showcase-panel.active .showcase-event-card,
+        .showcase-container.showcase-motion-paused .showcase-panel.active .showcase-bar-row,
+        .showcase-container.showcase-motion-paused .showcase-panel.active .showcase-growth-item {
+            animation-play-state: paused;
+        }
         @media (prefers-reduced-motion: reduce) {
             .site-topbar,
             .showcase-panel.active,
@@ -1962,14 +1971,99 @@
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 14px;
         }
+        /* Persona art takes its main colours from the live accent and its
+           backdrop from the active palette's panel and page surfaces. */
         .persona-card {
+            --art-tint: #3d4b8c;
+            --art-blob-inner: color-mix(in srgb, var(--art-tint) 44%, var(--bg-panel) 56%);
+            --art-blob-mid: color-mix(in srgb, var(--art-tint) 30%, var(--bg-panel) 70%);
+            --art-blob-outer: color-mix(in srgb, var(--art-tint) 14%, var(--bg-dark) 86%);
+            --art-halo: color-mix(in srgb, var(--art-tint) 55%, var(--accent) 45%);
+            --art-orbit: color-mix(in srgb, var(--accent) 68%, #ffffff);
+            --art-primary-light: color-mix(in srgb, var(--accent) 62%, #ffffff);
+            --art-primary-deep: color-mix(in srgb, var(--accent) 68%, #06070d);
+            --art-ink: var(--accent-text);
+            --art-paper-light: color-mix(in srgb, #f8fafc 78%, var(--text-primary) 22%);
+            --art-paper-shade: color-mix(in srgb, var(--art-tint) 24%, #dbe4ff 76%);
+            --art-panel-light: color-mix(in srgb, var(--accent) 56%, var(--bg-panel) 44%);
+            --art-panel-mid: color-mix(in srgb, var(--accent) 34%, var(--bg-panel) 66%);
+            --art-panel-deep: color-mix(in srgb, var(--accent) 18%, var(--bg-panel) 82%);
+            --art-screen-top: color-mix(in srgb, var(--bg-dark) 68%, var(--accent) 32%);
+            --art-screen-bottom: color-mix(in srgb, var(--bg-dark) 82%, var(--accent) 18%);
+            --art-window-bar: color-mix(in srgb, var(--bg-dark) 62%, var(--accent) 38%);
+            --art-sidebar: color-mix(in srgb, var(--bg-dark) 78%, var(--accent) 22%);
             padding: 20px 18px;
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: var(--radius-lg);
+            transition: transform 0.22s ease, border-color 0.22s ease;
         }
-        .persona-card i { font-size: 1.5rem; color: var(--accent); }
-        .persona-card h3 { margin: 10px 0 6px; font-size: 1rem; font-weight: 800; }
+        .persona-card:nth-child(1) { --art-tint: #3d4b8c; }
+        .persona-card:nth-child(2) { --art-tint: #5d3f96; }
+        .persona-card:nth-child(3) { --art-tint: #1c6a7d; }
+        .persona-card:nth-child(4) { --art-tint: #315ba5; }
+        .persona-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.16);
+        }
+        .persona-art {
+            display: block;
+            width: min(100%, 184px);
+            height: auto;
+            margin: -4px 0 12px -6px;
+            transition: transform 0.28s var(--ease-out-expo);
+        }
+        .persona-card:hover .persona-art {
+            transform: translateY(-3px) rotate(-1.5deg) scale(1.02);
+        }
+        .persona-art .pa-stop-primary-light { stop-color: var(--art-primary-light); }
+        .persona-art .pa-stop-primary-mid { stop-color: var(--accent); }
+        .persona-art .pa-stop-primary-deep { stop-color: var(--art-primary-deep); }
+        .persona-art .pa-stop-blob-inner { stop-color: var(--art-blob-inner); }
+        .persona-art .pa-stop-blob-mid { stop-color: var(--art-blob-mid); }
+        .persona-art .pa-stop-blob-outer { stop-color: var(--art-blob-outer); }
+        .persona-art .pa-stop-paper-light { stop-color: var(--art-paper-light); }
+        .persona-art .pa-stop-paper-shade { stop-color: var(--art-paper-shade); }
+        .persona-art .pa-stop-panel-light { stop-color: var(--art-panel-light); }
+        .persona-art .pa-stop-panel-mid { stop-color: var(--art-panel-mid); }
+        .persona-art .pa-stop-panel-deep { stop-color: var(--art-panel-deep); }
+        .persona-art .pa-stop-screen-top { stop-color: var(--art-screen-top); }
+        .persona-art .pa-stop-screen-bottom { stop-color: var(--art-screen-bottom); }
+        /* Slow orbit rings and sparkles keep the cards alive without pulling
+           attention from the copy beside them. */
+        @keyframes pa-orbit-spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes pa-sparkle-pulse {
+            0%, 100% { opacity: 0.78; transform: scale(0.92); }
+            50% { opacity: 1; transform: scale(1.08); }
+        }
+        .persona-art .pa-orbit,
+        .persona-art .pa-satellite {
+            transform-box: view-box;
+            transform-origin: 120px 80px;
+        }
+        .persona-art .pa-orbit { animation: pa-orbit-spin 38s linear infinite; }
+        .persona-art .pa-satellite { animation: pa-orbit-spin 24s linear infinite; }
+        .persona-card:nth-child(2) .pa-orbit,
+        .persona-card:nth-child(2) .pa-satellite { animation-direction: reverse; }
+        .persona-card:nth-child(3) .pa-orbit { animation-duration: 44s; }
+        .persona-card:nth-child(4) .pa-orbit { animation-duration: 34s; }
+        .persona-card:nth-child(4) .pa-satellite { animation-delay: -10s; }
+        .persona-art .pa-sparkle {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: pa-sparkle-pulse 4.4s ease-in-out infinite;
+        }
+        .persona-art .pa-sparkle--late { animation-delay: 1.5s; }
+        .persona-art .pa-sparkle--late2 { animation-delay: 2.6s; }
+        .persona-grid.persona-motion-paused .pa-orbit,
+        .persona-grid.persona-motion-paused .pa-satellite,
+        .persona-grid.persona-motion-paused .pa-sparkle {
+            animation-play-state: paused;
+        }
+        .persona-card h3 { margin: 0 0 6px; font-size: 1rem; font-weight: 800; }
         .persona-card p { margin: 0; color: var(--text-secondary); font-size: 0.875rem; line-height: 1.55; }
 
         .trust-grid {
@@ -2021,8 +2115,15 @@
 @media (prefers-reduced-motion: reduce) {
     .glass-card:hover,
     .feature-card:hover,
-    .module-card:hover {
+    .module-card:hover,
+    .persona-card:hover,
+    .persona-card:hover .persona-art {
         transform: none !important;
+    }
+    .persona-art .pa-orbit,
+    .persona-art .pa-satellite,
+    .persona-art .pa-sparkle {
+        animation: none !important;
     }
 }
     .typing-dot:nth-child(3) { animation-delay: 0.4s; }
@@ -2048,6 +2149,9 @@
 /* Communities carousel: one scroll-snap track and no panel wrapping it, so the
    cards are the section and only the peeking neighbours are cropped. index.js
    adds the automatic advance, the dots and the keyboard. */
+/* Compact modifier for note-only section ledes: disclaimers and opt-in qualifiers.
+   Main section descriptions keep the standard .section-lede size. */
+.section-lede--small { font-size: 0.875rem; line-height: 1.5; }
 .server-carousel {
     --slide-gap: 16px;
     --slide-width: min(340px, 84%);
@@ -2235,6 +2339,11 @@
 .server-slide.is-active .server-slide-progress { opacity: 1; }
 .server-slide.is-running .server-slide-progress {
     animation: serverSlideProgress var(--slide-interval, 6000ms) linear forwards;
+}
+.server-carousel.server-motion-paused .server-slide-progress,
+.server-carousel.server-countdown-paused .server-slide-progress,
+.server-carousel.server-motion-paused.is-live {
+    animation-play-state: paused;
 }
 @keyframes serverSlideProgress {
     from { transform: scaleX(0); }
@@ -2559,6 +2668,26 @@
 .bot-avatar-img--featured { border-color: var(--accent); }
 
 .section-cta-actions { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+.feature-index-list {
+    max-width: 880px;
+    margin: 18px auto 0;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    line-height: 1.95;
+}
+.feature-index-list a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+.feature-index-list a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+.feature-index .section-cta-actions { margin-top: 24px; }
 
 .search-container { margin-bottom: 24px; }
 .search-container i { color: var(--text-secondary); font-size: 1.2rem; }

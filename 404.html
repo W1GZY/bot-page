@@ -24,7 +24,7 @@
         // GitHub Pages serves 404.html for unknown paths, so route the
         // pretty /invite URL to the redirect page here.
         if (location.pathname.replace(/\/+$/, '') === '/invite') {
-            location.replace('/invite.html');
+            location.replace('/invite.html' + location.search);
         }
     </script>
     <script src="theme-init.js?v=b1713db3"></script>

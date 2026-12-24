@@ -11,14 +11,74 @@
     <link rel="icon" href="/favicon.ico?v=75682510" sizes="32x32">
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=5a7207b6">
     <!-- The invite link lives here and nowhere else. Every "Invite SeanBot"
-         button on the site points at this page, so a new client ID means
-         changing this constant and the two copies of it below. -->
+         button on the site points at this page with ?ref=<page>, and this page
+         forwards that ref inside Discord's OAuth state so the callback can
+         record where the install came from. A new client ID means changing
+         this constant and the fallback copies below. -->
     <script>
-        // Change this, and the two copies of it below.
-        const INVITE_URL = "https://discord.com/oauth2/authorize?client_id=1361721001120895114";
-        window.location.replace(INVITE_URL);
+        const INVITE_BASE = "https://discord.com/oauth2/authorize";
+        const INVITE_CLIENT_ID = "1361721001120895114";
+        const INVITE_REDIRECT_URI = "https://dashboard-seanbo.vercel.app/oauth/callback";
+        const INVITE_EVENT_ENDPOINT = "https://dashboard-seanbo.vercel.app/api/public/invite-event";
+        const INVITE_FALLBACK = INVITE_BASE + "?client_id=" + INVITE_CLIENT_ID
+            + "&scope=bot%20applications.commands%20identify"
+            + "&redirect_uri=" + encodeURIComponent(INVITE_REDIRECT_URI)
+            + "&response_type=code&state=invite%3Adirect";
+
+        function inviteSource() {
+            const params = new URLSearchParams(window.location.search);
+            const raw = (params.get("ref") || params.get("utm_source") || params.get("source") || "direct")
+                .trim()
+                .toLowerCase();
+            return /^[a-z0-9][a-z0-9_-]{0,31}$/.test(raw) ? raw : "direct";
+        }
+
+        function inviteEventId() {
+            const bytes = new Uint8Array(12);
+            if (window.crypto && window.crypto.getRandomValues) {
+                window.crypto.getRandomValues(bytes);
+            } else {
+                for (let i = 0; i < bytes.length; i += 1) bytes[i] = Math.floor(Math.random() * 256);
+            }
+            return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+        }
+
+        function reportInviteEvent(kind, source) {
+            try {
+                fetch(INVITE_EVENT_ENDPOINT, {
+                    method: "POST",
+                    mode: "no-cors",
+                    credentials: "omit",
+                    keepalive: true,
+                    headers: {"Content-Type": "text/plain;charset=UTF-8"},
+                    body: JSON.stringify({
+                        event_id: inviteEventId(),
+                        source: source,
+                        event: kind
+                    })
+                }).catch(() => {});
+            } catch (error) {}
+        }
+
+        function inviteUrl(source) {
+            const url = new URL(INVITE_BASE);
+            url.searchParams.set("client_id", INVITE_CLIENT_ID);
+            // identify puts Discord in the authorization-code flow, so the guild
+            // and the invite state come back to the callback together.
+            url.searchParams.set("scope", "bot applications.commands identify");
+            url.searchParams.set("redirect_uri", INVITE_REDIRECT_URI);
+            url.searchParams.set("response_type", "code");
+            url.searchParams.set("state", "invite:" + source);
+            return url.toString().replace(/\+/g, "%20");
+        }
+
+        const INVITE_SOURCE = inviteSource();
+        const INVITE_URL = inviteUrl(INVITE_SOURCE);
+        reportInviteEvent("view", INVITE_SOURCE);
+        reportInviteEvent("click", INVITE_SOURCE);
+        window.location.replace(INVITE_URL || INVITE_FALLBACK);
     </script>
-    <meta http-equiv="refresh" content="0; url=https://discord.com/oauth2/authorize?client_id=1361721001120895114">
+    <noscript><meta http-equiv="refresh" content="0; url=https://discord.com/oauth2/authorize?client_id=1361721001120895114&amp;scope=bot%20applications.commands%20identify&amp;redirect_uri=https%3A%2F%2Fdashboard-seanbo.vercel.app%2Foauth%2Fcallback&amp;response_type=code&amp;state=invite%3Adirect"></noscript>
     <!-- Self-hosted Inter: no font CDN sees a visitor. Rules live in global.css. -->
     <link rel="preload" href="assets/fonts/inter-latin.woff2?v=3100e775" as="font" type="font/woff2" crossorigin>
 
@@ -35,12 +95,17 @@
         <div class="auto-fade-in invite-inner">
             <h1 class="invite-title">Taking you to Discord...</h1>
             <p class="invite-copy">If you aren't redirected automatically, click below.</p>
-            <a id="manual-link" class="btn-large btn-primary" href="https://discord.com/oauth2/authorize?client_id=1361721001120895114" target="_blank" rel="noopener"><i class="ph-fill ph-discord-logo"></i> Invite SeanBot</a>
+            <a id="manual-link" class="btn-large btn-primary" href="https://discord.com/oauth2/authorize?client_id=1361721001120895114&amp;scope=bot%20applications.commands%20identify&amp;redirect_uri=https%3A%2F%2Fdashboard-seanbo.vercel.app%2Foauth%2Fcallback&amp;response_type=code&amp;state=invite%3Adirect" target="_blank" rel="noopener"><i class="ph-fill ph-discord-logo"></i> Invite SeanBot</a>
         </div>
     </div>
     <script>
-        // Keep the manual fallback link in sync with INVITE_URL above.
-        document.getElementById('manual-link').href = INVITE_URL;
+        // Keep the manual fallback link in sync with INVITE_URL above. A click
+        // that still reaches this page after the automatic redirect was stopped
+        // counts as another handoff to Discord.
+        document.getElementById('manual-link').href = INVITE_URL || INVITE_FALLBACK;
+        document.getElementById('manual-link').addEventListener('click', function () {
+            reportInviteEvent("click", INVITE_SOURCE);
+        });
     </script>
 </body>
 </html>
