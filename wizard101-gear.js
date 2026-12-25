@@ -199,6 +199,7 @@ const petPresetDefs=[
   {key:'quad-proof',label:'Quad damage + Spell-Proof + Mighty',talents:['dealer','giver','painGiver','painBringer','proof'],mighty:true},
   {key:'triple-breaker-proof',label:'Triple damage + Armor Breaker + Spell-Proof + Mighty',talents:['dealer','giver','painGiver','breaker','proof'],mighty:true},
   {key:'triple-double',label:'Triple damage + double resist + Mighty',talents:['dealer','giver','painGiver','proof','defying'],mighty:true},
+  {key:'triple-pierce',label:'Triple damage + double pierce + Mighty',talents:['dealer','giver','painGiver','breaker','piercer'],mighty:true},
   {key:'pierce-resist',label:'Damage + double pierce + Spell-Proof + Mighty',talents:['dealer','giver','breaker','piercer','proof'],mighty:true},
   {key:'max-pierce',label:'Max pierce + Dealer + 3 selfish',keys:['mighty','relentless','unshakeable','dealer','breaker','piercer']}
 ];
