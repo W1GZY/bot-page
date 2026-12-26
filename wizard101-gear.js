@@ -1330,9 +1330,16 @@ function renderCapPlan(){
   if(clearLocksButton)clearLocksButton.hidden=!hasLocks;
   const gearHost=document.getElementById('capPlanGear');gearHost.replaceChildren();
   const pinnedNames=[];
+  const autoPickFor=pi=>{
+    if(!hasLocks||locks[pi]<0)return result.picks[pi];
+    const without=locks.slice();
+    without[pi]=-1;
+    if(!without.some(value=>value>=0))return autoResult.picks[pi];
+    return bestCapBuild(s,presetKey,mountKey,customKeys,without,capMode).picks[pi];
+  };
   slots.forEach((piece,pi)=>{
     const pick=result.picks[pi];
-    const autoPick=autoResult.picks[pi];
+    const autoPick=autoPickFor(pi);
     const locked=hasLocks&&locks[pi]>=0?locks[pi]:-1;
     if(locked>=0)pinnedNames.push(`${piece} ${pickLabel(locked)}`);
     const row=document.createElement('div');row.className='gear-plan-row gear-plan-lock-row';
