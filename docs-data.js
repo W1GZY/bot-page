@@ -198,7 +198,7 @@ const docsData = [
         "id": "w101",
         "icon": "ph-magic-wand",
         "title": "Wizard101 Tools",
-        "subtitle": "Work out how much damage a hit will do, and keep the guild's decks in one place.",
+        "subtitle": "Work out how much damage a hit will do, and keep the guild's decks together.",
         "content": [
             {
                 "type": "heading",
@@ -368,7 +368,7 @@ const docsData = [
                 "type": "steps",
                 "items": [
                     "Run `/w101 set_roster_channel` to pick the recap channel.",
-                    "Make sure event staff can use the W101 commands there.",
+                    "Give event staff access to the W101 commands there.",
                     "Record a test result and check it appears where you expect."
                 ]
             },
@@ -452,7 +452,7 @@ const docsData = [
         "id": "teamup_w101",
         "icon": "ph-users-four",
         "title": "W101: Dungeon Team-Ups",
-        "subtitle": "A dungeon board that fills as people join, so nobody has to count who is coming.",
+        "subtitle": "A dungeon board that fills as people join and shows who is coming.",
         "content": [
             {
                 "type": "text",
@@ -532,7 +532,7 @@ const docsData = [
         "id": "strategy",
         "icon": "ph-scroll",
         "title": "W101: Boss Strategies",
-        "subtitle": "Boss notes that live in Discord, so nobody alt-tabs to a wiki mid-run.",
+        "subtitle": "Boss notes that stay in Discord while you run the dungeon.",
         "content": [
             {
                 "type": "text",
@@ -604,7 +604,7 @@ const docsData = [
         "id": "wizard_info",
         "icon": "ph-user-list",
         "title": "W101: Wizard Registry",
-        "subtitle": "All your members' wizards in one list, with a guild summary. VIP servers only.",
+        "subtitle": "Every member's wizards in one list, with a guild summary. VIP servers only.",
         "content": [
             {
                 "type": "callout",
@@ -654,7 +654,7 @@ const docsData = [
                 "items": [
                     {
                         "cmd": "/wizard setup",
-                        "desc": "Register, update, or remove your own wizards one step at a time."
+                        "desc": "Register, update or remove your wizards one step at a time."
                     },
                     {
                         "cmd": "/wizard list [member]",
@@ -744,7 +744,7 @@ const docsData = [
             },
             {
                 "type": "text",
-                "text": "`/serveradmin modules` shows what is on. `/serveradmin module` changes one. Commands also cover roles, member roles, bulk role changes, channels, moderator lists and posting a message as SeanBot. They are for quick fixes when opening the dashboard is slower than typing."
+                "text": "`/serveradmin modules` shows what is on. `/serveradmin module` changes one. Commands also cover roles, member roles, bulk role changes, channels, moderator lists and posting a message as SeanBot. Use them for small fixes when opening the dashboard would be slower than typing."
             },
             {
                 "type": "commands",
@@ -804,11 +804,11 @@ const docsData = [
                 "type": "callout",
                 "variant": "tip",
                 "title": "Only new members are held",
-                "text": "Turning Verification on does not hold anyone who is already in the server. It applies to people who join after it is on, so you can set it up without locking out your community."
+                "text": "Turning Verification on does not hold anyone who is already in the server. It applies only to people who join after it is on."
             },
             {
                 "type": "text",
-                "text": "New members stay in their current roles until they pass. Choose a button, a question or a picture code, then the roles that unlock the server and the number of tries."
+                "text": "New members stay in their current roles until they pass. Choose a button, a question or a picture code, then the roles members get after verifying and the number of tries."
             },
             {
                 "type": "heading",
@@ -1013,7 +1013,7 @@ const docsData = [
                     },
                     {
                         "cmd": "/automod forget",
-                        "desc": "Clear every lesson. Your own filters stay."
+                        "desc": "Clear every lesson. Your filters stay."
                     }
                 ]
             }
@@ -1185,7 +1185,7 @@ const docsData = [
                     },
                     {
                         "cmd": "/staff logs [user]",
-                        "desc": "Show everything staff have warned a member about."
+                        "desc": "Show all warnings staff have given a member."
                     }
                 ]
             }
@@ -1318,7 +1318,7 @@ const docsData = [
         "content": [
             {
                 "type": "text",
-                "text": "Forward everything to one channel, or split moderation, security, member, voice and staff events. The **Server Logs** page keeps a dated, searchable copy on the dashboard, so a moderator can read back last Tuesday without scrolling Discord."
+                "text": "Forward every log to one channel, or split moderation, security, member, voice and staff events. The **Server Logs** page keeps a dated, searchable copy on the dashboard."
             },
             {
                 "type": "text",
@@ -1494,7 +1494,7 @@ const docsData = [
                 "type": "list",
                 "items": [
                     "Kicks and timeouts from other bots land in the feed and are saved for the dashboard.",
-                    "If the member has DMs closed, staff get a notice so they know the person was never told.",
+                    "If the member has DMs closed, staff get a notice that the message was never delivered.",
                     "Four actions from one account in 30 seconds count as a burst: appeal DMs pause and one summary notice is posted instead."
                 ]
             },
@@ -1502,7 +1502,7 @@ const docsData = [
                 "type": "callout",
                 "variant": "warning",
                 "title": "Check the first ban",
-                "text": "Ban Relay DMs the banned member. After you enable it, watch the first ban to make sure the message arrives and the action shows in the feed."
+                "text": "Ban Relay DMs the banned member. After you enable it, check the first ban: the message should arrive and the action should show in the feed."
             },
             {
                 "type": "heading",
@@ -1822,7 +1822,7 @@ const docsData = [
                     },
                     {
                         "cmd": "/timeping schedule [title] [time] [role]",
-                        "desc": "Schedule a ping for later, with your own text and images."
+                        "desc": "Schedule a ping for later with your text and images."
                     },
                     {
                         "cmd": "/timeping add [message] [time]",
@@ -1896,7 +1896,7 @@ const docsData = [
             },
             {
                 "type": "text",
-                "text": "The dashboard shows coverage, active regions, an optional globe, and a panel members can use to set their own zone. Automatic timezone roles are optional."
+                "text": "The dashboard shows coverage, active regions, an optional globe, and a setup panel where members save their timezone. Automatic timezone roles are optional."
             },
             {
                 "type": "commands",
@@ -2180,7 +2180,7 @@ const docsData = [
                     },
                     {
                         "cmd": "/raid lock [msg_id]",
-                        "desc": "Freeze a roster so nobody new can join."
+                        "desc": "Freeze a roster to stop new sign-ups."
                     },
                     {
                         "cmd": "/raid unlock [msg_id]",
@@ -2246,7 +2246,7 @@ const docsData = [
         "id": "raidpolls",
         "icon": "ph-users-three",
         "title": "Sign-up Polls & Simple Polls",
-        "subtitle": "Reaction polls for a quick vote, and sign-up polls with slots, caps and waitlists for anything that needs a roster.",
+        "subtitle": "Reaction polls for a vote, and sign-up polls with slots, caps and waitlists. Use whichever fits.",
         "content": [
             {
                 "type": "heading",
@@ -2254,7 +2254,7 @@ const docsData = [
             },
             {
                 "type": "text",
-                "text": "`/poll create` is a simple reaction vote with 2 to 20 answers. `/raidpoll` is for sign-ups: named slots, caps, waitlists and a roster that updates as people join or leave."
+                "text": "`/poll create` posts a reaction poll with 2 to 20 answers. `/raidpoll` handles sign-ups: named slots, caps, waitlists and a roster that updates as people join or leave."
             },
             {
                 "type": "heading",
@@ -2312,11 +2312,11 @@ const docsData = [
                 "items": [
                     {
                         "cmd": "/poll create",
-                        "desc": "Create a quick reaction poll with 2-20 answers, an optional poll end time, and the timestamps option. An answer that starts with an emoji is reacted with that emoji."
+                        "desc": "Create a reaction poll with 2 to 20 answers, an optional end time and optional timestamps. An answer that starts with an emoji gets that emoji as its reaction."
                     },
                     {
                         "cmd": "/poll close",
-                        "desc": "Close a simple reaction poll and replace the embed with final vote totals (the Ends line is dropped; timestamps inside answers stay)."
+                        "desc": "Close a reaction poll and replace the embed with final vote totals. The Ends line is dropped; timestamps inside answers stay."
                     },
                     {
                         "cmd": "/raidpoll",
@@ -2364,7 +2364,7 @@ const docsData = [
         "content": [
             {
                 "type": "text",
-                "text": "Turn on **Broadcast Team-Ups to Mesh** in both servers, and a Team-Up posted in one appears on the partners' boards. When the team forms, the threads are linked, so everyone can talk without jumping between servers."
+                "text": "Turn on **Broadcast Team-Ups to Mesh** in both servers, and a Team-Up posted in one appears on the partners' boards. When the team forms, the threads are linked and members can talk across servers."
             },
             {
                 "type": "text",
@@ -2507,7 +2507,7 @@ const docsData = [
         "id": "applications",
         "icon": "ph-clipboard-text",
         "title": "Applications",
-        "subtitle": "Members apply for a staff role, an event spot, or anything else. You approve or deny each request in one place.",
+        "subtitle": "Members apply for a staff role, an event spot, or anything else. You approve or deny each request from one review queue.",
         "content": [
             {
                 "type": "text",
@@ -2517,7 +2517,7 @@ const docsData = [
                 "type": "callout",
                 "variant": "tip",
                 "title": "Say who the form is for",
-                "text": "Members see the form's title and description before the questions. Both should say who can apply and what happens next, so nobody starts the wrong form."
+                "text": "Members see the form's title and description before the questions. Both should say who can apply and what happens next."
             },
             {
                 "type": "heading",
@@ -2794,7 +2794,7 @@ const docsData = [
         "id": "selfroles",
         "icon": "ph-mask-happy",
         "title": "Self-Role Menus",
-        "subtitle": "Reaction menus that let members claim and drop their own roles, without a moderator in the loop.",
+        "subtitle": "Reaction menus where members claim and drop their own roles, with no moderator step.",
         "content": [
             {
                 "type": "text",
@@ -2924,7 +2924,7 @@ const docsData = [
         "content": [
             {
                 "type": "text",
-                "text": "Choose the emoji and the number. Once a message reaches the number, SeanBot pins it, so the best answer stays easy to find."
+                "text": "Choose the emoji and the number. Once a message reaches the number, SeanBot pins it."
             },
             {
                 "type": "steps",
@@ -3074,7 +3074,7 @@ const docsData = [
         "id": "emojis",
         "icon": "ph-smiley-sticker",
         "title": "Emoji Manager & Suggestions",
-        "subtitle": "Members suggest an emoji, staff approve it, and usage gets counted so you know what to remove.",
+        "subtitle": "Members suggest an emoji, staff approve it, and usage counts show which ones to remove.",
         "content": [
             {
                 "type": "text",
@@ -3098,7 +3098,7 @@ const docsData = [
             },
             {
                 "type": "text",
-                "text": "Uploads can be PNG, JPEG, GIF or WebP, up to 256 KiB. A suggestion survives Discord's expired attachment link, so staff can still approve it days later."
+                "text": "Uploads can be PNG, JPEG, GIF or WebP, up to 256 KiB. Suggestions are copied to the bot, so staff can approve one after Discord's attachment link expires."
             },
             {
                 "type": "text",
@@ -3106,7 +3106,7 @@ const docsData = [
             },
             {
                 "type": "text",
-                "text": "Usage counts are kept by emoji id, so a rename does not reset an emoji's history and a stale page cannot make a used emoji look unused. `/emoji purge_dead` remains the Discord-side version for a quick clean-up, and `/emoji lock` controls who may use an emoji."
+                "text": "Usage counts are kept by emoji id, so a rename does not reset an emoji's history and a stale page cannot report a used emoji as unused. `/emoji purge_dead` is the Discord-side version, and `/emoji lock` controls who may use an emoji."
             },
             {
                 "type": "commands",
@@ -3228,7 +3228,7 @@ const docsData = [
                 "type": "steps",
                 "items": [
                     "Reaction Pings is on by default.",
-                    "Choose **Direct Mentions** or **Temporary Role**. A temporary role is quieter and easier to clean up.",
+                    "Choose **Direct Mentions** or **Temporary Role**. A temporary role avoids a direct mention.",
                     "Keep the user cap sensible."
                 ]
             },
@@ -3502,7 +3502,7 @@ const docsData = [
         "id": "autoreply",
         "icon": "ph-chat-centered-text",
         "title": "Auto-Reply",
-        "subtitle": "A reply in your own words whenever somebody mentions you.",
+        "subtitle": "A reply in your words whenever somebody mentions you.",
         "content": [
             {
                 "type": "text",
@@ -3771,7 +3771,7 @@ const docsData = [
         "id": "federation",
         "icon": "ph-globe-hemisphere-west",
         "title": "Federation",
-        "subtitle": "Link the servers you trust, so chosen channels and forums act like one place.",
+        "subtitle": "Link trusted servers so chosen channels and forum threads are shared between them.",
         "content": [
             {
                 "type": "text",
@@ -3867,7 +3867,7 @@ const docsData = [
         "id": "fun",
         "icon": "ph-smiley",
         "title": "Cat Facts, Quote Maker & Slap",
-        "subtitle": "Cat facts, cat pictures, quote cards from your own chat, and a slap for whoever has earned it.",
+        "subtitle": "Cat facts, cat pictures, quote cards from chat, and a slap for whoever has earned it.",
         "content": [
             {
                 "type": "heading",
@@ -4007,7 +4007,7 @@ const docsData = [
                     },
                     {
                         "cmd": "Apps &gt; React w/ emojis",
-                        "desc": "Pick emojis from your own message for the bot to react with."
+                        "desc": "Pick emojis from your message for the bot to react with."
                     },
                     {
                         "cmd": "Apps &gt; React w/ numbers",
@@ -4033,7 +4033,7 @@ const docsData = [
         "id": "faq",
         "icon": "ph-question",
         "title": "Frequently Asked Questions",
-        "subtitle": "The quick fixes for the problems people ask about most.",
+        "subtitle": "Answers to the problems people ask about most.",
         "content": [
             {
                 "type": "heading",
@@ -4081,7 +4081,7 @@ const docsData = [
             },
             {
                 "type": "text",
-                "text": "Run `/loa setup` to choose the approval channel, the leave role, the maximum duration, and the roles allowed to file or approve. `/loa status` shows your own leave, and `/loa list` shows everyone who is out."
+                "text": "Run `/loa setup` to choose the approval channel, the leave role, the maximum duration, and the roles allowed to file or approve. `/loa status` shows your leave, and `/loa list` shows everyone who is out."
             },
             {
                 "type": "text",
@@ -4127,7 +4127,7 @@ const docsData = [
             },
             {
                 "type": "text",
-                "text": "**Insights** adds the history behind the board: time online by hour in your own timezone, this week day by day, earlier weeks, the members who spend the most time online, what the server plays, and the split between desktop, mobile and web. **Play mix, week by week** compares the titles a week earned, so a change in what people play reads as a shape rather than one long table."
+                "text": "**Insights** adds the history behind the board: time online by hour in your timezone, this week day by day, earlier weeks, the members who spend the most time online, what the server plays, and the split between desktop, mobile and web. **Play mix, week by week** compares the titles a week earned in one chart."
             },
             {
                 "type": "text",
@@ -4321,7 +4321,7 @@ const docsData = [
         "content": [
             {
                 "type": "text",
-                "text": "Apply one timeout, kick or ban across every linked server, or just the ones you choose. Each server records its own result."
+                "text": "Apply one timeout, kick or ban across every linked server, or choose specific servers. Each server records its own result."
             },
             {
                 "type": "steps",
@@ -4454,7 +4454,7 @@ const docsData = [
                 "items": [
                     "Honeypot is on by default.",
                     "Open the **Honeypot** page and place the trap.",
-                    "Start with **Log only** so you can watch hits.",
+                    "Start with **Log only** to watch hits.",
                     "Press **Create Trap Channel** to make one and turn it on."
                 ]
             },
@@ -4614,7 +4614,7 @@ const docsData = [
             },
             {
                 "type": "text",
-                "text": "Announced winners are checked for account age, quarantine history and any global enforcement record. The verdict goes to a vetting channel, so staff see it before the prize is handed over."
+                "text": "Announced winners are checked for account age, quarantine history and any global enforcement record. The verdict goes to a vetting channel before the prize is handed over."
             },
             {
                 "type": "heading",
@@ -4631,7 +4631,7 @@ const docsData = [
             },
             {
                 "type": "text",
-                "text": "For a self-hosted bot, point SeanBot at the right account with `/botsupport giveawaybot botid` or `/botsupport carlbot botid`. The **Bot Support Feed** page lists everything tracked and lets you filter by status or bot."
+                "text": "For a self-hosted bot, point SeanBot at the right account with `/botsupport giveawaybot botid` or `/botsupport carlbot botid`. The **Bot Support Feed** page lists tracked events and lets you filter by status or bot."
             },
             {
                 "type": "commands",

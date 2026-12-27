@@ -8,43 +8,43 @@ const commandsDatabase = [{
     "commands": [
         {
             "name": "/adminpanel",
-            "desc": "Administration tools and utilities.",
+            "desc": "Open the admin panel.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/antiping exempt",
-            "desc": "Exempt a role, user, or channel from Anti-Ping.",
+            "desc": "Exempt a role, member or channel from Anti-Ping.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/antiping protect",
-            "desc": "Protect a role or user from being pinged.",
+            "desc": "Protect a role or member from pings.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/antiping status",
-            "desc": "Show the current Anti-Ping configuration.",
+            "desc": "Show the Anti-Ping settings.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/antiping toggle",
-            "desc": "Enable or disable Anti-Ping for this server.",
+            "desc": "Turn Anti-Ping on or off for this server.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/antiping unexempt",
-            "desc": "Remove an exemption from a role, user, or channel.",
+            "desc": "Remove an Anti-Ping exemption.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/antiping unprotect",
-            "desc": "Remove protection from a role or user.",
+            "desc": "Remove ping protection from a role or member.",
             "badge": "Manage Server",
             "type": "perm"
         },
@@ -98,7 +98,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/botsupport giveawaybot vetting",
-            "desc": "Enable or disable automatic winner vetting.",
+            "desc": "Turn automatic winner vetting on or off.",
             "badge": "Manage Server",
             "type": "perm"
         },
@@ -152,7 +152,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/carlbot vetting",
-            "desc": "Enable or disable automatic winner vetting.",
+            "desc": "Turn automatic winner vetting on or off.",
             "badge": "Manage Server",
             "type": "perm"
         },
@@ -188,13 +188,13 @@ const commandsDatabase = [{
         },
         {
             "name": "/community custombot view",
-            "desc": "View this server's bot appearance.",
+            "desc": "Show the bot's name and picture for this server.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/dashboard",
-            "desc": "Get a link to view server stats",
+            "desc": "Get a dashboard link for this server.",
             "badge": "Manage Server",
             "type": "perm"
         },
@@ -212,25 +212,25 @@ const commandsDatabase = [{
         },
         {
             "name": "/giveaway config archivechannel",
-            "desc": "Dedicated channel for permanent giveaway summaries (leave empty to clear).",
+            "desc": "Set the channel for permanent giveaway summaries.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/giveaway config blockrules",
-            "desc": "Toggle which users are blocked from entering giveaways.",
+            "desc": "Choose which users are blocked from entering.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/giveaway config button",
-            "desc": "Set the entry button emoji/text (leave empty to reset to default).",
+            "desc": "Set the entry button text and emoji.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/giveaway config color",
-            "desc": "Set the giveaway embed color (leave empty to reset to blurple).",
+            "desc": "Set the giveaway embed color.",
             "badge": "Manage Server",
             "type": "perm"
         },
@@ -248,25 +248,25 @@ const commandsDatabase = [{
         },
         {
             "name": "/giveaway config reminder",
-            "desc": "Send an ending-soon reminder to the log channel N minutes before giveaways end (0 = off).",
+            "desc": "Set how many minutes before a giveaway ends to send a reminder (0 turns it off).",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/giveaway config remindrole",
-            "desc": "Role pinged by ending-soon reminders (leave empty to clear).",
+            "desc": "Set the role pinged by ending-soon reminders.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/giveaway config show",
-            "desc": "Show the current giveaway configuration.",
+            "desc": "Show the giveaway settings.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/giveaway config toggle",
-            "desc": "Enable or disable giveaways in this server.",
+            "desc": "Turn giveaways on or off for this server.",
             "badge": "Manage Server",
             "type": "perm"
         },
@@ -278,7 +278,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/giveaway embed",
-            "desc": "Design a custom giveaway embed from a preset or a saved template.",
+            "desc": "Build a giveaway embed from a preset or saved template.",
             "badge": "Manage Server",
             "type": "perm"
         },
@@ -290,7 +290,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/giveaway entrants",
-            "desc": "See who has entered a giveaway (mods only).",
+            "desc": "List who entered a giveaway.",
             "badge": "Manage Server",
             "type": "perm"
         },
@@ -302,7 +302,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/giveaway reroll",
-            "desc": "Pick new winner(s) for an ended giveaway.",
+            "desc": "Pick new winners for an ended giveaway.",
             "badge": "Manage Server",
             "type": "perm"
         },
@@ -314,7 +314,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/gpunish appealsync",
-            "desc": "Choose whether appeal unbans apply across your network.",
+            "desc": "Choose whether unbanning an appeal applies across the network.",
             "badge": "Everyone",
             "type": "public"
         },
@@ -362,7 +362,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/help",
-            "desc": "Interactive help, quick tour, and server setup",
+            "desc": "Show help, the feature tour, or server setup.",
             "badge": "Everyone",
             "type": "public"
         },
@@ -386,7 +386,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/quarantine deploy",
-            "desc": "Create or refresh the Quarantine role in a selected verification channel.",
+            "desc": "Create or refresh the Quarantine role in a verification channel.",
             "badge": "Everyone",
             "type": "public"
         },
@@ -404,13 +404,13 @@ const commandsDatabase = [{
         },
         {
             "name": "/react",
-            "desc": "React to a message with an animated emoji",
+            "desc": "React to a message with an animated emoji.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/reminders",
-            "desc": "View and cancel your active message reminders",
+            "desc": "Show and cancel your active message reminders.",
             "badge": "Everyone",
             "type": "public"
         },
@@ -422,13 +422,13 @@ const commandsDatabase = [{
         },
         {
             "name": "/server avatar",
-            "desc": "View a member's avatar.",
+            "desc": "Show a member's avatar.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/server count",
-            "desc": "View this server's member count.",
+            "desc": "Show this server's member count.",
             "badge": "Everyone",
             "type": "public"
         },
@@ -446,13 +446,13 @@ const commandsDatabase = [{
         },
         {
             "name": "/server invite",
-            "desc": "Get information about a Discord invite.",
+            "desc": "Show a Discord invite's details.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/server inviteinfo",
-            "desc": "Show full details of one of this server's invites.",
+            "desc": "Show one of this server's invites.",
             "badge": "Everyone",
             "type": "public"
         },
@@ -464,7 +464,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/server roleinfo",
-            "desc": "Get information about a role.",
+            "desc": "Show a role's details.",
             "badge": "Everyone",
             "type": "public"
         },
@@ -476,7 +476,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/server whois",
-            "desc": "View a member's profile and server details.",
+            "desc": "Show a member's profile and server details.",
             "badge": "Everyone",
             "type": "public"
         },
@@ -488,7 +488,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/setup",
-            "desc": "Set up SeanBot: pick a server type and the features to turn on",
+            "desc": "Pick a server type and choose which features to turn on.",
             "badge": "Manage Server",
             "type": "perm"
         },
@@ -500,7 +500,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/stafflist check-results",
-            "desc": "Who has not answered the latest activity check.",
+            "desc": "List staff who have not answered the latest activity check.",
             "badge": "Manage Server",
             "type": "perm"
         },
@@ -512,7 +512,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/stafflist goal default",
-            "desc": "The goal for every staff member without one of their own.",
+            "desc": "Set the default message goal for staff.",
             "badge": "Manage Server",
             "type": "perm"
         },
@@ -530,7 +530,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/stafflist goals",
-            "desc": "Message goal progress for staff.",
+            "desc": "Show staff message goal progress.",
             "badge": "Everyone",
             "type": "public"
         },
@@ -560,7 +560,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/stafflist team",
-            "desc": "Everyone on the staff list.",
+            "desc": "Show the staff list.",
             "badge": "Everyone",
             "type": "public"
         },
@@ -633,7 +633,7 @@ const commandsDatabase = [{
     "commands": [
         {
             "name": "/archive get",
-            "desc": "Retrieve messages from an existing archive.",
+            "desc": "Show messages from a saved archive.",
             "badge": "Manage Messages",
             "type": "perm"
         },
@@ -651,13 +651,13 @@ const commandsDatabase = [{
         },
         {
             "name": "/banrelay enable",
-            "desc": "Start the ban DM relay + third-party kick/timeout logging.",
+            "desc": "Start ban DMs, and log other bots' kicks and timeouts.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/banrelay kicks",
-            "desc": "Log kicks by other bots/staff to the relay channel.",
+            "desc": "Log kicks by other bots and staff.",
             "badge": "Manage Server",
             "type": "perm"
         },
@@ -669,7 +669,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/banrelay masslimit",
-            "desc": "Moderation actions per 30s before appeal DMs pause and Server Security alerts.",
+            "desc": "Set how many moderation actions per 30s trigger a pause and security alert.",
             "badge": "Manage Server",
             "type": "perm"
         },
@@ -681,7 +681,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/banrelay timeouts",
-            "desc": "Log timeouts by other bots/staff to the relay channel.",
+            "desc": "Log timeouts by other bots and staff.",
             "badge": "Manage Server",
             "type": "perm"
         },
@@ -693,7 +693,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/lock",
-            "desc": "Toggle write access (Lock/Unlock) for a role in a channel.",
+            "desc": "Lock or unlock a channel for a role.",
             "badge": "Manage Channels",
             "type": "perm"
         },
@@ -723,7 +723,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/publicreport close",
-            "desc": "Manually close a report without deleting the message.",
+            "desc": "Close a report without deleting its message.",
             "badge": "Manage Server",
             "type": "perm"
         },
@@ -741,49 +741,49 @@ const commandsDatabase = [{
         },
         {
             "name": "/publicreport disable",
-            "desc": "Disable Public Vote Reporting in this server.",
+            "desc": "Turn public report voting off.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/publicreport enable",
-            "desc": "Enable Public Vote Reporting in this server.",
+            "desc": "Turn public report voting on.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/publicreport force_approve",
-            "desc": "Manually approve a report and delete the original message.",
+            "desc": "Approve a report and delete its message.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/publicreport force_decline",
-            "desc": "Manually decline a report.",
+            "desc": "Decline a report.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/publicreport list",
-            "desc": "List all active pending reports in this server.",
+            "desc": "List pending reports.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/publicreport log_channel",
-            "desc": "Show where public report logging is configured.",
+            "desc": "Show the public report log channel.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/publicreport notify_add_role",
-            "desc": "Ping this role when a new public report is created.",
+            "desc": "Ping this role for new public reports.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/publicreport notify_clear_roles",
-            "desc": "Clear all public report notification roles.",
+            "desc": "Clear the public report notification roles.",
             "badge": "Manage Server",
             "type": "perm"
         },
@@ -795,7 +795,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/publicreport re_report",
-            "desc": "Allow or disallow reporting messages that were previously closed.",
+            "desc": "Allow or block reporting messages that were already closed.",
             "badge": "Manage Server",
             "type": "perm"
         },
@@ -807,7 +807,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/publicreport reset",
-            "desc": "Reset Public Vote Report settings to defaults.",
+            "desc": "Reset report voting to its defaults.",
             "badge": "Manage Server",
             "type": "perm"
         },
@@ -819,7 +819,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/publicreport view_settings",
-            "desc": "Display current Public Vote Report settings.",
+            "desc": "Show the report voting settings.",
             "badge": "Manage Server",
             "type": "perm"
         },
@@ -837,7 +837,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/purgetimeout",
-            "desc": "Timeout a member and globally sweep their recent text chat spam.",
+            "desc": "Time out a member and delete their recent spam.",
             "badge": "Manage Messages",
             "type": "perm"
         },
@@ -849,21 +849,33 @@ const commandsDatabase = [{
         },
         {
             "name": "/shadowban",
-            "desc": "Hackban/Ban a user by their unique ID.",
+            "desc": "Ban a user by ID, even if they are not in the server.",
             "badge": "Ban Members",
             "type": "perm"
         },
         {
             "name": "/softban",
-            "desc": "Ban and quickly unban a user to clear their recent messages.",
+            "desc": "Ban and unban a member to clear their recent messages.",
             "badge": "Ban Members",
             "type": "perm"
+        },
+        {
+            "name": "/stafflist cancel-code",
+            "desc": "Cancel an unused dashboard sign-in link.",
+            "badge": "Everyone",
+            "type": "public"
         },
         {
             "name": "/stafflist clean",
             "desc": "Delete recent bot messages in this channel.",
             "badge": "Manage Messages",
             "type": "perm"
+        },
+        {
+            "name": "/stafflist code",
+            "desc": "Get a private dashboard sign-in link.",
+            "badge": "Everyone",
+            "type": "public"
         },
         {
             "name": "/stafflist diagnose",
@@ -879,7 +891,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/stafflist logs",
-            "desc": "View a user's warning history.",
+            "desc": "Show a member's warning history.",
             "badge": "Manage Messages",
             "type": "perm"
         },
@@ -891,7 +903,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/stafflist points",
-            "desc": "View a user's active moderation points.",
+            "desc": "Show a member's active moderation points.",
             "badge": "Manage Messages",
             "type": "perm"
         },
@@ -915,7 +927,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/timeout",
-            "desc": "Apply timeout to a member.",
+            "desc": "Time out a member.",
             "badge": "Moderate Members",
             "type": "perm"
         },
@@ -927,7 +939,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/untimeout",
-            "desc": "Remove timeout from a member.",
+            "desc": "End a member's timeout.",
             "badge": "Moderate Members",
             "type": "perm"
         },
@@ -951,7 +963,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/votemute history",
-            "desc": "Recent vote mutes, newest first.",
+            "desc": "List recent vote mutes.",
             "badge": "Everyone",
             "type": "public"
         },
@@ -981,7 +993,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/votemute settings reset",
-            "desc": "Put every vote mute setting back to its default.",
+            "desc": "Reset every vote mute setting to its default.",
             "badge": "Manage Server",
             "type": "perm"
         },
@@ -1005,13 +1017,13 @@ const commandsDatabase = [{
         },
         {
             "name": "/votemute settings vote-emoji",
-            "desc": "Set the emoji members vote with, on the card and on a voice poll's mute answer.",
+            "desc": "Set the emoji members use to vote.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/votemute settings votes",
-            "desc": "Set the fewest signatures every vote needs, whatever the share works out to.",
+            "desc": "Set the minimum signatures every vote needs.",
             "badge": "Manage Server",
             "type": "perm"
         },
@@ -1035,13 +1047,13 @@ const commandsDatabase = [{
         },
         {
             "name": "/warn clear",
-            "desc": "Clear all warnings of a user.",
+            "desc": "Clear a member's warnings.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/warn list",
-            "desc": "List warnings registered to a user.",
+            "desc": "List a member's warnings.",
             "badge": "Everyone",
             "type": "public"
         }
@@ -1054,13 +1066,13 @@ const commandsDatabase = [{
     "commands": [
         {
             "name": "/antiraid advanced",
-            "desc": "[ADMIN] Toggles advanced protection tools for this server.",
+            "desc": "Turn strike escalation and channel sensitivity on or off.",
             "badge": "Administrator",
             "type": "perm"
         },
         {
             "name": "/antiraid audit",
-            "desc": "Scans the server to find where the bot is lacking permissions.",
+            "desc": "Check where the bot is missing permissions.",
             "badge": "Administrator",
             "type": "perm"
         },
@@ -1078,25 +1090,25 @@ const commandsDatabase = [{
         },
         {
             "name": "/antiraid dashboard",
-            "desc": "Shows every protection toggle in plain language.",
+            "desc": "Show every protection toggle.",
             "badge": "Administrator",
             "type": "perm"
         },
         {
             "name": "/antiraid image_check",
-            "desc": "Explains why the scam-image scan did or did not fire on a message.",
+            "desc": "Explain why the scam-image scan did or did not fire on a message.",
             "badge": "Administrator",
             "type": "perm"
         },
         {
             "name": "/antiraid list_patterns",
-            "desc": "List the scam message patterns Anti-Raid recognises.",
+            "desc": "List the scam message patterns Anti-Raid checks for.",
             "badge": "Administrator",
             "type": "perm"
         },
         {
             "name": "/antiraid logs",
-            "desc": "Displays recent persistent security audit logs for the server.",
+            "desc": "Show recent security audit entries.",
             "badge": "Administrator",
             "type": "perm"
         },
@@ -1108,7 +1120,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/antiraid pause",
-            "desc": "Suspends join detection for high-traffic events.",
+            "desc": "Pause join detection for high-traffic events.",
             "badge": "Administrator",
             "type": "perm"
         },
@@ -1120,19 +1132,19 @@ const commandsDatabase = [{
         },
         {
             "name": "/antiraid quarantine",
-            "desc": "Open the dedicated Quarantine setup.",
+            "desc": "Open the Quarantine setup.",
             "badge": "Administrator",
             "type": "perm"
         },
         {
             "name": "/antiraid register_local_scam",
-            "desc": "Registers scam screenshots for this server only.",
+            "desc": "Block a scam screenshot for this server only.",
             "badge": "Administrator",
             "type": "perm"
         },
         {
             "name": "/antiraid register_pattern",
-            "desc": "Adds a custom scam message pattern.",
+            "desc": "Add a custom scam message pattern.",
             "badge": "Administrator",
             "type": "perm"
         },
@@ -1156,31 +1168,31 @@ const commandsDatabase = [{
         },
         {
             "name": "/antiraid setup",
-            "desc": "Guided setup wizard for anti-raid protection.",
+            "desc": "Start the Anti-Raid setup wizard.",
             "badge": "Administrator",
             "type": "perm"
         },
         {
             "name": "/antiraid simulate",
-            "desc": "Test a message to see how risky Anti-Raid would find it.",
+            "desc": "Test how risky Anti-Raid finds a message.",
             "badge": "Administrator",
             "type": "perm"
         },
         {
             "name": "/antiraid threatlist",
-            "desc": "List members Anti-Raid currently rates as a high risk.",
+            "desc": "List members with a high Anti-Raid risk score.",
             "badge": "Administrator",
             "type": "perm"
         },
         {
             "name": "/antiraid toggle",
-            "desc": "Enable or disable a single protection detector.",
+            "desc": "Turn one protection detector on or off.",
             "badge": "Administrator",
             "type": "perm"
         },
         {
             "name": "/antiraid unquarantine",
-            "desc": "Restores a quarantined user's saved roles.",
+            "desc": "Restore a quarantined member's saved roles.",
             "badge": "Administrator",
             "type": "perm"
         },
@@ -1192,43 +1204,43 @@ const commandsDatabase = [{
         },
         {
             "name": "/antiraid unregister_scam",
-            "desc": "Removes a blocked scam image.",
+            "desc": "Remove a blocked scam image.",
             "badge": "Administrator",
             "type": "perm"
         },
         {
             "name": "/antiraid whitelist",
-            "desc": "Toggles a role to bypass all detection.",
+            "desc": "Let a role bypass Anti-Raid detection.",
             "badge": "Administrator",
             "type": "perm"
         },
         {
             "name": "/automod allow_word",
-            "desc": "Teach AutoMod a word is safe (remove from block list).",
+            "desc": "Allow a word in AutoMod.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/automod block_word",
-            "desc": "Teach AutoMod a blocked word or phrase.",
+            "desc": "Add a blocked word or phrase to AutoMod.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/automod forget",
-            "desc": "Make the Mind forget every lesson (filters stay).",
+            "desc": "Make AutoMod forget its lessons. Filters stay.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/automod learn",
-            "desc": "Turn the Mind's self-tuning on or off.",
+            "desc": "Turn AutoMod self-tuning on or off.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/automod mind",
-            "desc": "Meet AutoMod's mind: mood, precision and lessons.",
+            "desc": "Show AutoMod's current settings and lessons.",
             "badge": "Everyone",
             "type": "public"
         },
@@ -1240,19 +1252,19 @@ const commandsDatabase = [{
         },
         {
             "name": "/automod teach",
-            "desc": "Correct AutoMod: allow/block a word/domain or mark false positive.",
+            "desc": "Correct AutoMod: allow or block a word or domain, or mark a false positive.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/honeypot add_channel",
-            "desc": "Mark a text channel as a honeypot trap channel.",
+            "desc": "Make a text channel a honeypot trap.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/honeypot deploy",
-            "desc": "Create a trap channel and arm it as a honeypot in one step.",
+            "desc": "Create a trap channel and arm it as a honeypot.",
             "badge": "Manage Server",
             "type": "perm"
         },
@@ -1270,19 +1282,19 @@ const commandsDatabase = [{
         },
         {
             "name": "/honeypot move",
-            "desc": "Move an armed trap channel into a category (or to the top level).",
+            "desc": "Move a trap channel to a category or the top level.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/honeypot remove_channel",
-            "desc": "Unmark a text channel as a honeypot trap channel.",
+            "desc": "Remove a text channel from the trap list.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/honeypot status",
-            "desc": "Show the current Honeypot configuration.",
+            "desc": "Show the Honeypot settings.",
             "badge": "Everyone",
             "type": "public"
         },
@@ -1299,8 +1311,20 @@ const commandsDatabase = [{
             "type": "perm"
         },
         {
+            "name": "/log evidence",
+            "desc": "Recover images archived from a deleted message or log post.",
+            "badge": "Manage Server",
+            "type": "perm"
+        },
+        {
+            "name": "/log evidence_backfill",
+            "desc": "Copy files from deletion logs in your log channel into the evidence archive.",
+            "badge": "Manage Server",
+            "type": "perm"
+        },
+        {
             "name": "/log health",
-            "desc": "Enable or disable SeanBot permission-health alert notifications",
+            "desc": "Turn SeanBot permission alerts on or off.",
             "badge": "Manage Server",
             "type": "perm"
         },
@@ -1312,43 +1336,43 @@ const commandsDatabase = [{
         },
         {
             "name": "/log ignore_log_list",
-            "desc": "List channels where ALL logging is ignored",
+            "desc": "List channels where all logging is ignored.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/log ignore_log_unadd",
-            "desc": "Resume logging events in a channel",
+            "desc": "Resume logging events in a channel.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/log ignore_reaction_add",
-            "desc": "Stop logging REACTIONS in a channel",
+            "desc": "Stop logging reactions in a channel.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/log ignore_reaction_list",
-            "desc": "List channels where reactions are ignored",
+            "desc": "List channels where reactions are ignored.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/log ignore_reaction_unadd",
-            "desc": "Resume logging REACTIONS in a channel",
+            "desc": "Resume logging reactions in a channel.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/log list",
-            "desc": "List log types",
+            "desc": "List log types.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/log metrics",
-            "desc": "See how reliably logs are delivered and whether any fail.",
+            "desc": "Show log delivery counts and failures.",
             "badge": "Administrator",
             "type": "perm"
         },
@@ -1378,49 +1402,49 @@ const commandsDatabase = [{
         },
         {
             "name": "/log unwatch_presence",
-            "desc": "Stop logging one member's presence changes",
+            "desc": "Stop logging one member's presence changes.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/log unwatch_reaction",
-            "desc": "Stop logging reactions on a watched message",
+            "desc": "Stop logging reactions on a watched message.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/log watch_presence",
-            "desc": "Log one member's presence changes",
+            "desc": "Log one member's presence changes.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/log watch_presence_auto",
-            "desc": "Follow new members' presence automatically for a set number of days",
+            "desc": "Follow new members' presence for a set number of days.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/log watch_presence_list",
-            "desc": "List members watched for presence changes",
+            "desc": "List members watched for presence changes.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/log watch_reaction",
-            "desc": "Log reactions on one message, even after it leaves the cache",
+            "desc": "Log reactions on one message, even after it leaves the cache.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/log watch_reaction_auto",
-            "desc": "Auto-watch pinned and starred messages for reaction logging",
+            "desc": "Watch pinned and starred messages for reactions.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/log watch_reaction_list",
-            "desc": "List messages watched for reactions",
+            "desc": "List messages watched for reactions.",
             "badge": "Manage Server",
             "type": "perm"
         },
@@ -1463,7 +1487,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/appeals notify_clear_roles",
-            "desc": "Clear all ban appeal notification roles.",
+            "desc": "Clear the ban appeal notification roles.",
             "badge": "Manage Server",
             "type": "perm"
         },
@@ -1487,37 +1511,37 @@ const commandsDatabase = [{
         },
         {
             "name": "/appeals view",
-            "desc": "View one ban appeal.",
+            "desc": "Show one ban appeal.",
             "badge": "Appeal Reviewer",
             "type": "perm"
         },
         {
             "name": "/loa config",
-            "desc": "View current Leave of Absence (LOA) configuration.",
+            "desc": "Show the current leave of absence settings.",
             "badge": "Administrator",
             "type": "perm"
         },
         {
             "name": "/loa list",
-            "desc": "View and manage all active and scheduled LOAs.",
+            "desc": "View active and scheduled LOAs.",
             "badge": "LOA Reviewer",
             "type": "perm"
         },
         {
             "name": "/loa request",
-            "desc": "Submit a new Leave of Absence request.",
+            "desc": "Request a leave of absence.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/loa setup",
-            "desc": "Configure LOA review channel, user/admin roles, duration, and auto-approval.",
+            "desc": "Choose where requests go, who reviews them, and how long leave lasts.",
             "badge": "Administrator",
             "type": "perm"
         },
         {
             "name": "/loa status",
-            "desc": "Check, Extend, or Cancel your LOAs.",
+            "desc": "Check, extend or cancel your LOAs.",
             "badge": "Everyone",
             "type": "public"
         },
@@ -1559,7 +1583,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/suggestion setup",
-            "desc": "Choose where new suggestions should be posted.",
+            "desc": "Choose where new suggestions go.",
             "badge": "Manage Server",
             "type": "perm"
         },
@@ -1571,97 +1595,97 @@ const commandsDatabase = [{
         },
         {
             "name": "/ticket add",
-            "desc": "Staff: add a member to the current ticket channel",
+            "desc": "Add a member to this ticket.",
             "badge": "Ticket Staff",
             "type": "perm"
         },
         {
             "name": "/ticket claim",
-            "desc": "Staff: assign the current ticket to yourself",
+            "desc": "Assign this ticket to you.",
             "badge": "Ticket Staff",
             "type": "perm"
         },
         {
             "name": "/ticket close",
-            "desc": "Close this ticket, save transcript, log it, and clean up the channel",
+            "desc": "Close this ticket, save the transcript, log it and clean up the channel.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/ticket create",
-            "desc": "Open a private support ticket from the default panel",
+            "desc": "Open a private support ticket.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/ticket help",
-            "desc": "Show the ticket commands and what each one does",
+            "desc": "List the ticket commands.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/ticket info",
-            "desc": "Show creator, status, priority, assignee, panel, and tags",
+            "desc": "Show this ticket's creator, status, priority, assignee, panel and tags.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/ticket panel",
-            "desc": "Admin: post a reusable ticket panel in a text channel",
+            "desc": "Post a ticket panel in a channel.",
             "badge": "Ticket Administrator",
             "type": "perm"
         },
         {
             "name": "/ticket priority",
-            "desc": "Staff: set this ticket's priority level",
+            "desc": "Set this ticket's priority.",
             "badge": "Ticket Staff",
             "type": "perm"
         },
         {
             "name": "/ticket remove",
-            "desc": "Staff: remove a member from the current ticket channel",
+            "desc": "Remove a member from this ticket.",
             "badge": "Ticket Staff",
             "type": "perm"
         },
         {
             "name": "/ticket reopen",
-            "desc": "Reopen a solved ticket back to the open queue",
+            "desc": "Reopen a solved ticket.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/ticket setup_channel",
-            "desc": "Admin: create a ticket category, panel channel, and default panel",
+            "desc": "Create a ticket category, panel channel and default panel.",
             "badge": "Ticket Administrator",
             "type": "perm"
         },
         {
             "name": "/ticket staffsay",
-            "desc": "Staff: post an internal note inside the current ticket",
+            "desc": "Post a staff-only note in this ticket.",
             "badge": "Ticket Staff",
             "type": "perm"
         },
         {
             "name": "/ticket sync",
-            "desc": "Staff: rebuild permissions for all active tickets",
+            "desc": "Rebuild permissions for active tickets.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/ticket unclaim",
-            "desc": "Staff: release the current ticket back to the queue",
+            "desc": "Return this ticket to the queue.",
             "badge": "Ticket Staff",
             "type": "perm"
         },
         {
             "name": "/ticket waiting_staff",
-            "desc": "Mark the ticket as waiting on staff",
+            "desc": "Mark the ticket as waiting on staff.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/ticket waiting_user",
-            "desc": "Staff: mark the ticket as waiting on the user",
+            "desc": "Mark this ticket as waiting on the user.",
             "badge": "Everyone",
             "type": "public"
         }
@@ -1674,7 +1698,7 @@ const commandsDatabase = [{
     "commands": [
         {
             "name": "/activity disable",
-            "desc": "Disable activity tracking for this server.",
+            "desc": "Turn activity tracking off for this server.",
             "badge": "Manage Server",
             "type": "perm"
         },
@@ -1686,7 +1710,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/community birthday channel",
-            "desc": "Where celebrations post (admin).",
+            "desc": "Set the birthday announcement channel.",
             "badge": "Administrator",
             "type": "perm"
         },
@@ -1704,13 +1728,13 @@ const commandsDatabase = [{
         },
         {
             "name": "/community birthday upcoming",
-            "desc": "Birthdays in the next days.",
+            "desc": "List upcoming birthdays.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/community booster_role clear",
-            "desc": "Disable the server booster role system.",
+            "desc": "Turn the booster role off.",
             "badge": "Administrator",
             "type": "perm"
         },
@@ -1722,13 +1746,13 @@ const commandsDatabase = [{
         },
         {
             "name": "/community booster_role sync",
-            "desc": "Give the booster role to current boosters, remove it from past boosters.",
+            "desc": "Give the role to current boosters and remove it from past boosters.",
             "badge": "Administrator",
             "type": "perm"
         },
         {
             "name": "/community booster_role view",
-            "desc": "View the current server booster role.",
+            "desc": "Show the current booster role.",
             "badge": "Everyone",
             "type": "public"
         },
@@ -1764,7 +1788,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/community kudos leaderboard",
-            "desc": "Top thanked members on this server.",
+            "desc": "Show the top thanked members.",
             "badge": "Everyone",
             "type": "public"
         },
@@ -1794,7 +1818,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/community selfroles list",
-            "desc": "Show this server's self-role menus.",
+            "desc": "Show the self-role menus.",
             "badge": "Everyone",
             "type": "public"
         },
@@ -1812,13 +1836,13 @@ const commandsDatabase = [{
         },
         {
             "name": "/poll close",
-            "desc": "Close a simple reaction poll and show final totals.",
+            "desc": "Close a reaction poll and show the totals.",
             "badge": "Manage Messages",
             "type": "perm"
         },
         {
             "name": "/poll create",
-            "desc": "Create a simple reaction poll. An answer starting with an emoji gets that emoji, not a number.",
+            "desc": "Create a reaction poll. An answer starting with an emoji gets that emoji, not a number.",
             "badge": "Manage Messages",
             "type": "perm"
         },
@@ -1830,13 +1854,13 @@ const commandsDatabase = [{
         },
         {
             "name": "/raid cache",
-            "desc": "Show what the raid system is holding in memory.",
+            "desc": "Show what the raid cache is holding.",
             "badge": "Administrator",
             "type": "perm"
         },
         {
             "name": "/raid cancel",
-            "desc": "Cancel a signup board - the message is marked and the board cleared.",
+            "desc": "Cancel a signup board and clear it from the channel.",
             "badge": "Administrator",
             "type": "perm"
         },
@@ -1848,7 +1872,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/raid create",
-            "desc": "Build a raid with a live preview - caps, waitlist, drafts, publish.",
+            "desc": "Build a raid with caps and a waitlist, then publish it.",
             "badge": "Everyone",
             "type": "public"
         },
@@ -1866,13 +1890,13 @@ const commandsDatabase = [{
         },
         {
             "name": "/raid edit",
-            "desc": "Edit a signup board - opens the editor, or applies the fields given.",
+            "desc": "Change a signup board, or open the editor and do it by hand.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/raid history",
-            "desc": "Show one board's whole story: its lifecycle and signups.",
+            "desc": "Show a board's history and signups.",
             "badge": "Everyone",
             "type": "public"
         },
@@ -1902,7 +1926,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/raid schedule",
-            "desc": "Set a raid up once and have its signup post every week.",
+            "desc": "Schedule a raid so its signup posts every week.",
             "badge": "Manage Messages",
             "type": "perm"
         },
@@ -1938,13 +1962,13 @@ const commandsDatabase = [{
         },
         {
             "name": "/raidpoll",
-            "desc": "Create signup polls step by step - guided wizard for any game",
+            "desc": "Create a signup poll for any game.",
             "badge": "Manage Channels",
             "type": "perm"
         },
         {
             "name": "/returning_role clear",
-            "desc": "Disable the returning member role system.",
+            "desc": "Turn the returning member role off.",
             "badge": "Administrator",
             "type": "perm"
         },
@@ -1956,7 +1980,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/returning_role view",
-            "desc": "View the current returning member role.",
+            "desc": "Show the current returning member role.",
             "badge": "Everyone",
             "type": "public"
         },
@@ -1974,79 +1998,79 @@ const commandsDatabase = [{
         },
         {
             "name": "/teamup alias",
-            "desc": "[Admin] Map a short name to a dungeon, or remove the mapping.",
+            "desc": "Map a short name to a dungeon, or remove the mapping.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/teamup category",
-            "desc": "[Admin] Set category for team-up countdown.",
+            "desc": "Set the Team-Up countdown category.",
             "badge": "Manage Channels",
             "type": "perm"
         },
         {
             "name": "/teamup channel",
-            "desc": "[Admin] Set the channel where Team-Ups will be posted",
+            "desc": "Set the Team-Up channel.",
             "badge": "Manage Channels",
             "type": "perm"
         },
         {
             "name": "/teamup config",
-            "desc": "[Admin] Set how closely a dungeon name must match and how often to suggest.",
+            "desc": "Set dungeon name matching and suggestion frequency.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/teamup create",
-            "desc": "Open a form to create a team-up.",
+            "desc": "Open the Team-Up form.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/teamup edit",
-            "desc": "Edit your active team-up request",
+            "desc": "Edit your active Team-Up.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/teamup end",
-            "desc": "Close and delete your active team-up channel",
+            "desc": "Close and delete your Team-Up channel.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/teamup extend",
-            "desc": "Add more time to your active team-up",
+            "desc": "Add time to your active Team-Up.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/teamup list",
-            "desc": "List active team-ups in the server",
+            "desc": "List active Team-Ups.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/teamup notify",
-            "desc": "Get a DM reminder 5 minutes before your team-up expires",
+            "desc": "DM you 5 minutes before your Team-Up expires.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/teamup quick",
-            "desc": "Create a team-up request with options instead of the form.",
+            "desc": "Create a Team-Up request with a command.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/teamup role",
-            "desc": "[Admin] Set a role to be pinged when a new Team-Up is posted",
+            "desc": "Set the role pinged for new Team-Ups.",
             "badge": "Manage Roles",
             "type": "perm"
         },
         {
             "name": "/teamup transfer-host",
-            "desc": "Transfer leadership of your team-up",
+            "desc": "Transfer host of your Team-Up.",
             "badge": "Everyone",
             "type": "public"
         }
@@ -2059,7 +2083,7 @@ const commandsDatabase = [{
     "commands": [
         {
             "name": "/create",
-            "desc": "Create an Event or Poll",
+            "desc": "Create an event or poll.",
             "badge": "Everyone",
             "type": "public"
         },
@@ -2071,19 +2095,19 @@ const commandsDatabase = [{
         },
         {
             "name": "/event config clean",
-            "desc": "Permanently delete old event/poll history from the database.",
+            "desc": "Delete old event and poll history.",
             "badge": "Administrator",
             "type": "perm"
         },
         {
             "name": "/event config event",
-            "desc": "Set the default category for creating Event Voice Channels",
+            "desc": "Set the default category for event voice channels.",
             "badge": "Manage Channels",
             "type": "perm"
         },
         {
             "name": "/event config poll",
-            "desc": "Set the default category for creating Poll Voice Channels",
+            "desc": "Set the default category for poll voice channels.",
             "badge": "Manage Channels",
             "type": "perm"
         },
@@ -2095,7 +2119,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/event refresh",
-            "desc": "Force an immediate update of all active events and polls.",
+            "desc": "Update all active events and polls now.",
             "badge": "Administrator",
             "type": "perm"
         },
@@ -2107,43 +2131,43 @@ const commandsDatabase = [{
         },
         {
             "name": "/timeping auto add",
-            "desc": "Add a channel to auto-watch for events.",
+            "desc": "Watch a channel for new events.",
             "badge": "Manage Channels",
             "type": "perm"
         },
         {
             "name": "/timeping auto list",
-            "desc": "List channels currently being auto-watched.",
+            "desc": "List watched channels.",
             "badge": "Manage Channels",
             "type": "perm"
         },
         {
             "name": "/timeping auto remove",
-            "desc": "Remove a channel from auto-watch.",
+            "desc": "Stop watching a channel for events.",
             "badge": "Manage Channels",
             "type": "perm"
         },
         {
             "name": "/timeping auto settings",
-            "desc": "Configure settings for an auto-watched channel.",
+            "desc": "Choose when an auto-watched channel pings.",
             "badge": "Manage Channels",
             "type": "perm"
         },
         {
             "name": "/timeping defaults set",
-            "desc": "Set Server defaults.",
+            "desc": "Set the server defaults.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/timeping defaults view",
-            "desc": "View Server defaults.",
+            "desc": "Show the server defaults.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/timeping dlq",
-            "desc": "Admin: list, replay, or clear failed reminder deliveries.",
+            "desc": "List, replay or clear failed reminder deliveries.",
             "badge": "Administrator",
             "type": "perm"
         },
@@ -2155,31 +2179,31 @@ const commandsDatabase = [{
         },
         {
             "name": "/timeping help",
-            "desc": "Show all available TimePing commands.",
+            "desc": "Show the TimePing commands.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/timeping info",
-            "desc": "View bot statistics and helpful links.",
+            "desc": "Show bot statistics and links.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/timeping my-events",
-            "desc": "View all upcoming events you have joined.",
+            "desc": "List upcoming events you have joined.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/timeping native",
-            "desc": "Link a TimePing to a Native Discord Event.",
+            "desc": "Link a TimePing to a Discord event.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/timeping remove",
-            "desc": "Stop watching a message or Native Event and delete its timers.",
+            "desc": "Stop watching a message or Discord event and delete its timers.",
             "badge": "Everyone",
             "type": "public"
         },
@@ -2191,31 +2215,31 @@ const commandsDatabase = [{
         },
         {
             "name": "/timeping server-events",
-            "desc": "List all active events running in this server.",
+            "desc": "List active events in this server.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/timeping simulate",
-            "desc": "Preview exact reminder firing times before creating an event.",
+            "desc": "Preview when reminders will fire before creating an event.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/timeping templates add",
-            "desc": "Add a new interval template (e.g. 'tournament' -> '24,2,0.5').",
+            "desc": "Add an interval template, like 'tournament' -> '24,2,0.5'.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/timeping templates list",
-            "desc": "List all saved interval templates for the server.",
+            "desc": "List saved interval templates.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/timeping templates remove",
-            "desc": "Remove an existing interval template.",
+            "desc": "Remove a saved interval template.",
             "badge": "Manage Server",
             "type": "perm"
         },
@@ -2227,31 +2251,31 @@ const commandsDatabase = [{
         },
         {
             "name": "/timezone admin-set",
-            "desc": "Forcefully set a user's timezone.",
+            "desc": "Set a member's timezone.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/timezone channel",
-            "desc": "Creates a channel for timezone selection.",
+            "desc": "Create a channel for picking timezones.",
             "badge": "Administrator",
             "type": "perm"
         },
         {
             "name": "/timezone clear",
-            "desc": "Clear your personal timezone setting.",
+            "desc": "Clear your timezone.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/timezone compare",
-            "desc": "Compare what a specific time means for you vs another user.",
+            "desc": "Compare a time between you and another member.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/timezone detect",
-            "desc": "Automatically find your timezone by telling me your current local time.",
+            "desc": "Find your timezone from your current local time.",
             "badge": "Everyone",
             "type": "public"
         },
@@ -2269,7 +2293,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/timezone roles-sync",
-            "desc": "Give everyone who set a timezone the matching role.",
+            "desc": "Give members with a timezone the matching role.",
             "badge": "Manage Roles",
             "type": "perm"
         },
@@ -2287,25 +2311,25 @@ const commandsDatabase = [{
         },
         {
             "name": "/timezone suggest-set",
-            "desc": "Suggest a timezone for another user and let them approve it.",
+            "desc": "Suggest a timezone for another member to approve.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/timezone update",
-            "desc": "Updates old timezone channels.",
+            "desc": "Update old timezone channels.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/timezone user",
-            "desc": "Check another user's current local time.",
+            "desc": "Show another member's local time.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/timezone view",
-            "desc": "View your personal timezone.",
+            "desc": "Show your timezone.",
             "badge": "Everyone",
             "type": "public"
         }
@@ -2318,61 +2342,61 @@ const commandsDatabase = [{
     "commands": [
         {
             "name": "/autopin channel_override",
-            "desc": "Set a custom threshold for a specific channel.",
+            "desc": "Set a reaction count for one channel.",
             "badge": "Manage Messages",
             "type": "perm"
         },
         {
             "name": "/autopin set_emoji",
-            "desc": "Set a custom emoji for Auto-Pins.(Default: 📌)",
+            "desc": "Set the emoji members react with. Defaults to 📌.",
             "badge": "Manage Messages",
             "type": "perm"
         },
         {
             "name": "/autopin set_threshold",
-            "desc": "Set the default required reactions to auto-pin.",
+            "desc": "Set how many reactions a message needs to be pinned.",
             "badge": "Manage Messages",
             "type": "perm"
         },
         {
             "name": "/autopin settings",
-            "desc": "View current auto-pin configurations.",
+            "desc": "Show the current Auto-Pin settings.",
             "badge": "Manage Messages",
             "type": "perm"
         },
         {
             "name": "/autopin stats",
-            "desc": "View live AutoPin system statistics.",
+            "desc": "Show Auto-Pin stats.",
             "badge": "Manage Messages",
             "type": "perm"
         },
         {
             "name": "/autopin toggle",
-            "desc": "Turn the entire Auto-Pin system on or off for this server.",
+            "desc": "Turn Auto-Pin on or off for this server.",
             "badge": "Manage Messages",
             "type": "perm"
         },
         {
             "name": "/autopin toggle_channel",
-            "desc": "Enable or disable auto-pins in a specific channel.",
+            "desc": "Turn auto-pins on or off in one channel.",
             "badge": "Manage Messages",
             "type": "perm"
         },
         {
             "name": "/autoping authors",
-            "desc": "Safety controls for regular message authors.",
+            "desc": "Set safety controls for regular message authors.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/autoping limits",
-            "desc": "Adjust the maximum user limit for admins/roles.",
+            "desc": "Set the maximum user limit for admins and roles.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/autoping roles",
-            "desc": "Manage which roles are allowed to use the reaction pinger.",
+            "desc": "Choose which roles can use reaction pings.",
             "badge": "Everyone",
             "type": "public"
         },
@@ -2390,55 +2414,55 @@ const commandsDatabase = [{
         },
         {
             "name": "/embed clone",
-            "desc": "Clone/Copy an existing live embed message or template into the designer.",
+            "desc": "Copy a live embed message or template into the builder.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/embed delete",
-            "desc": "Permanently delete a saved embed template.",
+            "desc": "Delete a saved embed template.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/embed disable",
-            "desc": "Disable and remove an active automated trigger.",
+            "desc": "Turn off and remove an active embed trigger.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/embed list",
-            "desc": "View all saved custom embed templates in this server.",
+            "desc": "List saved embed templates.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/embed load",
-            "desc": "Retrieve and place a saved embed template into a channel.",
+            "desc": "Post a saved embed template in a channel.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/emoji lock",
-            "desc": "Restrict an emoji to a specific role.",
+            "desc": "Restrict an emoji to one role.",
             "badge": "Manage Expressions",
             "type": "perm"
         },
         {
             "name": "/emoji purge_dead",
-            "desc": "Delete custom emojis that haven't been used in a specific number of days.",
+            "desc": "Delete custom emojis unused for this many days.",
             "badge": "Administrator",
             "type": "perm"
         },
         {
             "name": "/emoji react_lock_bulk",
-            "desc": "Prevent users without a role from reacting with multiple emojis at once.",
+            "desc": "Restrict these emojis to members with this role.",
             "badge": "Manage Expressions",
             "type": "perm"
         },
         {
             "name": "/emoji set_channel_cooldown",
-            "desc": "Set a different wait between locked reactions in one channel.",
+            "desc": "Set a separate reaction cooldown for one channel.",
             "badge": "Administrator",
             "type": "perm"
         },
@@ -2462,13 +2486,13 @@ const commandsDatabase = [{
         },
         {
             "name": "/emoji sticker_suggestion_queue",
-            "desc": "View recent sticker suggestions and their review status.",
+            "desc": "Show recent sticker suggestions and their status.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/emoji sticker_suggestion_setup",
-            "desc": "Configure the sticker suggestion review workflow.",
+            "desc": "Choose who reviews sticker suggestions, and where they're posted.",
             "badge": "Manage Server",
             "type": "perm"
         },
@@ -2486,25 +2510,25 @@ const commandsDatabase = [{
         },
         {
             "name": "/emoji suggest_purge",
-            "desc": "See a list of custom emojis that haven't been used recently.",
+            "desc": "Show custom emojis that haven't been used recently.",
             "badge": "Manage Expressions",
             "type": "perm"
         },
         {
             "name": "/emoji suggestion_queue",
-            "desc": "View recent emoji suggestions and their review status.",
+            "desc": "Show recent emoji suggestions and their status.",
             "badge": "Reviewer",
             "type": "perm"
         },
         {
             "name": "/emoji suggestion_setup",
-            "desc": "Configure the emoji suggestion review workflow.",
+            "desc": "Choose who reviews emoji suggestions, and where they're posted.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/emoji unlock",
-            "desc": "Remove a specific role restriction from an emoji.",
+            "desc": "Remove a role restriction from an emoji.",
             "badge": "Manage Expressions",
             "type": "perm"
         },
@@ -2558,61 +2582,61 @@ const commandsDatabase = [{
         },
         {
             "name": "/star advanced",
-            "desc": "Set advanced starboard options",
+            "desc": "Set the star emoji, self-star and embed color.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/star ignore",
-            "desc": "Ignore a channel from the starboard",
+            "desc": "Ignore a channel in the starboard.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/star info",
-            "desc": "View starboard configuration",
+            "desc": "Show the starboard settings.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/star rules",
-            "desc": "Set role, age, and emoji rules",
+            "desc": "Set the role, age and emoji rules.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/star set",
-            "desc": "Set starboard channel and options",
+            "desc": "Set the starboard channel and options.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/star stats dashboard",
-            "desc": "Advanced Starboard Metrics & Analytics",
+            "desc": "Show detailed starboard stats.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/star stats leaderboard",
-            "desc": "Top users who GAVE the most stars",
+            "desc": "Show who gave the most stars.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/star stats top_message",
-            "desc": "Most starred message",
+            "desc": "Show the most starred message.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/star toggle",
-            "desc": "Turn the starboard completely on or off",
+            "desc": "Turn the starboard on or off.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/star unignore",
-            "desc": "Remove a channel from ignore list",
+            "desc": "Unignore a channel in the starboard.",
             "badge": "Manage Server",
             "type": "perm"
         },
@@ -2661,25 +2685,25 @@ const commandsDatabase = [{
     "commands": [
         {
             "name": "/counter create",
-            "desc": "Create a custom stats counter channel",
+            "desc": "Create a custom counter channel.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/counter delete",
-            "desc": "Remove a counter channel from tracking",
+            "desc": "Stop tracking a counter channel.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/counter list",
-            "desc": "List all registered counter channels in this server",
+            "desc": "List the server's counter channels.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/counter setup",
-            "desc": "Create counter channels from a ready-made set",
+            "desc": "Create counter channels from a preset.",
             "badge": "Everyone",
             "type": "public"
         },
@@ -2691,19 +2715,19 @@ const commandsDatabase = [{
         },
         {
             "name": "/stats digest",
-            "desc": "Weekly activity summary with trends and top members",
+            "desc": "Show this week's activity summary and top members.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/stats growth",
-            "desc": "Show a 30-day member growth chart",
+            "desc": "Show a 30-day member growth chart.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/stats overview",
-            "desc": "Display full server metrics dashboard",
+            "desc": "See activity totals for the server.",
             "badge": "Everyone",
             "type": "public"
         },
@@ -2727,19 +2751,19 @@ const commandsDatabase = [{
         },
         {
             "name": "/vc list",
-            "desc": "List templates.",
+            "desc": "List channel templates.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/vc load",
-            "desc": "Load template.",
+            "desc": "Load a channel template.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/vc save",
-            "desc": "Save template.",
+            "desc": "Save a channel template.",
             "badge": "Everyone",
             "type": "public"
         },
@@ -2757,43 +2781,43 @@ const commandsDatabase = [{
         },
         {
             "name": "/voice graph",
-            "desc": "Historical weekly voice activity chart for a user.",
+            "desc": "Show a member's weekly voice chart.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/voice leaderboard",
-            "desc": "Server voice activity leaderboard (Active Members).",
+            "desc": "Show the voice activity leaderboard.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/voice loyalty",
-            "desc": "Rank members by their average time in voice (at least five sessions).",
+            "desc": "Rank members by average voice time, with at least five sessions.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/voice sessions",
-            "desc": "Longest unbroken voice sessions recorded.",
+            "desc": "Show the longest voice sessions on record.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/voice stats",
-            "desc": "View overall server voice analytics.",
+            "desc": "Show the server's voice stats.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/voice streaks",
-            "desc": "Most consistent voice users (Active Members).",
+            "desc": "Show the most consistent voice members.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/voice user",
-            "desc": "View detailed voice statistics for a specific user.",
+            "desc": "Show one member's voice stats.",
             "badge": "Everyone",
             "type": "public"
         }
@@ -2806,7 +2830,7 @@ const commandsDatabase = [{
     "commands": [
         {
             "name": "/identity clear",
-            "desc": "Clear your custom identity",
+            "desc": "Clear your custom identity.",
             "badge": "Everyone",
             "type": "public"
         },
@@ -2818,61 +2842,61 @@ const commandsDatabase = [{
         },
         {
             "name": "/identity proof",
-            "desc": "Submit a verification code to prove ownership",
+            "desc": "Submit a verification code to prove ownership.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/identity set",
-            "desc": "Set your global federation identity",
+            "desc": "Set your global federation identity.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/identity unverify",
-            "desc": "Unverify a user's identity (Admin only)",
+            "desc": "Remove a member's verified identity.",
             "badge": "Administrator",
             "type": "perm"
         },
         {
             "name": "/identity verify",
-            "desc": "Verify a user's identity (Admin only)",
+            "desc": "Verify a member's federation identity.",
             "badge": "Administrator",
             "type": "perm"
         },
         {
             "name": "/identity view",
-            "desc": "View your current identity",
+            "desc": "Show your current identity.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/relay ban",
-            "desc": "Ban a user from the relay network",
+            "desc": "Ban a member from the relay network.",
             "badge": "Network Manager",
             "type": "perm"
         },
         {
             "name": "/relay config",
-            "desc": "Configure moderation behavior for this relay network",
+            "desc": "Choose how moderation works on this relay network.",
             "badge": "Network Manager",
             "type": "perm"
         },
         {
             "name": "/relay create",
-            "desc": "Create a new channel relay network and link this channel",
+            "desc": "Create a relay network and link this channel.",
             "badge": "Network Manager",
             "type": "perm"
         },
         {
             "name": "/relay delete_message",
-            "desc": "Delete one relayed message across connected channels",
+            "desc": "Delete one relayed message from every connected channel.",
             "badge": "Network Manager",
             "type": "perm"
         },
         {
             "name": "/relay link",
-            "desc": "Link this text channel to a relay network with its invite code",
+            "desc": "Link this channel to a relay network with its invite code.",
             "badge": "Network Manager",
             "type": "perm"
         },
@@ -2884,199 +2908,199 @@ const commandsDatabase = [{
         },
         {
             "name": "/relay timeout",
-            "desc": "Temporarily mute a user across this relay network",
+            "desc": "Time out a member across this relay network.",
             "badge": "Network Manager",
             "type": "perm"
         },
         {
             "name": "/relay unban",
-            "desc": "Remove a relay network ban",
+            "desc": "Remove a relay network ban.",
             "badge": "Network Manager",
             "type": "perm"
         },
         {
             "name": "/relay unlink",
-            "desc": "Unlink this text channel from the relay",
+            "desc": "Unlink this channel from the relay.",
             "badge": "Network Manager",
             "type": "perm"
         },
         {
             "name": "/teamup_federation",
-            "desc": "[Admin] Open the Team-Up Federation settings",
+            "desc": "Open the Team-Up Federation settings.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/thread admin debug",
-            "desc": "Developer system inspection tools",
+            "desc": "Run developer diagnostics.",
             "badge": "Network Administrator",
             "type": "perm"
         },
         {
             "name": "/thread admin metrics",
-            "desc": "View global cross-server metrics",
+            "desc": "Show network metrics.",
             "badge": "Network Administrator",
             "type": "perm"
         },
         {
             "name": "/thread admin set_admin_channel",
-            "desc": "Set a guild channel where connection requests will be posted",
+            "desc": "Set the channel for connection requests.",
             "badge": "Network Administrator",
             "type": "perm"
         },
         {
             "name": "/thread admin set_federated_forum",
-            "desc": "Set the Forum channel used for cross-guild federation",
+            "desc": "Set the forum channel for federation threads.",
             "badge": "Network Administrator",
             "type": "perm"
         },
         {
             "name": "/thread admin set_global_tag",
-            "desc": "Only federate threads with this Forum Tag",
+            "desc": "Limit federation to one forum tag.",
             "badge": "Network Administrator",
             "type": "perm"
         },
         {
             "name": "/thread admin unset_global_tag",
-            "desc": "Remove global tag requirement (Federate ALL threads)",
+            "desc": "Remove the forum tag requirement.",
             "badge": "Network Administrator",
             "type": "perm"
         },
         {
             "name": "/thread audit",
-            "desc": "Audit a thread - shows recent activity",
+            "desc": "Audit a thread and see what's happened in it recently.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/thread mod archive",
-            "desc": "Archive this thread across the federation",
+            "desc": "Archive this thread across the federation.",
             "badge": "Network Moderator",
             "type": "perm"
         },
         {
             "name": "/thread mod ban",
-            "desc": "Ban a user from the entire network",
+            "desc": "Ban a member from the network.",
             "badge": "Network Moderator",
             "type": "perm"
         },
         {
             "name": "/thread mod lock",
-            "desc": "Lock this thread across the federation",
+            "desc": "Lock this thread across the federation.",
             "badge": "Network Moderator",
             "type": "perm"
         },
         {
             "name": "/thread mod purge",
-            "desc": "Purge messages across the federation",
+            "desc": "Purge messages across the federation.",
             "badge": "Network Moderator",
             "type": "perm"
         },
         {
             "name": "/thread mod timeout",
-            "desc": "Timeout a user across the federation",
+            "desc": "Time out a member across the federation.",
             "badge": "Network Moderator",
             "type": "perm"
         },
         {
             "name": "/thread network apply",
-            "desc": "Request to join a public network",
+            "desc": "Request to join a public network.",
             "badge": "Administrator",
             "type": "perm"
         },
         {
             "name": "/thread network config",
-            "desc": "Configure network settings (Owner only)",
+            "desc": "Set up this network.",
             "badge": "Administrator",
             "type": "perm"
         },
         {
             "name": "/thread network create",
-            "desc": "Create a new Thread network",
+            "desc": "Create a thread network.",
             "badge": "Administrator",
             "type": "perm"
         },
         {
             "name": "/thread network dashboard",
-            "desc": "View network health and settings",
+            "desc": "Show network health and settings.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/thread network directory",
-            "desc": "List discoverable public networks",
+            "desc": "List public networks.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/thread network dissolve",
-            "desc": "Delete the network (Owner only - CRITICAL)",
+            "desc": "Delete the network for good.",
             "badge": "Administrator",
             "type": "perm"
         },
         {
             "name": "/thread network health",
-            "desc": "View network health statistics",
+            "desc": "Show network health.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/thread network info",
-            "desc": "View current network info",
+            "desc": "Show this network's details.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/thread network join",
-            "desc": "Join a thread network with its access code",
+            "desc": "Join a thread network with its access code.",
             "badge": "Administrator",
             "type": "perm"
         },
         {
             "name": "/thread network kick",
-            "desc": "Remove a guild from the network (Owner only - CRITICAL)",
+            "desc": "Remove a server from the network. This cannot be undone.",
             "badge": "Administrator",
             "type": "perm"
         },
         {
             "name": "/thread network leave",
-            "desc": "Leave the current network",
+            "desc": "Leave the current network.",
             "badge": "Administrator",
             "type": "perm"
         },
         {
             "name": "/thread network observer",
-            "desc": "Let a server receive network posts without sending any.",
+            "desc": "Let a server see network posts without sending any.",
             "badge": "Administrator",
             "type": "perm"
         },
         {
             "name": "/thread network permission",
-            "desc": "Set permissions for a member guild (Owner only)",
+            "desc": "Set permissions for a member server.",
             "badge": "Administrator",
             "type": "perm"
         },
         {
             "name": "/thread network reputation",
-            "desc": "View reputation scores for network members",
+            "desc": "Show reputation scores for network members.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/thread network requests",
-            "desc": "Manage join requests (Owner only)",
+            "desc": "Approve or decline join requests.",
             "badge": "Administrator",
             "type": "perm"
         },
         {
             "name": "/thread network role",
-            "desc": "Manage user roles in the network (Owner/Admin only)",
+            "desc": "Choose the roles members get in this network.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/thread network rotate_secret",
-            "desc": "Replace the key that signs network posts. Owner only.",
+            "desc": "Replace the key that signs network posts.",
             "badge": "Administrator",
             "type": "perm"
         },
@@ -3095,55 +3119,55 @@ const commandsDatabase = [{
     "commands": [
         {
             "name": "/bm add",
-            "desc": "Add or update your Beastmoon forms",
+            "desc": "Add or update your Beastmoon forms.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/bm check",
-            "desc": "Check your Beastmoon progress",
+            "desc": "Show your Beastmoon progress.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/bm forms",
-            "desc": "View your Beastmoon form tiers",
+            "desc": "Show your Beastmoon form tiers.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/bm forms_alt",
-            "desc": "View your alt profile's Beastmoon form tiers",
+            "desc": "Show your alt profile's Beastmoon form tiers.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/bm leaderboard",
-            "desc": "See top list of upgraded Beastmoon forms",
+            "desc": "Show the top upgraded Beastmoon forms.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/bm list",
-            "desc": "View your saved Beastmoon forms",
+            "desc": "Show your saved Beastmoon forms.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/bm log_channel",
-            "desc": "Sets the channel for Beastmoon announcements.",
+            "desc": "Set the Beastmoon announcement channel.",
             "badge": "Manage Channels",
             "type": "perm"
         },
         {
             "name": "/bm max",
-            "desc": "Show which users have Tier 5 forms",
+            "desc": "Show who has Tier 5 forms.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/bm quick_add",
-            "desc": "Update a Beastmoon form with options instead of the menu",
+            "desc": "Update a Beastmoon form without the menu.",
             "badge": "Everyone",
             "type": "public"
         },
@@ -3155,79 +3179,79 @@ const commandsDatabase = [{
         },
         {
             "name": "/bm stats",
-            "desc": "View Beastmoon forms stats.",
+            "desc": "Show Beastmoon form stats.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/bm user",
-            "desc": "View another user's Beastmoon rank image",
+            "desc": "Show another user's Beastmoon rank image.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/bobblehead list",
-            "desc": "List your bobbleheads",
+            "desc": "List your bobbleheads.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/bobblehead set",
-            "desc": "Toggle a bobblehead",
+            "desc": "Toggle a bobblehead.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/damage",
-            "desc": "Open the Damage Assistant",
+            "desc": "Open the damage calculator.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/deck lookup",
-            "desc": "Show and check a compact deck code",
+            "desc": "Check a compact deck code.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/deck show",
-            "desc": "Show a saved deck, or a share code for it",
+            "desc": "Show a saved deck or its share code.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/decks browse",
-            "desc": "Browse decks in this server",
+            "desc": "Browse saved decks.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/decks create",
-            "desc": "Create a new deck (deck editors only)",
+            "desc": "Create a new deck.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/decks export",
-            "desc": "Export a deck as an image",
+            "desc": "Export a deck as an image.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/decks search",
-            "desc": "Search decks by name or card keyword",
+            "desc": "Search decks by name or card.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/decks share",
-            "desc": "Send a deck to a user via DM",
+            "desc": "Send a deck to a member by DM.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/item",
-            "desc": "Search for an item in the W101 database",
+            "desc": "Search for an item in the Wizard101 database.",
             "badge": "Everyone",
             "type": "public"
         },
@@ -3239,115 +3263,115 @@ const commandsDatabase = [{
         },
         {
             "name": "/pet lookup",
-            "desc": "Look up info on any Pet",
+            "desc": "Look up a pet's details.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/spell",
-            "desc": "Search for a spell card or school list",
+            "desc": "Search for a spell or list a school's spells.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/statcaps find",
-            "desc": "View Wizard101 Stat cap by level and school",
+            "desc": "Show the Wizard101 stat cap for a level and school.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/statcaps main",
-            "desc": "Generates a visual image of stat caps for all schools",
+            "desc": "Show stat caps for all schools as an image.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/statcaps offschool",
-            "desc": "Generate an off-school damage stats visual image",
+            "desc": "Show off-school damage stats as an image.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/strategy add",
-            "desc": "Add a new strategy type",
+            "desc": "Add a strategy type.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/strategy delete",
-            "desc": "Delete an existing strategy",
+            "desc": "Delete a saved strategy.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/strategy import",
-            "desc": "Import strategies from a file (Admins Only)",
+            "desc": "Import strategies from a file.",
             "badge": "Administrator",
             "type": "perm"
         },
         {
             "name": "/strategy list",
-            "desc": "View existing strategies",
+            "desc": "Show saved strategies.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/tapestry list",
-            "desc": "List your tapestries",
+            "desc": "List your tapestries.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/tapestry set",
-            "desc": "Toggle a tapestry",
+            "desc": "Toggle a tapestry.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/value tc",
-            "desc": "Look up the value of a Treasure Card.",
+            "desc": "Look up what a Treasure Card is worth.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/w101 key_hosted",
-            "desc": "Manually track how many W101 keys a user has hosted.",
+            "desc": "Log W101 keys a member has hosted.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/w101 loss",
-            "desc": "Log a LOSS for the most recent roster in a channel.",
+            "desc": "Log a loss for the latest roster in a channel.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/w101 raid_hosted",
-            "desc": "Give credit to someone for hosting a raid.",
+            "desc": "Log a raid hosted by a member.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/w101 remove_roster_channel",
-            "desc": "Remove a channel from roster channels for W101 raids.",
+            "desc": "Remove a channel from the raid rosters.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/w101 school_swap",
-            "desc": "Log that a user swapped schools during a run.",
+            "desc": "Log a member's school swap.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/w101 set_roster_channel",
-            "desc": "Set a channel as a roster channel for W101 raids.",
+            "desc": "Set a channel as a Wizard101 raid roster.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/w101 win",
-            "desc": "Log a WIN for the most recent roster in a channel.",
+            "desc": "Log a win for the latest roster in a channel.",
             "badge": "Everyone",
             "type": "public"
         },
@@ -3359,97 +3383,97 @@ const commandsDatabase = [{
         },
         {
             "name": "/wizard all",
-            "desc": "Show every member and the wizards registered to them",
+            "desc": "Show every member and the wizards registered to them.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/wizard assign",
-            "desc": "Assign one unassigned wizard to a member",
+            "desc": "Assign one unassigned wizard to a member.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/wizard badges",
-            "desc": "Post who holds each guild tag, grouped by tag",
+            "desc": "Show who holds each guild tag.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/wizard claim",
-            "desc": "Claim your own unassigned wizards",
+            "desc": "Claim unassigned wizards for yourself.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/wizard claimpanel",
-            "desc": "Post the panel members use to claim unassigned wizards",
+            "desc": "Post the wizard claim panel.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/wizard claims",
-            "desc": "Review the wizard claims waiting on a moderator",
+            "desc": "Review pending wizard claims.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/wizard guildstats",
-            "desc": "Re-post the guild's latest recruit stats report",
+            "desc": "Repost the guild's latest recruit stats.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/wizard list",
-            "desc": "Show the wizards registered to a member",
+            "desc": "Show the wizards registered to a member.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/wizard panel",
-            "desc": "Post the panel members use to register their own wizards",
+            "desc": "Post the wizard registration panel.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/wizard register",
-            "desc": "Register one or more wizards by pasting lines",
+            "desc": "Register one or more wizards by pasting lines.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/wizard remind",
-            "desc": "DM the members who still have no wizards registered",
+            "desc": "DM members with no registered wizards.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/wizard remove",
-            "desc": "Remove one of a member's wizards by name",
+            "desc": "Remove one of a member's wizards by name.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/wizard setup",
-            "desc": "Register your own wizards, or update the ones on file",
+            "desc": "Register or update your wizards.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/wizard statspanel",
-            "desc": "Post (or refresh) a guild stats panel in a channel",
+            "desc": "Post or refresh a guild stats panel.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/wizard unassigned",
-            "desc": "Show the wizards nobody is registered to, and assign them",
+            "desc": "Show unassigned wizards and assign them.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/wizard unregistered",
-            "desc": "List members who have no wizards registered",
+            "desc": "List members who have no wizards registered.",
             "badge": "Manage Server",
             "type": "perm"
         }
@@ -3462,37 +3486,37 @@ const commandsDatabase = [{
     "commands": [
         {
             "name": "/cat fact",
-            "desc": "Get a random cat fact",
+            "desc": "Get a random cat fact.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/cat gif",
-            "desc": "Get a random cat GIF",
+            "desc": "Get a random cat GIF.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/cat image",
-            "desc": "Get a random cat picture",
+            "desc": "Get a random cat picture.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/cat says",
-            "desc": "Make a cat say something",
+            "desc": "Make a cat say something.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/cat search",
-            "desc": "Look up info about a cat breed",
+            "desc": "Look up a cat breed.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/discquote",
-            "desc": "Fake a Discord screenshot",
+            "desc": "Fake a Discord screenshot.",
             "badge": "Everyone",
             "type": "public"
         },
@@ -3504,13 +3528,13 @@ const commandsDatabase = [{
         },
         {
             "name": "/slap leaderboard",
-            "desc": "Top 10 most slapped users",
+            "desc": "Show the most slapped members.",
             "badge": "Everyone",
             "type": "public"
         },
         {
             "name": "/slap stats",
-            "desc": "Check slap statistics",
+            "desc": "Show slap stats.",
             "badge": "Everyone",
             "type": "public"
         },
@@ -3535,7 +3559,7 @@ const commandsDatabase = [{
         },
         {
             "name": "/serveradmin bulkrole",
-            "desc": "Add or remove one role for every member a filter names.",
+            "desc": "Add or remove a role for every member matching a filter.",
             "badge": "Manage Roles",
             "type": "perm"
         },
@@ -3558,6 +3582,12 @@ const commandsDatabase = [{
             "type": "perm"
         },
         {
+            "name": "/serveradmin evidence_migrate",
+            "desc": "Move old GridFS deletion evidence into the Discord backup channel.",
+            "badge": "Everyone",
+            "type": "public"
+        },
+        {
             "name": "/serveradmin memberrole",
             "desc": "Add, remove, or toggle a role for a member.",
             "badge": "Manage Roles",
@@ -3565,13 +3595,13 @@ const commandsDatabase = [{
         },
         {
             "name": "/serveradmin mods",
-            "desc": "View roles with moderation permissions.",
+            "desc": "List roles with moderation permissions.",
             "badge": "Manage Server",
             "type": "perm"
         },
         {
             "name": "/serveradmin module",
-            "desc": "Enable or disable a bot module for this server.",
+            "desc": "Turn a bot module on or off.",
             "badge": "Manage Server",
             "type": "perm"
         },

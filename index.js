@@ -215,8 +215,8 @@
         commands: initCommandsPage
     };
     const tabDataSources = {
-        docs: { src: 'docs-data.js?v=e4e93c29', loaded: docsDataLoaded },
-        commands: { src: 'commands-data.js?v=8af64b3a', loaded: commandsDataLoaded }
+        docs: { src: 'docs-data.js?v=4f894fc6', loaded: docsDataLoaded },
+        commands: { src: 'commands-data.js?v=ee29109f', loaded: commandsDataLoaded }
     };
     const tabBuilds = new Map();
     const dataLoads = new Map();
